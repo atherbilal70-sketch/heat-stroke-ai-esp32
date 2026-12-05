@@ -7,6 +7,9 @@ temperature, humidity, motion and their 10/60-minute trends) to a small
 the probability of the **worst heat-strain level within the next 10 minutes**:
 `NORMAL`, `CAUTION`, `HIGH_RISK` or `DANGER`.
 
+> **Using Claude or another AI assistant on this repo:** it should read [`CLAUDE.md`](CLAUDE.md) first:
+> project context, rules, current status and open tasks.
+>
 > **ESP32 programmer (or your AI assistant): start with
 > [`esp32/START_HERE_FOR_AI.md`](esp32/START_HERE_FOR_AI.md).**
 > The ready package is [`deliverables/ESP32_programmer_package.zip`](deliverables/ESP32_programmer_package.zip).
@@ -46,6 +49,8 @@ tests/        PC checks of the ESP32 C code against Python
 data/         synthetic dataset, processed splits, PROSPIE source file
 docs/         report, data documentation, ESP32 guide
 deliverables/ PDFs and the ESP32 programmer package
+tools/        PDF build script
+CLAUDE.md     guide for Claude / AI assistants
 ```
 
 ## Re-run everything (Windows, Python 3.11)
