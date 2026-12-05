@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ملخص عمل الذكاء الاصطناعي — Wearable Heat Stroke Alert Device</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1d2433; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px; color: #0f2a4a; }
+  .sub { color: #5a6478; font-size: 10pt; margin-bottom: 14px; }
+  h2 { font-size: 13.5pt; color: #0f2a4a; border-bottom: 2px solid #c9d6e8; padding-bottom: 3px; margin: 18px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; color: #23395d; page-break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-right: 20px; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
+  tr { page-break-inside: avoid; }
+  bdi.l { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+  th, td { border: 1px solid #ccd5e1; padding: 4px 6px; text-align: right; vertical-align: top; }
+  th { background: #eaf0f8; font-weight: 600; }
+  td.n, th.n { text-align: center; direction: ltr; unicode-bidi: plaintext; white-space: nowrap; }
+  code, .en { direction: ltr; unicode-bidi: embed; font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f8; padding: 0 3px; border-radius: 3px; }
+  .box { border: 1px solid #c9d6e8; background: #f6f9fd; border-radius: 6px; padding: 8px 12px; margin: 8px 0; page-break-inside: avoid; }
+  .warn { border-color: #e8c98f; background: #fff9ec; }
+  .ok { color: #1b7a3a; font-weight: 600; }
+  .bad { color: #b3261e; font-weight: 600; }
+  .mid { color: #a15c00; font-weight: 600; }
+  .kpis { display: flex; gap: 8px; margin: 8px 0 4px; }
+  .kpi { flex: 1; border: 1px solid #c9d6e8; border-radius: 6px; padding: 6px 8px; text-align: center; }
+  .kpi b { display: block; font-size: 16pt; color: #0f2a4a; direction: ltr; }
+  .kpi span { font-size: 8.5pt; color: #5a6478; }
+  .pb { page-break-before: always; }
+  .small { font-size: 8.8pt; color: #5a6478; }
+</style>
+</head>
+<body>
+
+<h1>ملخص عمل الذكاء الاصطناعي</h1>
+<div class="sub">مشروع <b>Wearable Heat Stroke Alert Device</b> (ESP32-C3) — شنو سويت، شنو تغيّر، وشنو تحقق — 3 كانون الأول 2026</div>
+
+<div class="kpis">
+  <div class="kpi"><b>69.3%</b><span>الدقة على ناس حقيقيين ما شافهم النموذج</span></div>
+  <div class="kpi"><b>8.7%</b><span>الإنذارات الكاذبة لكل دقيقة (الشرط: أقل من 10%)</span></div>
+  <div class="kpi"><b>93%</b><span>إنذار قبل الخطر (DANGER) بـ10 دقايق أو أكثر</span></div>
+  <div class="kpi"><b>1,656</b><span>بايت، حجم النموذج على الـESP32</span></div>
+</div>
+
+<div class="box">
+<b>بسطر واحد:</b> بنينا نموذج Logistic Regression يتوقع <b>أسوأ خطر بالـ10 دقايق الجاية</b> (<bdi class="l">NORMAL / CAUTION / HIGH_RISK / DANGER</bdi>). حوّلناه لـTFLite يشتغل على ESP32-C3، ودرّبناه على بيانات محاكاة + بيانات بشر حقيقيين (PROSPIE). وقسناه بصراحة على ناس ما شافهم.
+</div>
+
+<h2>1. المطلوب بملف المشروع</h2>
+<ul>
+  <li>نموذج <b>Logistic Regression</b>، محوَّل لـ<b>TensorFlow Lite</b>، يشتغل على <b>ESP32-C3</b>.</li>
+  <li><b>4 فئات:</b> NORMAL، CAUTION، HIGH RISK، DANGER.</li>
+  <li><b>12 مدخل</b> بترتيب ثابت: النبض، SpO2، حرارة الجلد، حرارة الجو، الرطوبة، Heat Index، تسارع XYZ، ودوران XYZ.</li>
+  <li><b>7 مقاييس:</b> Accuracy، Precision، Recall، F1، Confusion Matrix، FPR، FNR.</li>
+  <li><b>12 تسليم</b>، منها ملف النموذج، وقيم الـStandardization، ودليل تشغيل الـESP32.</li>
+  <li><b>شروط النجاح:</b> تحذير قبل الأعراض بـ10 دقايق أو أكثر، وبطارية أكثر من 8 ساعات، وإنذارات كاذبة أقل من 10%.</li>
+  <li>البحث عن Dataset موثوق، و<b>ما نقدّم بيانات مصنّعة على إنها حقيقية</b>.</li>
+</ul>
+
+<h2>2. شنو سويت (بالترتيب)</h2>
+<table>
+  <tr><th style="width:17%">المرحلة</th><th>شنو صار</th></tr>
+  <tr><td>الإصدار 1</td><td>بيانات مصنّعة بشكل لقطات منفصلة، و12 مدخل، والنموذج يصنّف <b>الحالة هسه</b>. سوينا التدريب والتحويل لـTFLite وتقرير المقاييس السبعة.</td></tr>
+  <tr><td>الإصدار 2</td><td>
+    <ul>
+      <li>البيانات صارت <b>جلسات شغل دقيقة بدقيقة</b>: 800 جلسة لحد 4 ساعات.</li>
+      <li>الهدف صار <b>أسوأ خطر بالـ10 دقايق الجاية</b>، حتى يحذّر مبكراً.</li>
+      <li>أضفنا <b>5 مدخلات من تاريخ الجهاز</b>، فصار المجموع 17.</li>
+      <li>كتبنا كود الـESP32 كامل، وفحصناه على الـPC: تطابق 100% ويه Python.</li>
+    </ul></td></tr>
+  <tr><td>الإصدار 2.1</td><td><b>ضبط قاعدة الإنذار:</b> عتبات احتمال، وتأكيد دقيقتين قبل الإنذار، ونزول بطيء. فحصنا 612 إعداد، واخترنا الخيار <b>المتوازن</b>.</td></tr>
+  <tr><td>مراجعة</td><td>
+    <ul>
+      <li>راجعنا كل الكود مقابل ملف المشروع.</li>
+      <li>صلّحنا جملة بالتوثيق كانت تگول "ماكو Dataset" قبل ما نبحث فعلاً.</li>
+      <li>سجّلنا الفروقات بصراحة، مثل 17 مدخل بدل 12.</li>
+    </ul></td></tr>
+  <tr><td>البحث عن بيانات</td><td>
+    <ul>
+      <li>بحثنا بأكثر من مصدر: PhysioNet، وZenodo، وFigshare، ودراسات الإجهاد الحراري المهني.</li>
+      <li>لكينا <b>PROSPIE</b> (Loughborough University، رخصة CC BY-NC 4.0): فيها حرارة داخلية ونبض وحرارة جلد، دقيقة بدقيقة، ولحظات توقف حقيقية.</li>
+    </ul></td></tr>
+  <tr><td>الإصدار 2.2</td><td><b>أول تقييم على بشر حقيقيين.</b> طلعت النتيجة أضعف بوضوح من المحاكاة: الدقة 56% بدل 82%، والإنذارات الكاذبة 17%. كتبناها بالتقرير مثل ما هي.</td></tr>
+  <tr><td><b>الإصدار 3.0</b></td><td>
+    <ul>
+      <li><b>إعادة تدريب على المحاكاة + PROSPIE</b>.</li>
+      <li>الاختبار على أشخاص ما شافهم النموذج (5 مجموعات حسب الشخص).</li>
+      <li>ضبط العتبات على أشخاص التدريب بس.</li>
+      <li>قارنّا 5 مرشحين، واخترنا الوزن المتساوي للمصدرين.</li>
+      <li>ولّدنا ملفات الـESP32 من جديد، وفحص الـC نجح.</li>
+    </ul></td></tr>
+</table>
+
+<h2>3. شنو تغيّر</h2>
+<table>
+  <tr><th style="width:22%">الشي</th><th>قبل</th><th>هسه (الإصدار 3)</th></tr>
+  <tr><td>شكل البيانات</td><td>لقطات منفصلة، مصنّعة بس</td><td>جلسات دقيقة بدقيقة (مصنّعة) + 129 تجربة حقيقية من 39 شخص</td></tr>
+  <tr><td>شنو يتوقع النموذج</td><td>الحالة هسه</td><td>أسوأ خطر بالـ10 دقايق الجاية</td></tr>
+  <tr><td>المدخلات</td><td>12</td><td>17: الـ12 الأصلية + 5 من تاريخ الجهاز (متوسط وتغيّر النبض، تغيّر حرارة الجلد، شدة الحركة، دقايق الحر بآخر ساعة)</td></tr>
+  <tr><td>قرار الإنذار</td><td>الفئة الأعلى احتمالاً (argmax)</td><td>إنذار إذا <bdi class="l">P(HIGH_RISK) + P(DANGER) ≥ 0.60</bdi>، وDANGER إذا <bdi class="l">P(DANGER) ≥ 0.30</bdi>، وتأكيد دقيقتين، ونزول بعد 3 دقايق</td></tr>
+  <tr><td>طريقة التقييم</td><td>بيانات محاكاة بس</td><td>محاكاة + بشر حقيقيين، باختبار على أشخاص ما شافهم النموذج</td></tr>
+  <tr><td>كود الـESP32</td><td>—</td><td>جاهز، بالملفات <span class="en">heat_model.h</span> و<span class="en">.ino</span>. يبني المدخلات الـ17 بنفسه كل دقيقة، ومنفحوص على الـPC</td></tr>
+</table>
+
+<h2>4. النتائج</h2>
+
+<h3>على بشر حقيقيين (PROSPIE) — أشخاص ما شافهم النموذج، 78 تجربة</h3>
+<table>
+  <tr><th>المقياس</th><th class="n">الإصدار 2 (محاكاة بس)</th><th class="n">الإصدار 3 (المسلَّم)</th></tr>
+  <tr><td>Accuracy</td><td class="n">56.0%</td><td class="n"><span class="ok">69.3%</span></td></tr>
+  <tr><td>macro-F1</td><td class="n">0.579</td><td class="n"><span class="ok">0.698</span></td></tr>
+  <tr><td>الإنذارات الكاذبة لكل دقيقة (FPR)</td><td class="n"><span class="bad">17.3%</span></td><td class="n"><span class="ok">8.7%</span></td></tr>
+  <tr><td>حالات خطرة فاتها الإنذار (FNR)</td><td class="n">24.3%</td><td class="n">19.6%</td></tr>
+  <tr><td>إنذار قبل DANGER بـ10 دقايق أو أكثر</td><td class="n">95%</td><td class="n">93%</td></tr>
+  <tr><td>إنذار قبل HIGH_RISK بـ10 دقايق أو أكثر</td><td class="n">66%</td><td class="n"><span class="mid">34%</span></td></tr>
+  <tr><td>إنذار من 10 دقايق أو أكثر قبل توقف حقيقي للتجربة</td><td class="n">88%</td><td class="n">94%</td></tr>
+  <tr><td>إنذار شغّال بنهاية تجارب كملت بدون مشكلة</td><td class="n">82%</td><td class="n"><span class="mid">90%</span></td></tr>
+</table>
+
+<h3>على بيانات المحاكاة — مجموعة الاختبار، 120 جلسة</h3>
+<table>
+  <tr><th>المقياس</th><th class="n">الإصدار 2</th><th class="n">الإصدار 3</th></tr>
+  <tr><td>Accuracy / macro-F1</td><td class="n">81.6% / 0.810</td><td class="n">78.8% / 0.769</td></tr>
+  <tr><td>الإنذارات الكاذبة لكل دقيقة</td><td class="n">3.8%</td><td class="n">2.1%</td></tr>
+  <tr><td>إنذار قبل DANGER بـ10 دقايق أو أكثر</td><td class="n">100%</td><td class="n">95%</td></tr>
+  <tr><td>إنذار قبل HIGH_RISK بـ10 دقايق أو أكثر</td><td class="n">52%</td><td class="n"><span class="mid">11%</span></td></tr>
+</table>
+
+<div class="box warn">
+<b>الثمن، بصراحة:</b>
+<ul>
+  <li>الإصدار 3 أدق، وإنذاراته الكاذبة أقل، بس <b>يحذّر متأخر قبل HIGH_RISK</b>، لأن عتبة الإنذار صارت أعلى.</li>
+  <li><b>الإنذار ما يفرّق زين</b> بين الشخص اللي راح يضطر يوگف والشخص اللي يكمل (<bdi class="l">AUC ≈ 0.6</bdi> لكل المرشحين).</li>
+  <li>السبب الأساسي: التسمية مبنية على مؤشر PSI. بهاي البيانات، 33 من 60 تجربة سليمة وصلت PSI DANGER. وأصحاب البيانات نفسهم وصلوا لنفس الاستنتاج عن PSI.</li>
+  <li>اخترنا الإصدار 3 للتسليم، والإصدار 2 محفوظ للمقارنة.</li>
+</ul>
+</div>
+
+<h2>5. شنو تحقق من المطلوب</h2>
+<table>
+  <tr><th style="width:4%" class="n">#</th><th style="width:34%">المطلوب</th><th style="width:11%">الحالة</th><th>وين / ملاحظة</th></tr>
+  <tr><td class="n">1</td><td>Dataset</td><td class="ok">✔ تم</td><td>مصنّعة (<span class="en">data/heat_stroke_dataset_raw.csv</span>) + حقيقية (PROSPIE)</td></tr>
+  <tr><td class="n">2</td><td>توثيق مصدر البيانات</td><td class="ok">✔ تم</td><td><span class="en">docs/DATA_SOURCE.md</span>، ويوضح بصراحة شنو مصنّع وشنو حقيقي</td></tr>
+  <tr><td class="n">3</td><td>كود المعالجة</td><td class="ok">✔ تم</td><td><span class="en">src/preprocess.py</span>: حذف التكرار، والقيم المستحيلة، والمفقودة</td></tr>
+  <tr><td class="n">4</td><td>كود التدريب والتحويل</td><td class="ok">✔ تم</td><td><span class="en">src/train.py</span>، <span class="en">tune_alert.py</span>، <span class="en">retrain_prospie.py</span>، <span class="en">report_v3.py</span></td></tr>
+  <tr><td class="n">5</td><td>تقرير التقييم (7 مقاييس)</td><td class="ok">✔ تم</td><td>التقرير القسم 11 + <span class="en">artifacts/v3_metrics.csv</span></td></tr>
+  <tr><td class="n">6</td><td>Confusion Matrix</td><td class="ok">✔ تم</td><td>الإصدار 3: <span class="en">artifacts/v3_confusion_matrices.png</span> (والتقرير القسم 11)</td></tr>
+  <tr><td class="n">7</td><td>النموذج <span class="en">heat_stroke_model.tflite</span></td><td class="ok">✔ تم</td><td>1,656 بايت، float32، عمليتين: FULLY_CONNECTED + SOFTMAX</td></tr>
+  <tr><td class="n">8</td><td>قيم الـStandardization</td><td class="ok">✔ تم</td><td><span class="en">artifacts/scaler.json</span>، و<span class="en">heat_model_config.h</span></td></tr>
+  <tr><td class="n">9</td><td>ترتيب المدخلات</td><td class="mid">✔ ويه فرق</td><td>17 بدل 12. الـ12 الأصلية بنفس الترتيب، والـ5 الجديدة يحسبها الجهاز. <b>يحتاج موافقة الفريق</b></td></tr>
+  <tr><td class="n">10</td><td>ترتيب المخرجات</td><td class="ok">✔ تم</td><td><bdi class="l">0 NORMAL, 1 CAUTION, 2 HIGH_RISK, 3 DANGER</bdi></td></tr>
+  <tr><td class="n">11</td><td>مثال عملي</td><td class="ok">✔ تم</td><td><span class="en">artifacts/example_cases.json</span>، ومثال جلسة كاملة</td></tr>
+  <tr><td class="n">12</td><td>دليل تشغيل ESP32-C3</td><td class="ok">✔ تم</td><td><span class="en">docs/ESP32_GUIDE.md</span> + <span class="en">esp32/heat_stroke_inference/</span></td></tr>
+</table>
+
+<h3>شروط النجاح</h3>
+<table>
+  <tr><th style="width:34%">الشرط</th><th style="width:15%">الحالة</th><th>التفاصيل</th></tr>
+  <tr><td>إنذارات كاذبة أقل من 10%</td><td class="ok">✔ متحقق</td><td>8.7% على بشر حقيقيين، و2.1% على المحاكاة. مع تجارب نبضها متقطّع تصعد لـ14.4%</td></tr>
+  <tr><td>تحذير قبل الأعراض بـ10 دقايق أو أكثر</td><td class="mid">جزئياً</td><td>قبل DANGER: 93% حقيقي و95% محاكاة. قبل HIGH_RISK: أضعف. <b>ما انجرّب على عامل حقيقي يلبس الجهاز</b></td></tr>
+  <tr><td>بطارية أكثر من 8 ساعات</td><td class="bad">ما انقاس</td><td>يحتاج الجهاز نفسه. النموذج خفيف جداً: يشتغل مرة بالدقيقة، و<bdi class="l">17 × 4</bdi> عملية ضرب</td></tr>
+</table>
+
+<h2>6. شنو باقي</h2>
+<ol>
+  <li><b>تجربة الكود على بورد ESP32-C3 حقيقي</b>. الكود انفحص على الـPC بس. أول خطوة: نحط قيم <span class="en">example_cases.json</span> ونقارن الاحتمالات.</li>
+  <li><b>قياس البطارية</b> على الجهاز.</li>
+  <li><b>موافقة الفريق على 17 مدخل</b> بدل 12.</li>
+  <li><b>الاتفاق ويه فريق التطبيق على رسالة الـBLE</b> (4 بايتات، الصيغة 2).</li>
+  <li><b>جمع بيانات من الجهاز نفسه</b> بظروف آمنة، حتى نقيّم ونحسّن، خصوصاً الإنذار المبكر قبل HIGH_RISK.</li>
+</ol>
+
+<h2>7. محتوى الملف المضغوط</h2>
+<table>
+  <tr><th style="width:30%">المجلد</th><th>شنو بيه</th></tr>
+  <tr><td><span class="en">src/</span></td><td>كل الكود: توليد البيانات، والمعالجة، والتدريب، وضبط الإنذار، والتقييم وإعادة التدريب بـPROSPIE، والتصدير للـESP32</td></tr>
+  <tr><td><span class="en">artifacts/</span></td><td>النموذج <span class="en">.tflite</span>، والـScaler، وقاعدة الإنذار، ونتائج التقييم، والصور. <span class="en">v2_synthetic_only/</span> = النسخة القديمة</td></tr>
+  <tr><td><span class="en">esp32/heat_stroke_inference/</span></td><td>كود الجهاز الجاهز: <span class="en">.ino</span> + <span class="en">heat_model.h</span> + ملفات النموذج والإعدادات</td></tr>
+  <tr><td><span class="en">tests/</span></td><td>فحص كود C مقابل Python، بالملف <span class="en">check_host.py</span></td></tr>
+  <tr><td><span class="en">docs/</span></td><td>التقرير الفني الكامل، وتوثيق البيانات، ودليل الـESP32، وهذا الملخص</td></tr>
+  <tr><td><span class="en">data/</span></td><td>البيانات المصنّعة (الخام والمعالجة)، وملف PROSPIE ونسخته المستخرجة دقيقة بدقيقة</td></tr>
+</table>
+<h2>8. مصدر البيانات الحقيقية (الاستشهاد الرسمي)</h2>
+<p class="small">هذا الاستشهاد منقول من زر Cite بصفحة المستودع، بصيغة DataCite. الرخصة CC BY-NC 4.0، يعني للاستخدام غير التجاري بس، وبشرط ذكر المصدر.</p>
+<div class="box" dir="ltr" style="text-align:left; font-size:9pt">Havenith, George; Davey, Sarah; Downie, Victoria; Griggs, Katy; Richmond, Victoria (2024). Dataset for 'Prediction of Core Body Temperature from Multiple Variables' and 'The physiological strain index does not reliably identify individuals at risk of reaching a thermal tolerance limit' PROSPIE project. Loughborough University. Online resource. https://doi.org/10.17028/rd.lboro.26076577.v1<br><br>
+Related papers: Richmond VL, Davey S, Griggs K, Havenith G. Prediction of Core Body Temperature from Multiple Variables. Ann Occup Hyg 2015;59(9):1168–1178. doi:10.1093/annhyg/mev054<br>
+Davey SL, Downie V, Griggs K, Havenith G. The physiological strain index does not reliably identify individuals at risk of reaching a thermal tolerance limit. Eur J Appl Physiol 2021;121(6):1701–1713. doi:10.1007/s00421-021-04642-3</div>
+<p class="small">إعادة التشغيل الكاملة: القسم 15 بـ<span class="en">docs/REPORT.md</span>.</p>
+
+</body>
+</html>

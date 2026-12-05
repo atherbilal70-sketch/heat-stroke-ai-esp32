@@ -1,0 +1,16 @@
+set,class,precision,recall,f1,FPR,FNR,support,accuracy
+"PROSPIE, people never seen (model, argmax)",NORMAL,0.6188,0.72,0.6656,0.0689,0.28,1118,
+"PROSPIE, people never seen (model, argmax)",CAUTION,0.6601,0.6503,0.6552,0.1604,0.3497,2694,
+"PROSPIE, people never seen (model, argmax)",HIGH_RISK,0.7164,0.6822,0.6989,0.1515,0.3178,2989,
+"PROSPIE, people never seen (model, argmax)",DANGER,0.7718,0.7718,0.7718,0.0509,0.2282,1516,
+"PROSPIE, people never seen (model, argmax)",ALL,0.6918,0.7061,0.6979,0.1238,0.1365,8317,0.6933
+"PROSPIE, people never seen (alert level shown)",NORMAL,0.6358,0.6869,0.6604,0.0611,0.3131,1118,
+"PROSPIE, people never seen (alert level shown)",CAUTION,0.6152,0.7205,0.6637,0.2159,0.2795,2694,
+"PROSPIE, people never seen (alert level shown)",HIGH_RISK,0.7444,0.4657,0.573,0.0897,0.5343,2989,
+"PROSPIE, people never seen (alert level shown)",DANGER,0.6411,0.8813,0.7422,0.11,0.1187,1516,
+"PROSPIE, people never seen (alert level shown)",ALL,0.6591,0.6886,0.6598,0.0874,0.1962,8317,0.6537
+"Synthetic test, 120 sessions (model, argmax)",NORMAL,0.8573,0.8671,0.8621,0.0815,0.1329,6477,
+"Synthetic test, 120 sessions (model, argmax)",CAUTION,0.7518,0.7838,0.7675,0.1539,0.2162,6694,
+"Synthetic test, 120 sessions (model, argmax)",HIGH_RISK,0.6919,0.7136,0.7026,0.0721,0.2864,3320,
+"Synthetic test, 120 sessions (model, argmax)",DANGER,0.9184,0.6264,0.7448,0.0049,0.3736,1456,
+"Synthetic test, 120 sessions (model, argmax)",ALL,0.8049,0.7477,0.7692,0.0414,0.1893,17947,0.7881

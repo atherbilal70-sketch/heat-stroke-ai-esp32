@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Build outputs of the PC tests
+*.exe
+*.pdb
+*.obj
+
+# Local tool settings
+.claude/
+
+# Copies of the project itself (the repository already is the project)
+deliverables/heat_stroke_AI_project/
+deliverables/heat_stroke_AI_project.zip

@@ -1,0 +1,8 @@
+{
+  "option": "2_balanced",
+  "mode": "threshold",
+  "alarm_threshold": 0.5,
+  "danger_threshold": 0.3,
+  "confirm_minutes": 2,
+  "downgrade_minutes": 3
+}

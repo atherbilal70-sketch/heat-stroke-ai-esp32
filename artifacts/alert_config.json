@@ -1,0 +1,8 @@
+{
+  "mode": "threshold",
+  "alarm_threshold": 0.6,
+  "danger_threshold": 0.3,
+  "confirm_minutes": 2,
+  "downgrade_minutes": 3,
+  "option": "retrained_V3_mix_equal"
+}

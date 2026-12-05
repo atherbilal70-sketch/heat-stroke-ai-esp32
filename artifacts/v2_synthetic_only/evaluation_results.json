@@ -1,0 +1,437 @@
+{
+  "comparison": {
+    "A_snapshot_current_label": {
+      "inputs": 12,
+      "target": "label_now_id",
+      "tuning": {
+        "C": 10.0,
+        "class_weight": "balanced",
+        "val_macro_f1": 0.796670509118712,
+        "grid": {
+          "C=0.01,class_weight=None": 0.770141932340513,
+          "C=0.1,class_weight=None": 0.7876304422701449,
+          "C=1.0,class_weight=None": 0.7885926241243126,
+          "C=10.0,class_weight=None": 0.7894584649057527,
+          "C=0.01,class_weight=balanced": 0.7949027551704292,
+          "C=0.1,class_weight=balanced": 0.796497122877438,
+          "C=1.0,class_weight=balanced": 0.7966039669421896,
+          "C=10.0,class_weight=balanced": 0.796670509118712
+        }
+      },
+      "test_vs_next10_target": {
+        "accuracy": 0.7793503092438848,
+        "macro_f1": 0.7671604895124408,
+        "macro_precision": 0.8095408706896201,
+        "macro_recall": 0.743714570243598,
+        "per_class": {
+          "NORMAL": {
+            "precision": 0.772692793931732,
+            "recall": 0.9436467500385981,
+            "f1": 0.8496559393897268,
+            "support": 6477,
+            "FPR": 0.15675675675675677,
+            "FNR": 0.05635324996140188
+          },
+          "CAUTION": {
+            "precision": 0.7798501248959201,
+            "recall": 0.6995817149686286,
+            "f1": 0.7375383888495157,
+            "support": 6694,
+            "FPR": 0.11747978316893273,
+            "FNR": 0.30041828503137136
+          },
+          "HIGH_RISK": {
+            "precision": 0.7398077560490554,
+            "recall": 0.672289156626506,
+            "f1": 0.7044342748934828,
+            "support": 3320,
+            "FPR": 0.05366787447870377,
+            "FNR": 0.327710843373494
+          },
+          "DANGER": {
+            "precision": 0.9458128078817734,
+            "recall": 0.6593406593406593,
+            "f1": 0.7770133549170376,
+            "support": 1456,
+            "FPR": 0.0033351525074282943,
+            "FNR": 0.34065934065934067
+          }
+        },
+        "confusion_matrix": [
+          [
+            6112,
+            365,
+            0,
+            0
+          ],
+          [
+            1711,
+            4683,
+            300,
+            0
+          ],
+          [
+            86,
+            947,
+            2232,
+            55
+          ],
+          [
+            1,
+            10,
+            485,
+            960
+          ]
+        ],
+        "alert_level_HIGH_RISK_or_DANGER": {
+          "FPR": 0.022777313795459723,
+          "FNR": 0.2185929648241206,
+          "danger_predicted_as_normal_or_caution": 11
+        }
+      },
+      "lead_time": {
+        "alarm_before_DANGER": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 20,
+          "pct_warned_10min_or_more": 1.0,
+          "pct_warned_before_onset": 1.0,
+          "pct_late_or_missed": 0.0,
+          "lead_min_p10_p50_p90": [
+            18.0,
+            29.0,
+            65.10000000000001
+          ],
+          "sessions_never_at_alarm_level": 41,
+          "of_which_false_alarm": 4
+        },
+        "DANGER_predicted_before_DANGER": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 20,
+          "pct_warned_10min_or_more": 0.20454545454545456,
+          "pct_warned_before_onset": 0.6136363636363636,
+          "pct_late_or_missed": 0.38636363636363635,
+          "lead_min_p10_p50_p90": [
+            -700.5000000000002,
+            3.0,
+            12.700000000000003
+          ],
+          "sessions_never_at_alarm_level": 56,
+          "of_which_false_alarm": 1
+        },
+        "alarm_before_HIGH_RISK": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 35,
+          "pct_warned_10min_or_more": 0.3409090909090909,
+          "pct_warned_before_onset": 0.7045454545454546,
+          "pct_late_or_missed": 0.29545454545454547,
+          "lead_min_p10_p50_p90": [
+            -4.1000000000000005,
+            5.0,
+            15.700000000000003
+          ],
+          "sessions_never_at_alarm_level": 41,
+          "of_which_false_alarm": 4
+        }
+      },
+      "train_accuracy": 0.8349913781668656,
+      "test_accuracy_own_target": 0.8242046024405193
+    },
+    "B_no_trend_next10_label": {
+      "inputs": 12,
+      "target": "label_id",
+      "tuning": {
+        "C": 1.0,
+        "class_weight": null,
+        "val_macro_f1": 0.8285841137878489,
+        "grid": {
+          "C=0.01,class_weight=None": 0.8206968558620751,
+          "C=0.1,class_weight=None": 0.8274268566764345,
+          "C=1.0,class_weight=None": 0.8285841137878489,
+          "C=10.0,class_weight=None": 0.8285006500223184,
+          "C=0.01,class_weight=balanced": 0.8171052000453497,
+          "C=0.1,class_weight=balanced": 0.8205860762079229,
+          "C=1.0,class_weight=balanced": 0.8203480443062813,
+          "C=10.0,class_weight=balanced": 0.8206025032096662
+        }
+      },
+      "test_vs_next10_target": {
+        "accuracy": 0.8047584554521647,
+        "macro_f1": 0.800585609414279,
+        "macro_precision": 0.8077144368569315,
+        "macro_recall": 0.7944822454244522,
+        "per_class": {
+          "NORMAL": {
+            "precision": 0.8304316020482809,
+            "recall": 0.8763316350162113,
+            "f1": 0.8527644230769231,
+            "support": 6477,
+            "FPR": 0.1010462074978204,
+            "FNR": 0.12366836498378879
+          },
+          "CAUTION": {
+            "precision": 0.7896031990156874,
+            "recall": 0.7669554825216612,
+            "f1": 0.7781145801758108,
+            "support": 6694,
+            "FPR": 0.12156758197813916,
+            "FNR": 0.23304451747833882
+          },
+          "HIGH_RISK": {
+            "precision": 0.76364193746168,
+            "recall": 0.7503012048192771,
+            "f1": 0.7569127924642965,
+            "support": 3320,
+            "FPR": 0.05271074041156765,
+            "FNR": 0.24969879518072288
+          },
+          "DANGER": {
+            "precision": 0.8471810089020771,
+            "recall": 0.7843406593406593,
+            "f1": 0.8145506419400856,
+            "support": 1456,
+            "FPR": 0.01249166211873143,
+            "FNR": 0.21565934065934067
+          }
+        },
+        "confusion_matrix": [
+          [
+            5676,
+            799,
+            2,
+            0
+          ],
+          [
+            1103,
+            5134,
+            457,
+            0
+          ],
+          [
+            56,
+            567,
+            2491,
+            206
+          ],
+          [
+            0,
+            2,
+            312,
+            1142
+          ]
+        ],
+        "alert_level_HIGH_RISK_or_DANGER": {
+          "FPR": 0.03484929010705338,
+          "FNR": 0.13086264656616414,
+          "danger_predicted_as_normal_or_caution": 2
+        }
+      },
+      "lead_time": {
+        "alarm_before_DANGER": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 20,
+          "pct_warned_10min_or_more": 1.0,
+          "pct_warned_before_onset": 1.0,
+          "pct_late_or_missed": 0.0,
+          "lead_min_p10_p50_p90": [
+            21.0,
+            34.0,
+            69.30000000000003
+          ],
+          "sessions_never_at_alarm_level": 41,
+          "of_which_false_alarm": 6
+        },
+        "DANGER_predicted_before_DANGER": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 20,
+          "pct_warned_10min_or_more": 0.4318181818181818,
+          "pct_warned_before_onset": 0.75,
+          "pct_late_or_missed": 0.25,
+          "lead_min_p10_p50_p90": [
+            -700.5000000000002,
+            7.5,
+            21.400000000000006
+          ],
+          "sessions_never_at_alarm_level": 56,
+          "of_which_false_alarm": 1
+        },
+        "alarm_before_HIGH_RISK": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 35,
+          "pct_warned_10min_or_more": 0.6136363636363636,
+          "pct_warned_before_onset": 0.8409090909090909,
+          "pct_late_or_missed": 0.1590909090909091,
+          "lead_min_p10_p50_p90": [
+            0.0,
+            13.0,
+            21.700000000000003
+          ],
+          "sessions_never_at_alarm_level": 41,
+          "of_which_false_alarm": 6
+        }
+      },
+      "train_accuracy": 0.8196408976353267,
+      "test_accuracy_own_target": 0.8047584554521647
+    },
+    "C_early_warning_next10_label": {
+      "inputs": 17,
+      "target": "label_id",
+      "tuning": {
+        "C": 10.0,
+        "class_weight": null,
+        "val_macro_f1": 0.8377186640058808,
+        "grid": {
+          "C=0.01,class_weight=None": 0.834572695349691,
+          "C=0.1,class_weight=None": 0.8374508599499862,
+          "C=1.0,class_weight=None": 0.8372428948389286,
+          "C=10.0,class_weight=None": 0.8377186640058808,
+          "C=0.01,class_weight=balanced": 0.8290192771999978,
+          "C=0.1,class_weight=balanced": 0.830149071654184,
+          "C=1.0,class_weight=balanced": 0.8289935923091172,
+          "C=10.0,class_weight=balanced": 0.8286742688623243
+        }
+      },
+      "test_vs_next10_target": {
+        "accuracy": 0.8162366969409929,
+        "macro_f1": 0.8095415246698778,
+        "macro_precision": 0.8159452099403095,
+        "macro_recall": 0.804193459316084,
+        "per_class": {
+          "NORMAL": {
+            "precision": 0.8454916836883571,
+            "recall": 0.8947043384282847,
+            "f1": 0.8694021453754407,
+            "support": 6477,
+            "FPR": 0.09232781168265039,
+            "FNR": 0.1052956615717153
+          },
+          "CAUTION": {
+            "precision": 0.804685076016134,
+            "recall": 0.7748730206154766,
+            "f1": 0.7894977168949772,
+            "support": 6694,
+            "FPR": 0.11188127610415001,
+            "FNR": 0.22512697938452345
+          },
+          "HIGH_RISK": {
+            "precision": 0.7644916540212443,
+            "recall": 0.7587349397590362,
+            "f1": 0.7616024187452759,
+            "support": 3320,
+            "FPR": 0.053052574006973406,
+            "FNR": 0.24126506024096386
+          },
+          "DANGER": {
+            "precision": 0.849112426035503,
+            "recall": 0.7884615384615384,
+            "f1": 0.8176638176638177,
+            "support": 1456,
+            "FPR": 0.012370383845734037,
+            "FNR": 0.21153846153846154
+          }
+        },
+        "confusion_matrix": [
+          [
+            5795,
+            682,
+            0,
+            0
+          ],
+          [
+            1037,
+            5187,
+            470,
+            0
+          ],
+          [
+            22,
+            575,
+            2519,
+            204
+          ],
+          [
+            0,
+            2,
+            306,
+            1148
+          ]
+        ],
+        "alert_level_HIGH_RISK_or_DANGER": {
+          "FPR": 0.03568445827955356,
+          "FNR": 0.12541876046901174,
+          "danger_predicted_as_normal_or_caution": 2
+        }
+      },
+      "lead_time": {
+        "alarm_before_DANGER": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 20,
+          "pct_warned_10min_or_more": 1.0,
+          "pct_warned_before_onset": 1.0,
+          "pct_late_or_missed": 0.0,
+          "lead_min_p10_p50_p90": [
+            17.9,
+            32.5,
+            64.50000000000001
+          ],
+          "sessions_never_at_alarm_level": 41,
+          "of_which_false_alarm": 8
+        },
+        "DANGER_predicted_before_DANGER": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 20,
+          "pct_warned_10min_or_more": 0.4772727272727273,
+          "pct_warned_before_onset": 0.75,
+          "pct_late_or_missed": 0.25,
+          "lead_min_p10_p50_p90": [
+            -4.800000000000001,
+            8.0,
+            22.700000000000003
+          ],
+          "sessions_never_at_alarm_level": 56,
+          "of_which_false_alarm": 1
+        },
+        "alarm_before_HIGH_RISK": {
+          "sessions_judged": 44,
+          "sessions_onset_before_min20_not_judged": 35,
+          "pct_warned_10min_or_more": 0.6363636363636364,
+          "pct_warned_before_onset": 0.8863636363636364,
+          "pct_late_or_missed": 0.11363636363636363,
+          "lead_min_p10_p50_p90": [
+            0.2999999999999998,
+            12.0,
+            19.700000000000003
+          ],
+          "sessions_never_at_alarm_level": 41,
+          "of_which_false_alarm": 8
+        }
+      },
+      "train_accuracy": 0.8332790700478723,
+      "test_accuracy_own_target": 0.8162366969409929
+    }
+  },
+  "delivered": "C_early_warning_next10_label",
+  "tflite": {
+    "file": "heat_stroke_model.tflite",
+    "size_bytes": 1656,
+    "input": {
+      "shape": [
+        1,
+        17
+      ],
+      "dtype": "float32"
+    },
+    "output": {
+      "shape": [
+        1,
+        4
+      ],
+      "dtype": "float32"
+    },
+    "ops": [
+      "FULLY_CONNECTED",
+      "SOFTMAX"
+    ],
+    "max_abs_prob_diff_vs_sklearn": 1.0132789611816406e-06,
+    "argmax_agreement": 1.0
+  }
+}

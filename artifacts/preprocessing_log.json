@@ -1,0 +1,32 @@
+{
+  "raw_rows": 121252,
+  "duplicates_removed": 603,
+  "invalid_values_set_to_missing": 603,
+  "missing_values": 2545,
+  "rows_dropped_missing": 1802,
+  "clean_rows": 118847,
+  "train_rows": 82929,
+  "train_sessions": 560,
+  "train_class_counts": {
+    "NORMAL": 31811,
+    "CAUTION": 28574,
+    "HIGH_RISK": 15553,
+    "DANGER": 6991
+  },
+  "val_rows": 17971,
+  "val_sessions": 120,
+  "val_class_counts": {
+    "NORMAL": 6642,
+    "CAUTION": 6171,
+    "HIGH_RISK": 3634,
+    "DANGER": 1524
+  },
+  "test_rows": 17947,
+  "test_sessions": 120,
+  "test_class_counts": {
+    "NORMAL": 6477,
+    "CAUTION": 6694,
+    "HIGH_RISK": 3320,
+    "DANGER": 1456
+  }
+}

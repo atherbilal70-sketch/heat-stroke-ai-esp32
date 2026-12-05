@@ -1,0 +1,1888 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Full documentation</title><style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; font-size: 10.5pt; line-height: 1.6; color: #1d2433; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px; color: #0f2a4a; }
+  .sub { color: #5a6478; font-size: 10pt; margin-bottom: 14px; }
+  h2 { font-size: 13.5pt; color: #0f2a4a; border-bottom: 2px solid #c9d6e8; padding-bottom: 3px; margin: 18px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; color: #23395d; page-break-after: avoid; }
+  p { margin: 4px 0 6px; }
+  ul, ol { margin: 4px 0 6px; padding-right: 20px; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.5pt; }
+  tr { page-break-inside: avoid; }
+  bdi.l { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+  th, td { border: 1px solid #ccd5e1; padding: 4px 6px; text-align: right; vertical-align: top; }
+  th { background: #eaf0f8; font-weight: 600; }
+  td.n, th.n { text-align: center; direction: ltr; unicode-bidi: plaintext; white-space: nowrap; }
+  code, .en { direction: ltr; unicode-bidi: embed; font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f2f4f8; padding: 0 3px; border-radius: 3px; }
+  .box { border: 1px solid #c9d6e8; background: #f6f9fd; border-radius: 6px; padding: 8px 12px; margin: 8px 0; page-break-inside: avoid; }
+  .warn { border-color: #e8c98f; background: #fff9ec; }
+  .ok { color: #1b7a3a; font-weight: 600; }
+  .bad { color: #b3261e; font-weight: 600; }
+  .mid { color: #a15c00; font-weight: 600; }
+  .kpis { display: flex; gap: 8px; margin: 8px 0 4px; }
+  .kpi { flex: 1; border: 1px solid #c9d6e8; border-radius: 6px; padding: 6px 8px; text-align: center; }
+  .kpi b { display: block; font-size: 16pt; color: #0f2a4a; direction: ltr; }
+  .kpi span { font-size: 8.5pt; color: #5a6478; }
+  .pb { page-break-before: always; }
+  .small { font-size: 8.8pt; color: #5a6478; }
+
+  pre { direction: ltr; text-align: left; background: #f2f4f8; border: 1px solid #dde3ec; border-radius: 4px; padding: 6px 8px; font-size: 8.5pt; white-space: pre-wrap; page-break-inside: avoid; }
+  pre code { background: none; padding: 0; }
+  code { direction: ltr; unicode-bidi: isolate; font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #f2f4f8; padding: 0 3px; border-radius: 3px; }
+  h1 { font-size: 16pt; margin-top: 0; }
+  .part { font-size: 9pt; color: #5a6478; margin-bottom: 4px; }
+  .doc { page-break-before: always; }
+  .doc:first-of-type { page-break-before: auto; }
+  blockquote { border-right: 3px solid #c9d6e8; margin: 6px 0; padding: 2px 10px; color: #3b4660; }
+  blockquote p { direction: ltr; text-align: left; }
+  img { max-width: 100%; }
+  .figs img { width: 48%; vertical-align: top; }
+  .figs img.wide { width: 100%; }
+</style></head><body><section class="doc"><div class="part">الجزء 2: التقرير الفني الكامل</div><h1>التقرير الفني — نموذج الإنذار المبكر من ضربة الشمس (الإصدار 3.0)</h1>
+<h2>1. الخلاصة</h2>
+<p><strong>شنو تغيّر عن الإصدار 1؟</strong>
+- البيانات صارت <strong>جلسات شغل دقيقة بدقيقة</strong>، بدل لقطات منفصلة.
+- النموذج يتوقع <strong>أسوأ خطر بالـ10 دقايق الجاية</strong>، بدل الحالة هسه بس.
+- أضفنا <strong>5 مدخلات من تاريخ الجهاز</strong> (اتجاه النبض وحرارة الجلد، والحركة، والوقت بالحر)، فصار المجموع <strong>17</strong> بدل 12.</p>
+<p><strong>شنو تغيّر بالإصدار 2.1؟</strong>
+- <strong>ضبط قاعدة الإنذار</strong> (القسم 7). النموذج نفسه ما تغيّر.
+- صار الإنذار يحتاج <strong>دقيقتين متتاليتين</strong> حتى يشتغل، وبعتبات احتمال مضبوطة.
+- النتيجة: <strong>إنذارات كاذبة أقل، وتوقع DANGER أبكر</strong>، بس الإنذار قبل HIGH_RISK صار أقل.</p>
+<p><strong>شنو تغيّر بالإصدار 2.2؟</strong>
+- <strong>أول تقييم على بيانات بشر حقيقيين</strong> (PROSPIE، القسم 10). النموذج وقاعدة الإنذار ما تغيّروا.
+- النتيجة <strong>أضعف بوضوح من المحاكاة</strong>: الدقة 56% بدل 82%، والإنذارات الكاذبة لكل دقيقة 17% (فوگ شرط الـ10%). الإنذار يسبق التوقف الحقيقي، بس هم يشتغل عند أغلب اللي كملوا التجربة بدون مشكلة.</p>
+<p><strong>شنو تغيّر بالإصدار 3.0؟ ← النموذج المسلَّم هسه</strong>
+- <strong>أعدنا التدريب على المحاكاة + PROSPIE</strong> بوزن متساوي للمصدرين (القسم 11). نفس الـ17 مدخل، ونفس الـ4 فئات، ونفس الـScaler، ونفس كود الـESP32. اللي تغيّر الأوزان بس.
+- <strong>قاعدة الإنذار انضبطت على بيانات حقيقية:</strong> العتبة صارت 0.60 بدل 0.50، والباقي مثل ما هو.
+- <strong>انقاس على ناس ما شافهم النموذج:</strong> النموذج ما شاف أي شخص من مجموعة الاختبار، لا بالتدريب ولا بضبط العتبات.</p>
+<table>
+<thead>
+<tr>
+<th>على ناس حقيقيين ما شافهم النموذج (78 تجربة)</th>
+<th>الإصدار 2 (محاكاة بس)</th>
+<th><strong>الإصدار 3 (المسلَّم)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الدقة / macro-F1</td>
+<td>56.0% / 0.579</td>
+<td><strong>69.3% / 0.698</strong> ✅</td>
+</tr>
+<tr>
+<td>الإنذارات الكاذبة لكل دقيقة</td>
+<td>17.3% (بعتبات المحاكاة)</td>
+<td><strong>8.7%</strong> ✅ (الشرط &lt; 10%)</td>
+</tr>
+<tr>
+<td>حالات خطرة فاتها الإنذار (FNR)</td>
+<td>24.3%</td>
+<td><strong>19.6%</strong></td>
+</tr>
+<tr>
+<td>إنذار قبل PSI DANGER بـ10 دقايق أو أكثر</td>
+<td>95%</td>
+<td>93%</td>
+</tr>
+<tr>
+<td>إنذار قبل PSI HIGH_RISK بـ10 دقايق أو أكثر</td>
+<td>66%</td>
+<td><strong>34%</strong> ⚠️</td>
+</tr>
+<tr>
+<td>إنذار من 10 دقايق أو أكثر قبل التوقف الحقيقي</td>
+<td>88%</td>
+<td>94%</td>
+</tr>
+<tr>
+<td>إنذار شغّال بنهاية تجارب كملت بدون مشكلة</td>
+<td>82%</td>
+<td><strong>90%</strong> ⚠️</td>
+</tr>
+<tr>
+<td>على بيانات المحاكاة (Test)</td>
+<td>81.6%</td>
+<td>78.8%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>الثمن:</strong> الإصدار 3 أدق، وإنذاراته الكاذبة أقل، بس <strong>يحذّر متأخر</strong> قبل HIGH_RISK. والإنذار بعده ما يفرّق بين اللي راح يوگف واللي يكمل. <strong>انختار الإصدار 3 للتسليم.</strong> الإصدار 2 محفوظ بـ<code>artifacts/v2_synthetic_only/</code> للمقارنة. المقاييس السبعة وConfusion Matrix للإصدار 3 بالقسم 11.</p>
+<p>⚠️ <strong>الجدولين الجايين، وأقسام 6–10، تخص الإصدار 2 (محاكاة بس).</strong> نخليها لأنها تشرح ليش وصلنا للإصدار 3.</p>
+<p><strong>الإصدار 2 على بيانات المحاكاة:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>النتيجة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الخوارزمية</td>
+<td>Multinomial Logistic Regression (Softmax)، ومحوّلة لـTensorFlow Lite</td>
+</tr>
+<tr>
+<td>البيانات</td>
+<td><strong>مصنّعة</strong>، 800 جلسة، 118,847 دقيقة بعد التنظيف (<a href="DATA_SOURCE.md">توثيق</a>)</td>
+</tr>
+<tr>
+<td>الدقة (Test، 120 جلسة ما شافها النموذج)</td>
+<td><strong>81.6%</strong>، و macro-F1 = 0.810</td>
+</tr>
+<tr>
+<td>الإنذار (HIGH_RISK أو DANGER) قبل DANGER بـ10 دقايق أو أكثر</td>
+<td><strong>100%</strong> Test (99.3% CV)، <strong>شرط المشروع ✅</strong></td>
+</tr>
+<tr>
+<td><strong>يتوقع DANGER قبل 10 دقايق أو أكثر</strong> (بعد الضبط)</td>
+<td><strong>59%</strong> Test / <strong>63%</strong> CV. الإصدار 1: 20%</td>
+</tr>
+<tr>
+<td>الإنذار قبل HIGH_RISK بـ10 دقايق أو أكثر (بعد الضبط)</td>
+<td><strong>52%</strong> Test / <strong>50%</strong> CV. قبل الضبط: 64% / 60% ⚠️</td>
+</tr>
+<tr>
+<td>الإنذارات الكاذبة لكل دقيقة</td>
+<td><strong>3.8%</strong> (الشرط &lt; 10% ✅)</td>
+</tr>
+<tr>
+<td>ورديات ما وصلت HIGH_RISK بس طلعلها إنذار (بعد الضبط)</td>
+<td><strong>4 من 41 (9.8%)</strong> Test / <strong>11.8%</strong> CV. قبل الضبط: 19.5% / 15.8%</td>
+</tr>
+<tr>
+<td>ورديات ما وصلت DANGER بس الجهاز گال DANGER (بعد الضبط)</td>
+<td><strong>5.4%</strong> Test / <strong>8.0%</strong> CV. قبل الضبط: 1.8% / 4.8% ⚠️</td>
+</tr>
+<tr>
+<td>حجم النموذج</td>
+<td><strong>1,656 بايت</strong>، float32، عمليتين: FULLY_CONNECTED + SOFTMAX</td>
+</tr>
+<tr>
+<td>تطابق كود C (ESP32) ويه Python/TFLite</td>
+<td>100% على 1,488 دقيقة: المدخلات والاحتمالات ومستوى التنبيه</td>
+</tr>
+</tbody>
+</table>
+<p>الأرقام فوگ من بيانات مصنّعة: تبيّن إن الطريقة تشتغل، <strong>مو دقة الجهاز على ناس حقيقيين</strong>.</p>
+<p><strong>الإصدار 2 على بيانات حقيقية (PROSPIE، 78 تجربة، 21 شخص، 8,317 دقيقة)، قبل إعادة التدريب:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>المحاكاة (Test)</th>
+<th><strong>PROSPIE (حقيقي)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الدقة / macro-F1 (النموذج، argmax)</td>
+<td>81.6% / 0.810</td>
+<td><strong>56.0% / 0.579</strong></td>
+</tr>
+<tr>
+<td>الإنذارات الكاذبة لكل دقيقة (قاعدة الإنذار المتوازنة)</td>
+<td>3.8% ✅</td>
+<td><strong>17.3%</strong> ❌ (الشرط &lt; 10%)</td>
+</tr>
+<tr>
+<td>الإنذار قبل PSI DANGER بـ10 دقايق أو أكثر</td>
+<td>100%</td>
+<td><strong>95%</strong> (42 من 44)</td>
+</tr>
+<tr>
+<td>الإنذار قبل PSI HIGH_RISK بـ10 دقايق أو أكثر</td>
+<td>52%</td>
+<td><strong>66%</strong></td>
+</tr>
+<tr>
+<td>تجارب ما وصلت DANGER بس الجهاز گال DANGER</td>
+<td>5.4%</td>
+<td><strong>41%</strong> (14 من 34) ❌</td>
+</tr>
+<tr>
+<td>الإنذار شغّال من 10 دقايق أو أكثر لما <strong>انوگفت التجربة فعلاً</strong> (عدم تحمّل)</td>
+<td>—</td>
+<td><strong>88%</strong> (14 من 16)</td>
+</tr>
+<tr>
+<td>...وبنفس الوقت شغّال بنهاية <strong>تجارب كملت بدون مشكلة</strong></td>
+<td>—</td>
+<td><strong>77%</strong> (82% شغّال بالدقيقة الأخيرة) ❌</td>
+</tr>
+</tbody>
+</table>
+<h2>2. ليش هالتغيير؟</h2>
+<p>شرط المشروع: <strong>التحذير قبل ظهور الأعراض بـ10 دقايق أو أكثر</strong>. نموذج يشوف الحالة هسه بس ما "يتوقع"، يكتشف الخطر بعد ما يبدي.
+فغيّرنا ثلاث أشياء:</p>
+<ol>
+<li><strong>الهدف:</strong> النموذج يتعلم "شنو أسوأ حالة راح يوصلها العامل خلال 10 دقايق؟".</li>
+<li><strong>المدخلات:</strong> نضيف اتجاه التغيّر. نبض يصعد بسرعة أخطر من نبض عالي بس ثابت.</li>
+<li><strong>التقييم:</strong> نعيد تشغيل كل جلسة اختبار دقيقة بدقيقة بنفس منطق التنبيه اللي بالجهاز، ونقيس <strong>شگد دقيقة قبل الخطر طلع الإنذار</strong>.</li>
+</ol>
+<h2>3. منهجية العمل</h2>
+<ol>
+<li><strong>توليد البيانات</strong> <code>src/generate_dataset.py</code>: 800 جلسة × لحد 240 دقيقة. التفاصيل بـ<code>DATA_SOURCE.md</code>.</li>
+<li><strong>المعالجة</strong> <code>src/preprocess.py</code>:
+   - حذف 603 سطر مكرر
+   - 603 قيمة مستحيلة تحوّلت إلى مفقودة
+   - إعادة حساب Heat Index
+   - حذف 1,802 دقيقة بيها قيمة مفقودة
+   - <strong>التقسيم حسب الجلسة (العامل)، مو حسب السطر:</strong> 560 / 120 / 120 جلسة. دقايق نفس العامل متشابهة جداً، فلو قسّمنا الأسطر عشوائياً كان نفس العامل يطلع بالتدريب والاختبار، والنتيجة تطلع أحسن من الحقيقة (Data Leakage)
+   - Mean/Std من جلسات التدريب بس
+   - ما حذفنا القيم الشاذة إحصائياً، لأنها هي نفسها حالات DANGER</li>
+<li><strong>التدريب</strong> <code>src/train.py</code>:
+   - ضبط C و class_weight على جلسات Validation، أحسن شي: <strong>C = 10، بدون class_weight</strong>
+   - الدقة: Train 83.3% / Test 81.6%. الفرق صغير، فـ<strong>ماكو Overfitting</strong></li>
+<li><strong>مقارنة 3 نماذج</strong> على نفس البيانات ونفس عمال الاختبار (القسم 6).</li>
+<li><strong>التحويل:</strong> Dense(17→4, softmax) بنفس الأوزان، وبعدين TFLite float32. الفرق ويه scikit-learn ≤ 0.000001.</li>
+<li><strong>التصدير للـESP32 والاختبار</strong> <code>src/export_esp32.py</code> و <code>tests/check_host.py</code>.</li>
+<li><strong>التقييم على بيانات حقيقية</strong> <code>src/evaluate_prospie.py</code> (القسم 10).</li>
+<li><strong>إعادة التدريب بالمحاكاة + PROSPIE</strong> <code>src/retrain_prospie.py</code>، والاختبار على أشخاص ما شافهم النموذج (القسم 11)، وبعدين المقاييس والصور <code>src/report_v3.py</code>.</li>
+</ol>
+<p>الخطوات 1–6 تخص الإصدار 2، و7–8 طلعت الإصدار 3 المسلَّم.</p>
+<h2>4. المدخلات (Input Features) — Data Contract الجديد</h2>
+<p>مصفوفة float32 ‎[1, 17]، <strong>تنبني مرة كل دقيقة بهذا الترتيب بالضبط</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>الاسم</th>
+<th>الوحدة</th>
+<th>المصدر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>heart_rate_bpm</td>
+<td>BPM</td>
+<td>MAX30102، متوسط الدقيقة</td>
+</tr>
+<tr>
+<td>1</td>
+<td>spo2_pct</td>
+<td>%</td>
+<td>MAX30102، متوسط الدقيقة</td>
+</tr>
+<tr>
+<td>2</td>
+<td>skin_temp_c</td>
+<td>°C</td>
+<td>MLX90614، متوسط الدقيقة (حرارة الجلد مو الداخلية)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ambient_temp_c</td>
+<td>°C</td>
+<td>SHT41، متوسط الدقيقة</td>
+</tr>
+<tr>
+<td>4</td>
+<td>humidity_pct</td>
+<td>%RH</td>
+<td>SHT41، متوسط الدقيقة</td>
+</tr>
+<tr>
+<td>5</td>
+<td>heat_index_c</td>
+<td>°C</td>
+<td>محسوب، معادلة NOAA</td>
+</tr>
+<tr>
+<td>6–8</td>
+<td>acc_x/y/z_g</td>
+<td>g</td>
+<td>MPU6050، آخر قراءة (±4g)</td>
+</tr>
+<tr>
+<td>9–11</td>
+<td>gyro_x/y/z_dps</td>
+<td>°/s</td>
+<td>MPU6050، آخر قراءة (±500°/s)</td>
+</tr>
+<tr>
+<td><strong>12</strong></td>
+<td><strong>hr_mean_10m</strong></td>
+<td>BPM</td>
+<td>متوسط النبض لآخر 10 دقايق</td>
+</tr>
+<tr>
+<td><strong>13</strong></td>
+<td><strong>hr_delta_10m</strong></td>
+<td>BPM</td>
+<td>النبض هسه − النبض قبل 10 دقايق</td>
+</tr>
+<tr>
+<td><strong>14</strong></td>
+<td><strong>skin_delta_10m</strong></td>
+<td>°C</td>
+<td>حرارة الجلد هسه − قبل 10 دقايق</td>
+</tr>
+<tr>
+<td><strong>15</strong></td>
+<td><strong>motion_intensity_g</strong></td>
+<td>g</td>
+<td>الانحراف المعياري لـ|a| خلال الدقيقة (شدة الحركة)</td>
+</tr>
+<tr>
+<td><strong>16</strong></td>
+<td><strong>hot_minutes_60m</strong></td>
+<td>دقيقة</td>
+<td>كم دقيقة من آخر 60 كان بيها Heat Index ≥ 32°C</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>أول 12 مدخل = نفس المواصفات الأصلية، والـ5 الأخيرة جديدة، والـESP32 يحسبها بنفسه (<code>HmHistory</code> بـ<code>heat_model.h</code>).</li>
+<li><strong>Standardization:</strong> ‏<code>x_scaled = (x − mean) / std</code>. القيم بـ<code>artifacts/scaler.json</code> و <code>heat_model_config.h</code>.</li>
+</ul>
+<h2>5. المخرجات (Output Classes)</h2>
+<p>float32 ‎[1, 4] = احتمال إن <strong>أسوأ حالة خلال الـ10 دقايق الجاية</strong> تكون:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>الفئة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>NORMAL</td>
+</tr>
+<tr>
+<td>1</td>
+<td>CAUTION</td>
+</tr>
+<tr>
+<td>2</td>
+<td>HIGH_RISK</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DANGER</td>
+</tr>
+</tbody>
+</table>
+<h2>6. المقارنة: هل فادت الإضافات؟</h2>
+<p>ثلاث نماذج، نفس البيانات، ونفس الـ120 عامل بالاختبار:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A: القديم</th>
+<th>B: هدف جديد بدون تاريخ</th>
+<th><strong>C: هدف جديد + تاريخ (الإصدار 2)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>المدخلات / الهدف</td>
+<td>12 / الحالة هسه</td>
+<td>12 / الـ10 دقايق الجاية</td>
+<td><strong>17 / الـ10 دقايق الجاية</strong></td>
+</tr>
+<tr>
+<td>Accuracy (مقابل هدف الـ10 دقايق)</td>
+<td>77.9%</td>
+<td>80.5%</td>
+<td><strong>81.6%</strong></td>
+</tr>
+<tr>
+<td>macro-F1</td>
+<td>0.767</td>
+<td>0.801</td>
+<td><strong>0.810</strong></td>
+</tr>
+<tr>
+<td><strong>يتوقع DANGER قبل ≥10 دقايق</strong></td>
+<td>20%</td>
+<td>43%</td>
+<td><strong>48%</strong></td>
+</tr>
+<tr>
+<td>يتوقع DANGER قبل ما يبدي (أي وقت)</td>
+<td>61%</td>
+<td>75%</td>
+<td><strong>75%</strong></td>
+</tr>
+<tr>
+<td>تأخر بتوقع DANGER أو ما توقعه</td>
+<td>39%</td>
+<td>25%</td>
+<td><strong>25%</strong></td>
+</tr>
+<tr>
+<td><strong>إنذار قبل HIGH_RISK بـ≥10 دقايق</strong></td>
+<td>34%</td>
+<td>61%</td>
+<td><strong>64%</strong></td>
+</tr>
+<tr>
+<td>إنذار قبل ما يبدي HIGH_RISK</td>
+<td>70%</td>
+<td>84%</td>
+<td><strong>89%</strong></td>
+</tr>
+<tr>
+<td>تأخر الإنذار عن HIGH_RISK</td>
+<td>30%</td>
+<td>16%</td>
+<td><strong>11%</strong></td>
+</tr>
+<tr>
+<td>إنذار (≥HIGH_RISK) قبل DANGER بـ≥10 دقايق</td>
+<td>100%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>الوسيط: كم دقيقة الإنذار سبق DANGER</td>
+<td>29</td>
+<td>34</td>
+<td>32.5</td>
+</tr>
+<tr>
+<td>إنذار كاذب لكل دقيقة</td>
+<td>2.3%</td>
+<td>3.5%</td>
+<td>3.6%</td>
+</tr>
+<tr>
+<td>جلسات بيها إنذار كاذب (من 41)</td>
+<td><strong>4</strong></td>
+<td>6</td>
+<td><strong>8</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>الحساب:</strong> 44 جلسة وصلت للخطر بعد الدقيقة 20. الجلسات اللي وصلت DANGER قبل الدقيقة 20 (20 جلسة) ما انحسبت، لأن ما بيها مجال لتحذير 10 دقايق.</p>
+<p><strong>شنو نفهم من الجدول (بصراحة):</strong>
+1. <strong>أهم تحسين جه من تغيير الهدف</strong> (A ← B): توقع DANGER المبكر صار من 20% إلى 43%.
+2. <strong>مدخلات التاريخ ضافت تحسين أصغر</strong> (B ← C): من 43% إلى 48%، والتأخر عن HIGH_RISK نزل من 16% إلى 11%.
+3. <strong>شرط "إنذار قبل DANGER بـ10 دقايق" حتى النموذج القديم يحققه</strong> على هالبيانات، لأن HIGH_RISK يجي قبل DANGER طبيعياً بالمحاكاة. فهذا مقياس سهل، والمقاييس الصارمة (توقع DANGER نفسه، والإنذار قبل HIGH_RISK) هي اللي تبيّن الفرق.
+4. <strong>الثمن: إنذارات كاذبة أكثر.</strong> النموذج المبكر يحذّر أبكر، فأحياناً يحذّر من شي ما صار. لكل دقيقة 3.6% (ضمن الشرط)، بس على مستوى الوردية 20% من الورديات الهادية طلعلها إنذار وحدة على الأقل.</p>
+<h2>7. ضبط قاعدة الإنذار (الإصدار 2.1)</h2>
+<p><strong>الفكرة:</strong> النموذج يطلّع 4 احتمالات، و"قاعدة الإنذار" تقرر شنو يظهر على الجهاز. قبل الضبط كانت القاعدة "الفئة الأعلى احتمالاً". هسه صارت بيها 3 إعدادات:</p>
+<table>
+<thead>
+<tr>
+<th>الإعداد</th>
+<th>القيمة المختارة</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alarm_threshold</code></td>
+<td>0.50</td>
+<td>إنذار إذا P(HIGH_RISK)+P(DANGER) ≥ 0.50</td>
+</tr>
+<tr>
+<td><code>danger_threshold</code></td>
+<td>0.30</td>
+<td>يگول DANGER إذا P(DANGER) ≥ 0.30</td>
+</tr>
+<tr>
+<td><code>confirm_minutes</code></td>
+<td>2</td>
+<td>الإنذار يحتاج دقيقتين متتاليتين، وبيناتهم الجهاز يعرض CAUTION</td>
+</tr>
+<tr>
+<td><code>downgrade_minutes</code></td>
+<td>3</td>
+<td>ما تغيّر: النزول يحتاج 3 دقايق أقل</td>
+</tr>
+</tbody>
+</table>
+<p><strong>طريقة الضبط (بدون ما نلمس بيانات Test):</strong>
+1. احتمالات "خارج الطية" (Out-of-Fold) على جلسات Train+Val: ‏5 طيّات مقسّمة حسب العامل، 680 وردية.
+2. بحث شامل: 12 × 17 × 3 = <strong>612 تركيبة</strong>. كلها محفوظة بـ<code>artifacts/alert_tuning.json</code>.
+3. مقارنة خيارات محددة على CV، وبعدين <strong>مرة وحدة</strong> على Test.</p>
+<h3>الاكتشاف المهم: ماكو حل يحسّن كلشي</h3>
+<ul>
+<li><strong>ماكو أي تركيبة تقلل الإنذارات الكاذبة بدون ما تأخر الإنذار قبل HIGH_RISK.</strong> إذا ما نسمح لأي مقياس تحذير مبكر يسوء، أقل نسبة إنذار كاذب نوصلها هي نفسها القديمة (15.8%).</li>
+<li><strong>عتبة DANGER أوطأ</strong> = يتوقع DANGER أبكر، بس يگول DANGER بورديات أكثر ما وصلتها.</li>
+</ul>
+<h3>الخيارات</h3>
+<p>CV = 680 وردية، وهي الأرقام الأوثق. Test = 120 وردية.</p>
+<table>
+<thead>
+<tr>
+<th>الخيار</th>
+<th>ورديات بإنذار كاذب</th>
+<th>ورديات بـDANGER كاذب</th>
+<th>DANGER متوقع قبل ≥10 د</th>
+<th>إنذار قبل HIGH_RISK بـ≥10 د</th>
+<th>إنذار قبل DANGER بـ≥10 د</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0: القديم (الفئة الأعلى)</td>
+<td>15.8% / 19.5%</td>
+<td>4.8% / 1.8%</td>
+<td>41% / 48%</td>
+<td>60% / 64%</td>
+<td>99.3% / 100%</td>
+</tr>
+<tr>
+<td>1: إنذارات أقل (0.6/0.5/2)</td>
+<td>9.2% / 4.9%</td>
+<td>4.8% / 1.8%</td>
+<td>40% / 48%</td>
+<td>39% / 41%</td>
+<td>97.8% / 100%</td>
+</tr>
+<tr>
+<td><strong>2: متوازن (0.5/0.3/2) ← المختار</strong></td>
+<td><strong>11.8% / 9.8%</strong></td>
+<td>8.0% / 5.4%</td>
+<td><strong>63% / 59%</strong></td>
+<td>50% / 52%</td>
+<td><strong>99.3% / 100%</strong></td>
+</tr>
+<tr>
+<td>3: DANGER أبكر بنفس الإنذارات (0.4/0.3/2)</td>
+<td>15.8% / 19.5%</td>
+<td>8.0% / 5.4%</td>
+<td>63% / 59%</td>
+<td>65% / 68%</td>
+<td>99.3% / 100%</td>
+</tr>
+<tr>
+<td>4: أقل إنذارات + DANGER أبكر (0.6/0.3/2)</td>
+<td>9.2% / 4.9%</td>
+<td>8.0% / 5.4%</td>
+<td>63% / 59%</td>
+<td>39% / 41%</td>
+<td>97.8% / 100%</td>
+</tr>
+</tbody>
+</table>
+<p>(كل خانة: CV / Test)</p>
+<h3>ليش اخترنا "المتوازن"؟ (قرار مو آلي)</h3>
+<ul>
+<li><strong>يحافظ على شرط المشروع كامل:</strong> إنذار قبل DANGER بـ10 دقايق، 99.3%، نفس القديم.</li>
+<li><strong>يقلل الإنذارات الكاذبة</strong> بالورديات الهادية بحوالي الربع على CV (15.8% ← 11.8%)، وللنص على Test.</li>
+<li><strong>يتوقع DANGER أبكر بكثير</strong> (41% ← 63%)، ويتأخر بتوقع DANGER بـ5% بس من الحالات بدل 16%.</li>
+<li><strong>الثمن:</strong></li>
+<li>الإنذار قبل HIGH_RISK بـ10 دقايق نزل من 60% إلى 50%، والتأخر عن HIGH_RISK صعد من 8% إلى 15%</li>
+<li>الورديات اللي يظهر بيها DANGER غلط صعدت من 4.8% إلى 8%. بس <strong>كلها (25 من 25 على CV) وصلت HIGH_RISK فعلاً</strong>، يعني العامل كان بإجهاد حقيقي ولازم يوگّف بكل الأحوال. ولا وردية هادية (NORMAL أو CAUTION بس) ظهر بيها DANGER</li>
+</ul>
+<p><strong>تغيير الخيار (للإصدار 2):</strong> غيّر <code>CHOSEN</code> بـ<code>src/tune_alert.py</code>، وشغّل <code>tune_alert.py</code> و<code>export_esp32.py</code>.
+⚠️ <strong>بالإصدار 3 قاعدة الإنذار تنضبط بـ<code>src/retrain_prospie.py --deliver</code> (القسم 11)</strong>، مو بـ<code>tune_alert.py</code>. إذا شغّلت <code>tune_alert.py</code> بعد التسليم راح يكتب قاعدة الإصدار 2 فوگ قاعدة الإصدار 3. الترتيب الصحيح بالقسم 15.</p>
+<p><strong>ملاحظة على Test:</strong> بيه 41 وردية هادية بس، يعني كل وردية = 2.4%، فأرقام CV أوثق.</p>
+<h2>8. تفاصيل نموذج الإصدار 2 (C) على Test</h2>
+<blockquote>
+<p>هذي أرقام الإصدار 2 (محاكاة بس). أرقام الإصدار 3 المسلَّم بالقسم 11.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>الفئة</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>FPR</th>
+<th>FNR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NORMAL</td>
+<td>0.845</td>
+<td>0.895</td>
+<td>0.869</td>
+<td>9.2%</td>
+<td>10.5%</td>
+</tr>
+<tr>
+<td>CAUTION</td>
+<td>0.805</td>
+<td>0.775</td>
+<td>0.789</td>
+<td>11.2%</td>
+<td>22.5%</td>
+</tr>
+<tr>
+<td>HIGH_RISK</td>
+<td>0.764</td>
+<td>0.759</td>
+<td>0.762</td>
+<td>5.3%</td>
+<td>24.1%</td>
+</tr>
+<tr>
+<td>DANGER</td>
+<td>0.849</td>
+<td>0.788</td>
+<td>0.818</td>
+<td>1.2%</td>
+<td>21.2%</td>
+</tr>
+<tr>
+<td><strong>macro</strong></td>
+<td><strong>0.816</strong></td>
+<td><strong>0.804</strong></td>
+<td><strong>0.810</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Accuracy = 81.6%</strong></p>
+<p><strong>على مستوى الإنذار</strong> (HIGH_RISK أو DANGER)، بالفئة الأعلى احتمالاً وقبل التنعيم. أرقام قاعدة الإنذار المضبوطة بالقسم 7:
+- FPR = <strong>3.6%</strong>
+- FNR = <strong>12.5%</strong>
+- دقايق خطرة انحسبت NORMAL أو CAUTION: <strong>2 من 1,456</strong></p>
+<h3>Confusion Matrix</h3>
+<p>بالدقايق، والصورة بـ<code>artifacts/confusion_matrix.png</code>:</p>
+<table>
+<thead>
+<tr>
+<th>الحقيقي ↓ / التوقع →</th>
+<th>NORMAL</th>
+<th>CAUTION</th>
+<th>HIGH_RISK</th>
+<th>DANGER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NORMAL</td>
+<td><strong>5,795</strong></td>
+<td>682</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CAUTION</td>
+<td>1,037</td>
+<td><strong>5,187</strong></td>
+<td>470</td>
+<td>0</td>
+</tr>
+<tr>
+<td>HIGH_RISK</td>
+<td>22</td>
+<td>575</td>
+<td><strong>2,519</strong></td>
+<td>204</td>
+</tr>
+<tr>
+<td>DANGER</td>
+<td>0</td>
+<td>2</td>
+<td>306</td>
+<td><strong>1,148</strong></td>
+</tr>
+</tbody>
+</table>
+<p>الأخطاء كلها تقريباً بين فئتين متجاورتين.</p>
+<h3>مثال جلسة كاملة</h3>
+<p><code>artifacts/example_session.png</code> و <code>.csv</code> (بقاعدة الإنذار القديمة): عامل من مجموعة الاختبار، يبدي الخطر عنده بالدقيقة 48.
+- النموذجين حذّروا بمستوى HIGH_RISK تقريباً من الدقيقة 10–11، يعني قبل 37 دقيقة من الخطر، وقبل ما الحالة الحقيقية توصل HIGH_RISK (الدقيقة 25).
+- النموذج الجديد گال DANGER بالدقيقة 47، قبل دقيقة من بداية الخطر.</p>
+<h3>شنو يأثر بالنموذج (من الأوزان)</h3>
+<ul>
+<li>النبض، ومتوسط النبض بآخر 10 دقايق، والـHeat Index، وحرارة الجلد، و<strong>شدة الحركة</strong>، والوقت بالحر.</li>
+<li>شدة الحركة صارت مفيدة: تفرّق بين نبض عالي من مجهود ونبض عالي من حرارة.</li>
+<li><strong>قراءة التسارع والدوران اللحظية أوزانها تقريباً صفر</strong>. باقية بالمدخلات لأن المواصفات تطلبها، وفايدتها بكشف الوقوع.</li>
+</ul>
+<h2>9. أمثلة عملية</h2>
+<p>دقيقة عشوائية من كل فئة (seed ثابت، <strong>مو منتقاة</strong>)، من بيانات الاختبار، بعد الدقيقة 15:</p>
+<table>
+<thead>
+<tr>
+<th>الحقيقي (أسوأ خطر بالـ10 دقايق الجاية)</th>
+<th>أهم القراءات</th>
+<th>الاحتمالات</th>
+<th>التوقع</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NORMAL</td>
+<td>نبض 94.6، HI 28.2°C، نبض +4 بآخر 10 دقايق</td>
+<td>N 0.79، C 0.21</td>
+<td>NORMAL ✅</td>
+</tr>
+<tr>
+<td>CAUTION</td>
+<td>نبض 131، HI 22°C، نبض <strong>+52.5</strong> بآخر 10 دقايق، حركة قوية 0.61g</td>
+<td>N 0.20، C <strong>0.75</strong></td>
+<td>CAUTION ✅</td>
+</tr>
+<tr>
+<td>HIGH_RISK</td>
+<td>نبض 97، HI 27.8°C، نبض −15.7، <strong>حركة تقريباً صفر (استراحة)</strong></td>
+<td>N <strong>0.80</strong>، C 0.19</td>
+<td>NORMAL ❌</td>
+</tr>
+<tr>
+<td>DANGER</td>
+<td>نبض 181، HI 45.3°C، نبض +24.5، 24 دقيقة حارة من 60</td>
+<td>D <strong>0.95</strong></td>
+<td>DANGER ✅</td>
+</tr>
+</tbody>
+</table>
+<p>(الاحتمالات من نموذج الإصدار 3 المسلَّم. نموذج الإصدار 2 أعطى نفس التوقعات الأربعة.)</p>
+<p><strong>الخطأ بالسطر الثالث مهم:</strong> العامل كان مستريح، وبعدين رجع لشغل ثقيل خلال الـ10 دقايق، فوصل HIGH_RISK. النموذج <strong>ما يگدر يعرف إن العامل راح يرجع للشغل</strong>. هذا حد طبيعي لأي نموذج يعتمد على الحساسات بس.</p>
+<p>القيم الكاملة (raw + بعد الـStandardization + الاحتمالات) بـ<code>artifacts/example_cases.json</code>.</p>
+<h2>10. التقييم على بيانات بشر حقيقيين (PROSPIE) — الإصدار 2.2</h2>
+<p><strong>الهدف:</strong> نشوف شگد تصمد أرقام المحاكاة على ناس حقيقيين. هذا القسم يقيّم <strong>نموذج الإصدار 2</strong> (محاكاة بس، محفوظ بـ<code>artifacts/v2_synthetic_only/</code>) بدون ما يشوف PROSPIE: نفس النموذج و<code>scaler.json</code> وقاعدة الإنذار المتوازنة بالضبط. الكود: <code>src/evaluate_prospie.py</code>، والنتائج الكاملة: <code>artifacts/prospie_evaluation.json</code>.</p>
+<h3>البيانات</h3>
+<ul>
+<li>PROSPIE (Loughborough University، رخصة CC BY-NC 4.0، التفاصيل بـ<a href="DATA_SOURCE.md">DATA_SOURCE.md</a> §7).</li>
+<li>الملف فيه <strong>155 تجربة من 40 شخص</strong>، دقيقة بدقيقة. هذا أكثر من الرقم بملخص الورقة (136 / 36)، لأن الإصدار V3 فيه ظروف إضافية.</li>
+<li>كل تجربة بغرفة حرارة (25–40°C): مشي على جهاز المشي، راحة برا الغرفة، ومشي مرة ثانية.</li>
+<li><strong>39 تجربة انوگفت قبل وقتها:</strong> 35 لأن الشخص ما تحمّل الحر، و4 لأن حرارة الجسم الداخلية وصلت 39.5°C.</li>
+</ul>
+<h3>تحويلها لمدخلات جهازنا</h3>
+<table>
+<thead>
+<tr>
+<th>مدخل جهازنا</th>
+<th>من PROSPIE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>النبض</td>
+<td>HR (الفراغات لحد 10 دقايق تنملى بخط مستقيم)</td>
+</tr>
+<tr>
+<td>حرارة الجلد</td>
+<td>الساعد (lower arm). أقرب موقع للمعصم، بس مقاس بـiButton تلامسي مو MLX90614</td>
+</tr>
+<tr>
+<td>حرارة الجو والرطوبة، Heat Index</td>
+<td>حرارة ورطوبة الغرفة، وHeat Index بنفس معادلة التدريب</td>
+</tr>
+<tr>
+<td>SpO2، التسارع، الدوران</td>
+<td><strong>مو موجودة</strong> → متوسط التدريب (يعني "ماكو معلومة"). أوزان النموذج عليها تقريباً صفر (≤ 0.08)</td>
+</tr>
+<tr>
+<td>شدة الحركة</td>
+<td><strong>مو موجودة</strong> → من عمود شغل/راحة: راحة 0.02 g، مشي 0.30 g (قيم المحاكاة للراحة والشغل المتوسط)</td>
+</tr>
+<tr>
+<td>مدخلات التاريخ</td>
+<td>نفس <code>temporal_features</code> اللي يستخدمها الجهاز</td>
+</tr>
+</tbody>
+</table>
+<p><strong>الحقيقة (Ground truth)، نوعين:</strong>
+1. <strong>PSI الحقيقي:</strong> من حرارة المستقيم والنبض، بنفس قاعدة التصنيف مال التدريب بالضبط (HR0 = وسيط النبض بأول 10 دقايق راحة). والهدف أسوأ فئة بالـ10 دقايق الجاية.
+2. <strong>التوقف الحقيقي للتجربة:</strong> عدم تحمّل الحر أو وصول 39.5°C. هذا <strong>مو ضربة شمس</strong>، بس هو أقرب حدث حقيقي لـ"الشخص لازم يوگف".</p>
+<p><strong>المجموعة الرئيسية:</strong> التجارب اللي النبض وحرارة الساعد بيها مقاسة بـ90% من الدقايق أو أكثر: <strong>78 تجربة، 21 شخص، 8,317 دقيقة</strong>. 16 منها انوگفت بسبب عدم التحمّل. ظروف 1–3 ما دخلت، لأن النبض بيها مسجّل بفراغات.</p>
+<h3>النتائج (المجموعة الرئيسية)</h3>
+<p><strong>1. المقاييس السبعة</strong> (النموذج نفسه، argmax، ضد PSI بالـ10 دقايق الجاية):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>NORMAL</th>
+<th>CAUTION</th>
+<th>HIGH_RISK</th>
+<th>DANGER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision</td>
+<td>0.48</td>
+<td>0.51</td>
+<td>0.59</td>
+<td>0.69</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>0.85</td>
+<td>0.42</td>
+<td>0.50</td>
+<td>0.72</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>0.62</td>
+<td>0.46</td>
+<td>0.54</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>FPR</td>
+<td>14.4%</td>
+<td>19.5%</td>
+<td>19.3%</td>
+<td>7.4%</td>
+</tr>
+<tr>
+<td>FNR</td>
+<td>14.6%</td>
+<td>58.2%</td>
+<td>50.5%</td>
+<td>27.8%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Accuracy 56.0%، macro-F1 0.579</strong> (المحاكاة: 81.6%، 0.810).</li>
+<li>بقاعدة الإنذار المتوازنة: الإنذار (HIGH_RISK أو DANGER) <strong>FPR = 17.3%، FNR = 24.3%</strong>.</li>
+<li>Confusion Matrix بقاعدة الإنذار: <code>artifacts/prospie_confusion_matrix.png</code>. الأرقام الجاية من النموذج نفسه (argmax).</li>
+<li>الأخطاء أغلبها بين فئات متجاورة. النموذج <strong>يقلل</strong> الخطر بالنص (CAUTION يطلع NORMAL، وHIGH_RISK يطلع CAUTION)، و<strong>يبالغ</strong> بـDANGER: 488 دقيقة HIGH_RISK طلعت DANGER.</li>
+<li>69 دقيقة DANGER من 1,516 (4.6%) طلعت NORMAL أو CAUTION.</li>
+</ul>
+<p><strong>2. وقت التحذير قبل PSI:</strong>
+- الإنذار سبق <strong>PSI DANGER</strong> بـ10 دقايق أو أكثر في <strong>95%</strong> من التجارب (42 من 44)، بوسيط 25 دقيقة.
+- توقع <strong>DANGER</strong> نفسه قبل 10 دقايق: 59%، نفس المحاكاة.
+- الإنذار قبل <strong>PSI HIGH_RISK</strong> بـ10 دقايق: 66%.</p>
+<p><strong>3. التوقف الحقيقي — أهم نتيجة، وهي مو زينة:</strong>
+- بـ15 من 16 تجربة انوگفت، الإنذار كان شغّال لحظة التوقف، و<strong>بـ14 منها (88%) كان شغّال من 10 دقايق أو أكثر</strong> (وسيط 26 دقيقة). الرسم: <code>artifacts/prospie_stopped_trials.png</code>.
+- <strong>بس</strong> نفس الإنذار كان شغّال بنهاية <strong>82%</strong> من التجارب اللي كملت بدون مشكلة، و77% من 10 دقايق أو أكثر.
+- يعني الإنذار ما يفرّق زين بين "هذا الشخص راح يوگف" و"هذا شغل متعب بالحر". <strong>AUC = 0.67</strong> (0.5 = عشوائي، 1 = مثالي).</p>
+<p><strong>4. السبب الأعمق: PSI نفسه ما يفرّق بهاي البيانات:</strong>
+- <strong>33 من 60</strong> تجربة كملت بدون مشكلة وصلت PSI DANGER.
+- <strong>5 من 16</strong> تجربة انوگفت ما وصلت PSI DANGER.
+- هذا يطابق عنوان ورقة أصحاب البيانات أنفسهم: PSI ما يحدد بشكل موثوق منو راح يوصل لحد التحمّل.
+- نموذجنا متعلّم من تسميات مبنية على PSI، فما نگدر نتوقع منه يفرّق أحسن من PSI.</p>
+<h3>فحص الحساسية (هل الافتراضات غيّرت النتيجة؟)</h3>
+<table>
+<thead>
+<tr>
+<th>التغيير</th>
+<th>الدقة</th>
+<th>FPR الإنذار</th>
+<th>الإنذار شغّال بنهاية التجارب الكاملة</th>
+<th>AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الأساسي (مشي = 0.30 g)</td>
+<td>56.0%</td>
+<td>17.3%</td>
+<td>82%</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td>مشي = 0.12 g</td>
+<td>55.7%</td>
+<td>15.1%</td>
+<td>77%</td>
+<td>0.66</td>
+</tr>
+<tr>
+<td>مشي = 0.55 g</td>
+<td>56.5%</td>
+<td>20.5%</td>
+<td>89%</td>
+<td>0.66</td>
+</tr>
+<tr>
+<td>الحركة مجهولة (متوسط التدريب)</td>
+<td>57.1%</td>
+<td>16.4%</td>
+<td>79%</td>
+<td>0.66</td>
+</tr>
+<tr>
+<td>PSI بحرارة بداية شخصية بدل 36.9</td>
+<td>56.0%</td>
+<td>22.0%</td>
+<td>82%</td>
+<td>0.67</td>
+</tr>
+<tr>
+<td><strong>كل التجارب (129)</strong>، ويه النبض المتقطّع</td>
+<td>48.4%</td>
+<td>30.6%</td>
+<td>86%</td>
+<td>0.67</td>
+</tr>
+</tbody>
+</table>
+<p>النتيجة ما تعتمد على طريقة تعويض الحركة: <strong>الضعف حقيقي، مو من الافتراضات.</strong></p>
+<h3>شنو نستنتج</h3>
+<ol>
+<li>أرقام المحاكاة <strong>متفائلة</strong>. على ناس حقيقيين الدقة نزلت ~26 نقطة، والإنذارات الكاذبة صارت فوگ شرط المشروع (17% بدل &lt; 10%).</li>
+<li><strong>شرط "تحذير قبل 10 دقايق" ينطبق جزئياً:</strong> الإنذار يسبق 88% من حالات التوقف الحقيقية بـ10 دقايق، بس لأنه شغّال أغلب الوقت تحت الشغل الثقيل بالحر، مو لأنه يعرف منو راح يوگف.</li>
+<li>المشكلة الأساسية بـ<strong>التسمية (PSI)</strong> وبالفرق بين المحاكاة والواقع، أكثر مما هي بنوع النموذج.</li>
+<li><strong>حدود هذا التقييم:</strong>
+   - 21 شخص بس، شباب أصحاء، مشي بمختبر، وحرارة لحد 40°C.
+   - ماكو SpO2 ولا حساس حركة حقيقي.
+   - "التوقف" مو ضربة شمس.
+   - فالأرقام مؤشر، مو حكم نهائي.</li>
+</ol>
+<h2>11. إعادة التدريب بالبيانات الحقيقية — الإصدار 3.0 (المسلَّم)</h2>
+<p><strong>الكود:</strong> <code>src/retrain_prospie.py</code>. <strong>النتائج الكاملة:</strong> <code>artifacts/retrain_prospie.json</code>.</p>
+<h3>طريقة الاختبار (حتى ما نغش نفسنا)</h3>
+<ul>
+<li>قسمنا <strong>39 شخص</strong> من PROSPIE لـ5 مجموعات (GroupKFold حسب الشخص).</li>
+<li>كل مرة: ندرب على 4 مجموعات (مع كل بيانات المحاكاة)، ونختبر على الخامسة. <strong>كل تجارب الشخص تبقى بنفس المجموعة</strong>، فالنموذج ما يشوف الشخص ولا بأي ظرف.</li>
+<li><strong>عتبات الإنذار انضبطت بـCross-validation داخلي</strong> على أشخاص التدريب بس. بعدها انطبقت على أشخاص الاختبار.</li>
+<li>شرط اختيار العتبات: إنذارات كاذبة لكل دقيقة <strong>&lt; 10%</strong> (شرط المشروع). من بين اللي يحققون الشرط، اخترنا اللي يحذّر أكثر قبل التوقف الحقيقي وقبل HIGH_RISK.</li>
+<li>نفس <code>C = 10</code>، ونفس الـScaler، ونفس المدخلات، <strong>فكود الـESP32 ما تغيّر</strong>. تغيّرت الأوزان والعتبة بس.</li>
+</ul>
+<h3>المرشحين (على أشخاص ما شافهم النموذج، 78 تجربة، كل مرشح بعتباته المضبوطة)</h3>
+<table>
+<thead>
+<tr>
+<th>المرشح</th>
+<th>الدقة</th>
+<th>macro-F1</th>
+<th>FPR الإنذار</th>
+<th>FNR الإنذار</th>
+<th>إنذار قبل HIGH_RISK ≥10د</th>
+<th>إنذار قبل DANGER ≥10د</th>
+<th>توقف حقيقي ≥10د</th>
+<th>شغّال بنهاية التجارب الكاملة</th>
+<th>AUC توقف/كمل</th>
+<th>دقة المحاكاة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0 الإصدار 2 (محاكاة بس)</td>
+<td>56.0%</td>
+<td>0.579</td>
+<td>9.9%</td>
+<td>31.0%</td>
+<td>43%</td>
+<td>91%</td>
+<td>88%</td>
+<td>77%</td>
+<td>0.67</td>
+<td>81.6%</td>
+</tr>
+<tr>
+<td>V1 PROSPIE بس</td>
+<td>71.0%</td>
+<td>0.710</td>
+<td>9.0%</td>
+<td>17.9%</td>
+<td>26%</td>
+<td>93%</td>
+<td>88%</td>
+<td>90%</td>
+<td>0.58</td>
+<td><strong>44.3%</strong> ❌</td>
+</tr>
+<tr>
+<td>V2 محاكاة + PROSPIE (كل دقيقة وزن 1)</td>
+<td>64.7%</td>
+<td>0.657</td>
+<td>9.1%</td>
+<td>24.4%</td>
+<td>43%</td>
+<td>98%</td>
+<td>94%</td>
+<td>85%</td>
+<td>0.64</td>
+<td>81.3%</td>
+</tr>
+<tr>
+<td><strong>V3 محاكاة + PROSPIE بوزن متساوي ← المسلَّم</strong></td>
+<td><strong>69.3%</strong></td>
+<td><strong>0.698</strong></td>
+<td><strong>8.7%</strong></td>
+<td><strong>19.6%</strong></td>
+<td>34%</td>
+<td>93%</td>
+<td>94%</td>
+<td>90%</td>
+<td>0.60</td>
+<td>78.8%</td>
+</tr>
+<tr>
+<td>V4 مثل V3 + "آخر 10 دقايق قبل التوقف = DANGER"</td>
+<td>69.1%</td>
+<td>0.696</td>
+<td>8.8%</td>
+<td>19.5%</td>
+<td>34%</td>
+<td>95%</td>
+<td>94%</td>
+<td>90%</td>
+<td>0.60</td>
+<td>78.9%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ملاحظات:</strong>
+- <strong>V1 (PROSPIE بس)</strong> أدق شوية على PROSPIE، بس انهار على المحاكاة (44%). معناها تعلّم أشياء خاصة بالمختبر: مشي، و40°C ثابتة، وحركة مفروضة. ما ينفع لجهاز يُلبس بالشغل.
+- <strong>V3</strong> أحسن توازن: دقة 69% على ناس جدد (+13 نقطة)، وإنذارات كاذبة تحت 10%، وظل 79% على المحاكاة.
+- <strong>V4 ما فرق شي.</strong> دقايق "قبل التوقف" قليلة (16–29 توقف)، فتعليم الحدث الحقيقي يحتاج بيانات أكثر.
+- <strong>العتبات طلعت نفسها بكل المجموعات الخمس:</strong> 0.60 / 0.30 / دقيقتين. هذي علامة زينة على الاستقرار.
+- مع <strong>كل التجارب (129)</strong>، ومنها اللي نبضها متقطّع: V3 دقته 67.6% وFPR 14.4%. يعني جودة قراءة النبض تفرق.</p>
+<h3>النموذج المسلَّم (V3)</h3>
+<ul>
+<li><strong>التدريب:</strong> كل المحاكاة (680 جلسة) + كل PROSPIE الصالحة (129 تجربة، 39 شخص، 14,299 دقيقة). دقايق PROSPIE وزنها مرفوع حتى يتساوى المصدرين.</li>
+<li><strong>قاعدة الإنذار:</strong> <code>alarm_threshold = 0.60</code>، <code>danger_threshold = 0.30</code>، <code>confirm_minutes = 2</code>، <code>downgrade_minutes = 3</code>.</li>
+<li>المصدر: <code>artifacts/alert_config.json</code> → <code>heat_model_config.h</code>.</li>
+<li><strong>TFLite:</strong> 1,656 بايت، FULLY_CONNECTED + SOFTMAX. أكبر فرق عن sklearn ≈ 0.000001.</li>
+<li><strong>فحص كود C (<code>tests/check_host.py</code>):</strong> PASS، بتطابق 100% بالمدخلات والاحتمالات ومستوى التنبيه.</li>
+</ul>
+<h3>المقاييس السبعة للإصدار 3 (المسلَّم)</h3>
+<p><strong>على أشخاص PROSPIE ما شافهم النموذج</strong> (78 تجربة، 8,317 دقيقة، النموذج نفسه argmax، ضد أسوأ فئة PSI بالـ10 دقايق الجاية):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>NORMAL</th>
+<th>CAUTION</th>
+<th>HIGH_RISK</th>
+<th>DANGER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision</td>
+<td>0.62</td>
+<td>0.66</td>
+<td>0.72</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td>0.72</td>
+<td>0.65</td>
+<td>0.68</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>0.67</td>
+<td>0.66</td>
+<td>0.70</td>
+<td>0.77</td>
+</tr>
+<tr>
+<td>FPR</td>
+<td>6.9%</td>
+<td>16.0%</td>
+<td>15.2%</td>
+<td>5.1%</td>
+</tr>
+<tr>
+<td>FNR</td>
+<td>28.0%</td>
+<td>35.0%</td>
+<td>31.8%</td>
+<td>22.8%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Accuracy 69.3%، macro-F1 0.698.</strong></li>
+<li><strong>الإنذار (HIGH_RISK أو DANGER) بقاعدة الإنذار المسلَّمة:</strong> FPR = <strong>8.7%</strong>، FNR = <strong>19.6%</strong>. دقايق DANGER اللي ظهرت NORMAL أو CAUTION: 12 من 1,516.</li>
+</ul>
+<p><strong>Confusion Matrix</strong> (نفس الأشخاص، النموذج نفسه):</p>
+<table>
+<thead>
+<tr>
+<th>الحقيقي ↓ / التوقع →</th>
+<th>NORMAL</th>
+<th>CAUTION</th>
+<th>HIGH_RISK</th>
+<th>DANGER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NORMAL</td>
+<td><strong>805</strong></td>
+<td>312</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CAUTION</td>
+<td>471</td>
+<td><strong>1,752</strong></td>
+<td>467</td>
+<td>4</td>
+</tr>
+<tr>
+<td>HIGH_RISK</td>
+<td>25</td>
+<td>583</td>
+<td><strong>2,039</strong></td>
+<td>342</td>
+</tr>
+<tr>
+<td>DANGER</td>
+<td>0</td>
+<td>7</td>
+<td>339</td>
+<td><strong>1,170</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>على بيانات المحاكاة (Test، 120 جلسة):</strong> Accuracy 78.8%، macro-F1 0.769.</p>
+<table>
+<thead>
+<tr>
+<th>الحقيقي ↓ / التوقع →</th>
+<th>NORMAL</th>
+<th>CAUTION</th>
+<th>HIGH_RISK</th>
+<th>DANGER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NORMAL</td>
+<td><strong>5,616</strong></td>
+<td>861</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>CAUTION</td>
+<td>902</td>
+<td><strong>5,247</strong></td>
+<td>545</td>
+<td>0</td>
+</tr>
+<tr>
+<td>HIGH_RISK</td>
+<td>32</td>
+<td>838</td>
+<td><strong>2,369</strong></td>
+<td>81</td>
+</tr>
+<tr>
+<td>DANGER</td>
+<td>1</td>
+<td>33</td>
+<td>510</td>
+<td><strong>912</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>الصور الثلاث (PROSPIE بالنموذج، PROSPIE بمستوى الإنذار، المحاكاة): <code>artifacts/v3_confusion_matrices.png</code>.</li>
+<li>كل الأرقام لكل فئة: <code>artifacts/v3_metrics.csv</code>.</li>
+<li>الأخطاء كلها تقريباً بين فئات متجاورة: ولا دقيقة DANGER حقيقية طلعت NORMAL على PROSPIE.</li>
+</ul>
+<p><strong>الإصدار 3 مقابل 2 على بيانات المحاكاة (Test، 120 جلسة):</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>الإصدار 2</th>
+<th>الإصدار 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الدقة / macro-F1</td>
+<td>81.6% / 0.810</td>
+<td>78.8% / 0.769</td>
+</tr>
+<tr>
+<td>الإنذارات الكاذبة لكل دقيقة</td>
+<td>3.8%</td>
+<td><strong>2.1%</strong></td>
+</tr>
+<tr>
+<td>ورديات هادية طلعلها إنذار / ما وصلت DANGER وگال DANGER</td>
+<td>9.8% / 5.4%</td>
+<td>9.8% / 5.4%</td>
+</tr>
+<tr>
+<td>إنذار قبل DANGER بـ10 دقايق أو أكثر</td>
+<td>100%</td>
+<td>95%</td>
+</tr>
+<tr>
+<td>توقع DANGER قبل 10 دقايق أو أكثر</td>
+<td>59%</td>
+<td>39% ⚠️</td>
+</tr>
+<tr>
+<td>إنذار قبل HIGH_RISK بـ10 دقايق أو أكثر</td>
+<td>52%</td>
+<td><strong>11%</strong> ⚠️ (52% جا متأخر أو ما جا)</td>
+</tr>
+</tbody>
+</table>
+<h3>الخلاصة بصراحة</h3>
+<ol>
+<li>✅ <strong>أدق على بشر حقيقيين</strong> (56% ← 69%)، والإنذارات الكاذبة <strong>صارت تحت شرط الـ10%</strong> (8.7%).</li>
+<li>✅ <strong>شرط "تحذير قبل 10 دقايق" قبل DANGER</strong> بعده متحقق بأغلب الحالات: 93% حقيقي، و95% محاكاة.</li>
+<li>⚠️ <strong>الإنذار المبكر قبل HIGH_RISK ضعف</strong> (حقيقي: 43% للإصدار 2 بعتبات مضبوطة على الواقع، و66% بعتباته الأصلية ← 34%؛ محاكاة 52% ← 11%). السبب: العتبة صارت أعلى، والنموذج صار أكثر حذراً.</li>
+<li>⚠️ <strong>ما حلّينا مشكلة التفريق</strong> بين اللي راح يوگف واللي يكمل (AUC ~0.6 لكل المرشحين). السبب بالتسمية (PSI)، مو بالنموذج (القسم 10).</li>
+<li><strong>القرار (3 كانون الأول 2026): نسلّم الإصدار 3.</strong>
+   - <strong>الإصدار 3</strong> = إنذارات كاذبة أقل ودقة أعلى.
+   - <strong>الإصدار 2</strong> = إنذار أبكر قبل HIGH_RISK، بس إنذارات كاذبة أكثر بالواقع.
+   - الرجوع للإصدار 2: انسخ ملفات <code>artifacts/v2_synthetic_only/</code> لـ<code>artifacts/</code>، وشغّل <code>export_esp32.py</code>.</li>
+</ol>
+<h2>12. الحدود (Limitations)</h2>
+<ol>
+<li><strong>البيانات الحقيقية قليلة:</strong> 39 شخص، شباب أصحاء، بمختبر، يمشون بس. الإصدار 3 تحسّن عليها (القسم 11)، بس ما انجرّب على عمال حقيقيين ولا على الجهاز نفسه.</li>
+<li><strong>"وقت التحذير" انقاس على المحاكاة، وعلى PROSPIE بشكل جزئي.</strong> بالبيانات الحقيقية الإنذار سبق التوقف الحقيقي، بس كان شغّال هم بأغلب التجارب السليمة. سرعة تطوّر الخطر بالواقع تختلف، والحالات السريعة جداً (بداية شغل ثقيل بعز الظهر) صعب تتحذّر 10 دقايق مسبقاً.</li>
+<li><strong>الموازنة بين الإنذار المبكر والإنذارات الكاذبة قرار مو تقني.</strong> قاعدة الإصدار 3 (القسم 11) تخلي الإنذارات الكاذبة تحت 10%، بس تأخر الإنذار قبل HIGH_RISK. والأعداد صغيرة (16 توقف حقيقي، و41 وردية هادية بالمحاكاة)، فالنسب بيها تذبذب.</li>
+<li>حرارة الجلد بالمعصم مؤشر ضعيف للحرارة الداخلية، خصوصاً ويه التعرّق وأشعة الشمس المباشرة.</li>
+<li>MAX30102 يتخربط ويه الحركة القوية، والتدريب افترض ضوضاء ثابتة.</li>
+<li>Logistic Regression خطّي، فأغلب الأخطاء بين الفئات المتجاورة.</li>
+<li><strong>التسمية بـPSI ما تفرّق زين بين اللي راح يوگف واللي يكمل</strong> (القسم 10)، فالنموذج يورث هذا الضعف.</li>
+<li><strong>كود الـESP32 ما انجرّب على بورد حقيقي.</strong> منطق C انفحص على الـPC بس، و<code>.ino</code> (TFLite Micro + التوقيت) يحتاج تجربة على البورد.</li>
+</ol>
+<h2>13. قائمة التسليمات</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>المطلوب</th>
+<th>الملف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dataset</td>
+<td><code>data/heat_stroke_dataset_raw.csv</code>، والمعالج بـ<code>data/processed/</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>توثيق مصدر البيانات</td>
+<td><code>docs/DATA_SOURCE.md</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>كود المعالجة</td>
+<td><code>src/preprocess.py</code> (+ <code>generate_dataset.py</code>، <code>common.py</code>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>كود التدريب والتحويل + ضبط الإنذار</td>
+<td><code>src/train.py</code> + <code>src/tune_alert.py</code> + <code>src/retrain_prospie.py</code> (الإصدار 3)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>تقرير التقييم (7 مقاييس)</td>
+<td>هذا الملف (الإصدار 3: القسم 11) + <code>artifacts/v3_metrics.csv</code> + <code>artifacts/retrain_prospie.json</code> + <code>artifacts/evaluation_results.json</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Confusion Matrix</td>
+<td>الإصدار 3: <code>artifacts/v3_confusion_matrices.png</code>. الإصدار 2: <code>artifacts/confusion_matrix.png</code> و <code>.csv</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>النموذج النهائي</td>
+<td><code>artifacts/heat_stroke_model.tflite</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>قيم وكود الـStandardization</td>
+<td><code>artifacts/scaler.json</code>، و<code>heat_model_config.h</code>، و<code>HmHistory::end_minute()</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>ترتيب المدخلات</td>
+<td>القسم 4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>ترتيب المخرجات</td>
+<td>القسم 5</td>
+</tr>
+<tr>
+<td>11</td>
+<td>مثال عملي</td>
+<td>القسم 9 + <code>artifacts/example_cases.json</code> (+ مثال جلسة كاملة بالقسم 8: <code>example_session.png</code>)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>دليل التشغيل على ESP32-C3</td>
+<td><code>docs/ESP32_GUIDE.md</code> + <code>esp32/heat_stroke_inference/</code></td>
+</tr>
+<tr>
+<td>+</td>
+<td>إعادة التدريب بالبيانات الحقيقية (الإصدار 3)</td>
+<td><code>src/retrain_prospie.py</code> + <code>src/report_v3.py</code> + <code>artifacts/retrain_prospie.json</code> + النسخة القديمة بـ<code>artifacts/v2_synthetic_only/</code></td>
+</tr>
+<tr>
+<td>+</td>
+<td>تقييم على بيانات حقيقية (إضافي)</td>
+<td><code>src/evaluate_prospie.py</code> + <code>artifacts/prospie_evaluation.json</code> + <code>prospie_confusion_matrix.png</code> + <code>prospie_stopped_trials.png</code></td>
+</tr>
+</tbody>
+</table>
+<h2>14. الخطوات الجاية المقترحة</h2>
+<ol>
+<li><strong>انختار الإصدار 3</strong> (القسم 11). ويه بيانات أكثر، نجرّب هدف مبني على <strong>التوقف الحقيقي</strong> بدل PSI بس، حتى نرجّع الإنذار المبكر قبل HIGH_RISK.</li>
+<li>تسجيلات حقيقية من الجهاز بظروف آمنة: تقييم، وبعدين إعادة تدريب.</li>
+<li><strong>الفريق يأكد قاعدة الإنذار</strong> (القسم 11)، والأحسن بعد تجربة على ناس حقيقيين، لأن الإزعاج من الإنذارات الكاذبة يبيّن بالاستخدام.</li>
+<li>تجربة الكود على بورد ESP32-C3.</li>
+<li>الاتفاق ويه فريق التطبيق على صيغة BLE (<code>docs/ESP32_GUIDE.md</code>).</li>
+</ol>
+<h2>15. إعادة التشغيل</h2>
+<pre><code>python -m venv .venv            (Python 3.11)
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python src\generate_dataset.py
+.venv\Scripts\python src\preprocess.py
+.venv\Scripts\python src\train.py
+.venv\Scripts\python src\tune_alert.py
+.venv\Scripts\python src\export_esp32.py
+.venv\Scripts\python tests\check_host.py
+
+REM evaluation on real data (needs data/external/prospie/prospie_open_access_V3.xlsx + openpyxl)
+.venv\Scripts\python -I src\evaluate_prospie.py
+REM version 3: compare candidates on held-out participants, then deliver V3
+.venv\Scripts\python -I src\retrain_prospie.py
+.venv\Scripts\python -I src\retrain_prospie.py --deliver V3_mix_equal
+.venv\Scripts\python src\report_v3.py
+.venv\Scripts\python src\export_esp32.py
+.venv\Scripts\python tests\check_host.py
+</code></pre><h2>الصور</h2><div class="figs"><img class="wide" src="../artifacts/v3_confusion_matrices.png"><p class="small">فوگ: الإصدار 3 المسلَّم — Confusion Matrix على أشخاص PROSPIE ما شافهم النموذج (النموذج نفسه، ومستوى الإنذار)، وعلى بيانات المحاكاة.</p><img src="../artifacts/confusion_matrix.png"> <img src="../artifacts/prospie_confusion_matrix.png"><img src="../artifacts/example_session.png"> <img src="../artifacts/prospie_stopped_trials.png"></div><p class="small">الإصدار 2 (للمقارنة): Confusion Matrix على المحاكاة وعلى PROSPIE، ومثال جلسة كاملة، ومستوى الإنذار قبل كل توقف حقيقي.</p></section><section class="doc"><div class="part">الجزء 3: توثيق مصدر البيانات</div><h1>توثيق مصدر البيانات (Dataset Documentation)</h1>
+<h2>1. نوع البيانات: نوعين، ومفصولين بوضوح</h2>
+<table>
+<thead>
+<tr>
+<th>النوع</th>
+<th>الملف</th>
+<th>الاستخدام</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>مصنّعة (Synthetic)</strong>، سلاسل زمنية</td>
+<td><code>data/heat_stroke_dataset_raw.csv</code></td>
+<td>التدريب (الإصدارات 1–3) والاختبار</td>
+</tr>
+<tr>
+<td><strong>حقيقية: PROSPIE</strong> (بشر بمختبر)</td>
+<td><code>data/external/prospie/prospie_open_access_V3.xlsx</code></td>
+<td>التقييم (الإصدار 2.2)، والتدريب ويه المصنّعة (الإصدار 3)، القسم 7</td>
+</tr>
+</tbody>
+</table>
+<h3>البيانات المصنّعة — مو بيانات حقيقية</h3>
+<p>البيانات بالملف <code>data/heat_stroke_dataset_raw.csv</code> <strong>مولّدة بالحاسوب</strong> بواسطة السكربت <code>src/generate_dataset.py</code>.
+<strong>ما بيها أي قراءة من شخص حقيقي أو من الجهاز.</strong> ولا يجوز نقدّمها على أساس إنها بيانات حقيقية.</p>
+<p><strong>ليش مصنّعة؟</strong> المشروع يحتاج بيانات بيها نفس قراءات الجهاز بالضبط (ومنها SpO2 والتسارع والدوران)، دقيقة بدقيقة، ومصنّفة حسب خطر الإجهاد الحراري. ما لكينا بيانات منشورة بيها كل هذا (البحث بالقسم 7)، فولّدناها من نموذج مبني على مراجع منشورة. وجمع بيانات حقيقية لحالات خطر عالي يعرّض الناس للخطر، فما يصير بهالمرحلة.</p>
+<p><strong>ليش مو عشوائية؟</strong> مبنية على نموذج فسيولوجي مبسّط ومعايير منشورة (القسم 3)، والتصنيف من مؤشر علمي (PSI) مو من رأينا.</p>
+<h2>2. طريقة التوليد</h2>
+<p>البيانات مقسّمة على <strong>800 جلسة (Session)</strong>. كل جلسة = عامل لابس الجهاز لمدة تصل إلى <strong>4 ساعات، وكل سطر = دقيقة وحدة</strong>:</p>
+<ol>
+<li><strong>اليوم والبيئة:</strong> نختار أعلى حرارة باليوم (26–51°C) وساعة بداية الشغل (6:00–13:00). الحرارة تتبع منحنى اليوم: أبرد شي 6:00 الصبح وأحر شي 3:00 العصر. والرطوبة تقل كلما زادت الحرارة.</li>
+<li><strong>العامل:</strong> شدة الشغل (خفيف/متوسط/ثقيل)، والتأقلم على الحر (60% متأقلمين)، والعمر، ونبض الراحة، وكل شگد ياخذ استراحة (45–120 دقيقة) ومدتها (10–20 دقيقة)، ويشرب مي بالاستراحة لو لا (70% يشربون).</li>
+<li><strong>الاستراحة:</strong> يگعد بالظل، فالحرارة حوله أقل بـ2°C، وشدة الشغل = راحة، وإذا يشرب يرتفع مستوى المي بجسمه.</li>
+<li><strong>فسيولوجيا الجسم دقيقة بدقيقة:</strong>
+   - الحرارة الداخلية تتحرك ببطء نحو قيمة توازن تعتمد على الحمل الحراري والشغل والتأقلم والمي (ثابت زمني 40 دقيقة)
+   - فوق 39.6°C يبدأ نظام تبريد الجسم يفشل
+   - النبض يتغير خلال حوالي 3 دقايق من تغيّر شدة الشغل
+   - المي بالجسم تقل ويه التعرّق</li>
+<li><strong>الحالة الحالية (<code>label_now_id</code>):</strong> من مؤشر <strong>PSI</strong> (Moran 1998) المحسوب من الحرارة الداخلية والنبض <strong>الحقيقيين</strong>. وأي حرارة داخلية ≥ 40°C = DANGER.</li>
+<li><strong>الهدف (<code>label_id</code>):</strong> <strong>أعلى خطر راح يوصله العامل خلال الـ10 دقايق الجاية</strong> (الدقيقة t إلى t+10). هذا اللي يخلي النموذج يحذّر مبكراً.</li>
+<li><strong>قراءات الجهاز:</strong> متوسط دقيقة لكل حساس + ضوضاء الحساس، وقراءة لحظية للتسارع والدوران.</li>
+<li><strong>مدخلات التاريخ:</strong> تنحسب من قراءات الجهاز نفسه بنفس قواعد كود الـESP32 (القسم 5).</li>
+<li><strong>نهاية الجلسة:</strong> بعد 15 دقيقة من بداية DANGER، لأن بالواقع العامل يتسعف.</li>
+<li><strong>أعطال مقصودة:</strong> 1% قراءات مفقودة، و0.5% قيم مستحيلة (مثل 1037.55°C، خطأ معروف بالـMLX90614)، و0.5% أسطر مكررة.</li>
+</ol>
+<p><code>SEED = 42</code>، فتشغيل السكربت مرة ثانية يطلع نفس الملف بالضبط.</p>
+<p><strong>الناتج:</strong> 121,252 سطر (دقيقة)، و118,847 بعد التنظيف. 430 من الـ800 جلسة توصل DANGER. النسبة عالية عن الواقع، بس مقصودة حتى يتعلم النموذج الحالات الخطرة.</p>
+<h2>3. المراجع العلمية والافتراضات</h2>
+<table>
+<thead>
+<tr>
+<th>الجزء</th>
+<th>المصدر</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PSI = 5·(Tc−Tc0)/(39.5−Tc0) + 5·(HR−HR0)/(180−HR0)</td>
+<td>Moran DS, Shitzer A, Pandolf KB. <em>A physiological strain index to evaluate heat stress.</em> Am J Physiol 1998;275(1):R129–R134. doi:10.1152/ajpregu.1998.275.1.R129</td>
+</tr>
+<tr>
+<td>حرارة داخلية ≥ 40°C = ضربة شمس</td>
+<td>Bouchama A, Knochel JP. <em>Heat stroke.</em> N Engl J Med 2002;346(25):1978–1988. doi:10.1056/NEJMra011089 (ضربة الشمس: حرارة داخلية فوگ 40°C ويه اضطراب بالجهاز العصبي)</td>
+</tr>
+<tr>
+<td>معادلة Heat Index</td>
+<td>NOAA Weather Prediction Center, <em>The Heat Index Equation</em>, https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml (Rothfusz 1990, NWS SR 90-23 + معادلة Steadman المبسطة). الكود يطابق المعادلة والتصحيحين حرفياً</td>
+</tr>
+<tr>
+<td>حد "ساعة حارة" HI ≥ 32°C</td>
+<td>تصنيف NOAA: مستوى Extreme Caution يبدأ من 90°F (32°C)</td>
+</tr>
+<tr>
+<td>ضوضاء SHT41: ±0.2°C، ±1.8%RH</td>
+<td>Sensirion SHT4x datasheet</td>
+</tr>
+<tr>
+<td>ضوضاء MLX90614: ±0.2°C لمتوسط الدقيقة (الدقة المعلنة ±0.5°C)</td>
+<td>Melexis MLX90614 datasheet</td>
+</tr>
+<tr>
+<td>ضوضاء النبض ±2 BPM و SpO2 ±0.8% لمتوسط الدقيقة</td>
+<td><strong>افتراض منّا</strong></td>
+</tr>
+<tr>
+<td>الثوابت الزمنية (40 دقيقة للحرارة، 3 دقايق للنبض)، ومعاملات ارتفاع الحرارة، وزيادة النبض ~30 BPM لكل 1°C، وتأثير الظل والمي</td>
+<td><strong>افتراضات تقريبية منّا</strong> للنمذجة، مو مأخوذة من دراسة وحدة</td>
+</tr>
+</tbody>
+</table>
+<h2>4. الفئات (Classes)</h2>
+<table>
+<thead>
+<tr>
+<th>الفئة</th>
+<th>Index</th>
+<th>الشرط (من القيم الحقيقية)</th>
+<th>معناها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NORMAL</td>
+<td>0</td>
+<td>PSI &lt; 3</td>
+<td>إجهاد قليل أو ماكو</td>
+</tr>
+<tr>
+<td>CAUTION</td>
+<td>1</td>
+<td>3 ≤ PSI &lt; 5</td>
+<td>إجهاد منخفض: راقب واشرب مي</td>
+</tr>
+<tr>
+<td>HIGH_RISK</td>
+<td>2</td>
+<td>5 ≤ PSI &lt; 7</td>
+<td>إجهاد متوسط إلى عالي: وگّف الشغل وروح للظل</td>
+</tr>
+<tr>
+<td>DANGER</td>
+<td>3</td>
+<td>PSI ≥ 7 <strong>أو</strong> حرارة داخلية ≥ 40°C</td>
+<td>إجهاد عالي جداً أو احتمال ضربة شمس: تدخل علاجي</td>
+</tr>
+</tbody>
+</table>
+<p><strong>هدف النموذج</strong> = أعلى فئة من هذني <strong>خلال الـ10 دقايق الجاية</strong>.
+<strong>الـHeat Index وحده ما يحدد الفئة.</strong> التصنيف يعتمد على حالة الجسم.</p>
+<h2>5. أعمدة الملف</h2>
+<table>
+<thead>
+<tr>
+<th>العمود</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session_id</code>، <code>minute</code></td>
+<td>رقم الجلسة (العامل)، والدقيقة من بداية الشغل</td>
+</tr>
+<tr>
+<td>17 عمود مدخلات</td>
+<td>بنفس ترتيب الـData Contract (شوف <code>docs/REPORT.md</code>)</td>
+</tr>
+<tr>
+<td><code>label_id</code>، <code>label</code></td>
+<td><strong>الهدف:</strong> أعلى خطر بالـ10 دقايق الجاية</td>
+</tr>
+<tr>
+<td><code>label_now_id</code></td>
+<td>الحالة الحالية. للتقييم بس، <strong>مو مدخل</strong></td>
+</tr>
+<tr>
+<td><code>meta_*</code></td>
+<td>الحرارة الداخلية، PSI، شدة الشغل، المي بالجسم، الاستراحة. <strong>للتوثيق بس، ممنوع تدخل للنموذج</strong> (تسبب Data Leakage)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>مدخلات التاريخ (من الجهاز نفسه):</strong></p>
+<table>
+<thead>
+<tr>
+<th>المدخل</th>
+<th>يعني</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hr_mean_10m</code></td>
+<td>متوسط النبض بآخر 10 دقايق</td>
+</tr>
+<tr>
+<td><code>hr_delta_10m</code></td>
+<td>النبض هسه ناقص النبض قبل 10 دقايق</td>
+</tr>
+<tr>
+<td><code>skin_delta_10m</code></td>
+<td>حرارة الجلد هسه ناقص حرارتها قبل 10 دقايق</td>
+</tr>
+<tr>
+<td><code>motion_intensity_g</code></td>
+<td>شگد يتحرك العامل بهاي الدقيقة (الانحراف المعياري لمقدار التسارع)</td>
+</tr>
+<tr>
+<td><code>hot_minutes_60m</code></td>
+<td>كم دقيقة من آخر 60 كان بيها Heat Index ≥ 32°C</td>
+</tr>
+</tbody>
+</table>
+<p>أول 10 دقايق بعد تشغيل الجهاز تستخدم الموجود من التاريخ بس، بالضبط مثل الجهاز.</p>
+<h2>6. حدود هذي البيانات</h2>
+<ol>
+<li>نموذج فسيولوجي <strong>مبسّط</strong>: الجسم الحقيقي أعقد (أمراض، أدوية، تعرّق، ملابس، أشعة الشمس المباشرة على الحساس…).</li>
+<li>25% من جلسات DANGER يوصلها العامل <strong>بأول 20 دقيقة من الشغل</strong>، و3% بأول 10 دقايق (يبدي شغل ثقيل بعز الظهر). هذني صعب لو مستحيل تحذيرهم 10 دقايق مسبقاً، فما دخلوا بحساب وقت التحذير.</li>
+<li>قراءات الحركة مبسّطة: اتجاه عشوائي للمعصم + اهتزاز حسب شدة الشغل.</li>
+<li><strong>البحث عن Dataset حقيقية:</strong> انسوّى بحث (القسم 7). أنسب نتيجة هي PROSPIE: نزّلناها، وقيّمنا عليها، ودخلت بتدريب الإصدار 3.</li>
+<li><strong>قبل أي استخدام حقيقي:</strong> لازم تسجيلات حقيقية من الجهاز بظروف آمنة، ونفحص النموذج عليها ونعيد التدريب.</li>
+</ol>
+<h2>7. البحث عن بيانات حقيقية منشورة (3 كانون الأول 2026)</h2>
+<p><strong>طريقة البحث:</strong> بحث ويب بأكثر من صيغة (heat strain dataset، core temperature + heart rate + skin temperature، PhysioNet، Zenodo/Figshare/Mendeley، عمال البناء والزراعة والإطفاء)، وبعدين فتحنا صفحات أهم المرشحين.</p>
+<h3>النتيجة: مرشح وحيد مناسب فعلاً — PROSPIE</h3>
+<table>
+<thead>
+<tr>
+<th>البند</th>
+<th>التفاصيل (من صفحة المستودع نفسه)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الاسم</td>
+<td>Dataset for 'Prediction of Core Body Temperature from Multiple Variables' and 'The physiological strain index does not reliably identify individuals at risk of reaching a thermal tolerance limit' PROSPIE project</td>
+</tr>
+<tr>
+<td>المؤلفين</td>
+<td>George Havenith, Sarah Davey, Victoria Downie, Katy Griggs, Victoria Richmond — Loughborough University</td>
+</tr>
+<tr>
+<td>تاريخ النشر</td>
+<td>25 حزيران 2024 (أول ظهور 24 حزيران 2024)، الإصدار v1. نوعه بالمستودع: Online resource</td>
+</tr>
+<tr>
+<td>التمويل</td>
+<td>European Commission FP7, Project No. 229042 — PROSPIE (Protective Responsive Outer Shell for People in Industrial Environment)</td>
+</tr>
+<tr>
+<td>الرابط</td>
+<td>https://doi.org/10.17028/rd.lboro.26076577</td>
+</tr>
+<tr>
+<td>الرخصة</td>
+<td><strong>CC BY-NC 4.0</strong> (مسموح لمشروع جامعي غير تجاري، بشرط ذكر المصدر)</td>
+</tr>
+<tr>
+<td>الملف</td>
+<td><code>Prospie dataset_open access V3.xlsx</code> — 6.2 MB</td>
+</tr>
+<tr>
+<td>المشاركين</td>
+<td>حسب ملخص الورقة الثانية: 15 أنثى + 21 ذكر، 136 تجربة (101 كملت، 35 انوگفت عند حد التحمّل الحراري). حسب ملخص الورقة الأولى: 12 ذكر + 9 إناث، كل واحد 6 تجارب</td>
+</tr>
+<tr>
+<td>الظروف (حسب ملخصات الورقتين)</td>
+<td>مشي على جهاز المشي (فترتين 40–60 دقيقة بيناتهم ~15–20 دقيقة راحة)، ملابس نافذة أو عازلة. الورقة الأولى: محايد (25°C, 50%)، معتدل (35°C, 35%)، حار (40°C, 25%)، ويه أو بدون إشعاع شمسي 600 W/m². <strong>ملاحظة:</strong> ورقة "Conditions" بالملف نفسه تذكر قيم مختلفة شوية (مثلاً 40°C ويه 20% أو 35%، 33°C ويه 85%، وإشعاع 530 W/m²)، وإحنا اعتمدنا القيم المقاسة بالملف</td>
+</tr>
+<tr>
+<td>شكل البيانات</td>
+<td><strong>سلسلة زمنية</strong> (عمود Time) لكل مشارك وتجربة</td>
+</tr>
+<tr>
+<td>الأوراق المرتبطة</td>
+<td>Richmond VL, Davey S, Griggs K, Havenith G. <em>Prediction of Core Body Temperature from Multiple Variables.</em> Ann Occup Hyg 2015;59(9):1168–1178. doi:10.1093/annhyg/mev054 — و — Davey SL, Downie V, Griggs K, Havenith G. <em>The physiological strain index does not reliably identify individuals at risk of reaching a thermal tolerance limit.</em> Eur J Appl Physiol 2021;121(6):1701–1713. doi:10.1007/s00421-021-04642-3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>المتغيرات المتوفرة مقارنة بمدخلات جهازنا:</strong></p>
+<table>
+<thead>
+<tr>
+<th>مدخل جهازنا</th>
+<th>موجود بـPROSPIE؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>نبض القلب</td>
+<td>✅ (Polar / Equivital / إصبع، حسب التجربة)</td>
+</tr>
+<tr>
+<td>SpO2</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>حرارة الجلد</td>
+<td>✅ 11 موقع، منها <strong>الساعد (lower arm)</strong>، أقرب شي للمعصم. بس مقاسة بـiButton تلامسي، مو أشعة تحت حمراء مثل MLX90614</td>
+</tr>
+<tr>
+<td>حرارة الجو والرطوبة</td>
+<td>✅ (Testo 453 بالغرفة)</td>
+</tr>
+<tr>
+<td>Heat Index</td>
+<td>✅ نگدر نحسبه</td>
+</tr>
+<tr>
+<td>تسارع ودوران</td>
+<td>❌. بس اكو عمود شغل/راحة وسرعة جهاز المشي</td>
+</tr>
+<tr>
+<td><strong>حرارة الجسم الداخلية (Rectal)</strong></td>
+<td>✅ <strong>أهم شي:</strong> نگدر نحسب PSI الحقيقي (نفس طريقة تصنيفنا)</td>
+</tr>
+<tr>
+<td>أحداث توقف حقيقية</td>
+<td>✅ "End of trial — thermal intolerance" و "reaching core temperature of 39.5"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>شنو نگدر نسوي بيها:</strong>
+1. <strong>نقيّم نموذجنا على بيانات بشر حقيقيين.</strong> هذا أهم شي، لأن كل أرقامنا لحد هسه من محاكاة. SpO2 والحركة نعوّضهم بمتوسط التدريب، مثل ما يسوي الجهاز لما الحساس يفشل.
+2. نفحص إذا الإنذار يسبق <strong>التوقف الحقيقي</strong> (تجاوز 39.5°C أو عدم التحمل) بـ10 دقايق.
+3. نعيد ضبط النموذج المحاكي أو قاعدة الإنذار إذا طلع الفرق كبير.</p>
+<p><strong>حدودها:</strong> عدد قليل (39 شخص صالحين بالملف)، شباب أصحاء بالمختبر، مشي بس، والحرارة لحد 40°C، أقل من صيف العراق. ماكو SpO2 ولا حساس حركة، وحرارة الجلد مو بنفس نوع حساسنا. <strong>فما تكفي وحدها للتدريب</strong> (جربنا: النموذج المدرّب عليها بس انهار على المحاكاة، 44%)، فدمجناها ويه المصنّعة بالإصدار 3.</p>
+<h3>الحالة: نزّلناها، وقيّمنا عليها، ودخلت بتدريب الإصدار 3</h3>
+<ul>
+<li>الملف موجود بـ<code>data/external/prospie/prospie_open_access_V3.xlsx</code> (6,501,150 بايت).</li>
+<li><strong>محتواه الفعلي:</strong> 155 تجربة من 40 شخص، 17,264 دقيقة. هذا أكثر من رقم ملخص الورقة، لأن V3 فيه ظروف إضافية: 25°C بملابس عازلة، 40°C ويه رطوبة 20% أو 35%، 33°C ويه رطوبة 85%، و30–40°C ويه إشعاع شمسي على الظهر.</li>
+<li>القيمة 9999 تعني مفقود. النبض مفقود بـ31% من الدقايق، أغلبها بظروف 1–3 اللي النبض بيها مسجّل بفراغات.</li>
+<li><strong>الإصدار 2.2:</strong> استخدمناها للتقييم بس (<code>docs/REPORT.md</code> القسم 10).</li>
+<li><strong>الإصدار 3.0:</strong> دخلت <strong>بالتدريب</strong> ويه المحاكاة، بوزن متساوي. الاختبار صار على أشخاص ما شافهم النموذج (<code>docs/REPORT.md</code> القسم 11).</li>
+<li><strong>الرخصة غير تجارية:</strong> إذا المشروع صار منتج تجاري، النموذج المدرّب عليها يحتاج مراجعة الرخصة أو إذن من أصحابها.</li>
+<li><strong>الاستشهاد الرسمي</strong> (من زر Cite بصفحة المستودع، صيغة DataCite)، ولازم ينذكر وين ما نستخدمها:</li>
+</ul>
+<blockquote>
+<p>Havenith, George; Davey, Sarah; Downie, Victoria; Griggs, Katy; Richmond, Victoria (2024). Dataset for 'Prediction of Core Body Temperature from Multiple Variables' and 'The physiological strain index does not reliably identify individuals at risk of reaching a thermal tolerance limit' PROSPIE project. Loughborough University. Online resource. https://doi.org/10.17028/rd.lboro.26076577.v1 — Licence: CC BY-NC 4.0.</p>
+</blockquote>
+<h3>مرشحين ثانيين (ما تنفع هسه)</h3>
+<table>
+<thead>
+<tr>
+<th>المصدر</th>
+<th>السبب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bernard TE, Ashley CD, Uysal I, Kenney WL. <em>Ability of Basic Physiological Monitoring to Identify Excessive Occupational Heat Strain.</em> J Occup Environ Med 2026;68(6):e401–e408 (أونلاين كانون الأول 2025). doi:10.1097/JOM.0000000000003647 — 880 تجربة، بتمويل CDC/NIOSH</td>
+<td>قيم <strong>نهائية</strong> لكل تجربة، مو سلسلة زمنية. والبيانات بطلب معقول وباتفاقية استخدام بيانات</td>
+</tr>
+<tr>
+<td>PhysioNet — <em>Wrist PPG During Exercise</em> v1.0.0</td>
+<td>نبض (PPG) + حركة بالمعصم أثناء الرياضة، بس ماكو حر ولا حرارة داخلية</td>
+</tr>
+<tr>
+<td>PhysioNet — Hongn A, Bosch F, Prado L, Bonomini P. <em>Wearable Device Dataset from Induced Stress and Structured Exercise Sessions</em> v1.0.1 (2025). doi:10.13026/he0v-tf17 — Empatica E4، 36 متطوع بجلسات الضغط النفسي</td>
+<td>نبض + حرارة معصم + حركة، بس ماكو حرارة داخلية ولا تعرّض للحر</td>
+</tr>
+</tbody>
+</table></section><section class="doc"><div class="part">الجزء 4: دليل التشغيل على ESP32-C3</div><h1>دليل تشغيل النموذج على ESP32-C3 (TFLite Micro)</h1>
+<h2>الفكرة باختصار</h2>
+<ul>
+<li>الجهاز <strong>يقرا الحساسات كل ثانيتين</strong> ويجمعها.</li>
+<li><strong>كل دقيقة</strong> يحسب متوسط الدقيقة ويحدّث تاريخ آخر 60 دقيقة، ويشغّل النموذج <strong>مرة وحدة</strong>.</li>
+<li>النموذج يگول <strong>أعلى خطر متوقع خلال الـ10 دقايق الجاية</strong>، مو الحالة هسه بس.</li>
+</ul>
+<h2>الملفات اللي ياخذها مبرمج الـESP32</h2>
+<p>كلها بالمجلد <code>esp32/heat_stroke_inference/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>شنو بيه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model_data.h</code></td>
+<td>النموذج <code>heat_stroke_model.tflite</code> (1,656 بايت) كـbyte array</td>
+</tr>
+<tr>
+<td><code>heat_model_config.h</code></td>
+<td>ترتيب الـ17 مدخل، قيم Mean/Std، الحدود المسموحة، أسماء الفئات، الأوزان</td>
+</tr>
+<tr>
+<td><code>heat_model.h</code></td>
+<td><code>HmHistory</code> (تجميع الدقيقة + التاريخ + الـStandardization)، Heat Index، تنعيم التنبيه، رسالة BLE</td>
+</tr>
+<tr>
+<td><code>selftest_cases.h</code></td>
+<td>4 حالات محسوبة على الـPC، يفحص بيها الجهاز نفسه أول ما يشتغل</td>
+</tr>
+<tr>
+<td><code>heat_stroke_inference.ino</code></td>
+<td>مثال كامل (بيه فحص ذاتي عند التشغيل)</td>
+</tr>
+</tbody>
+</table>
+<p>📄 <strong>لمبرمج الـESP32 أو للذكاء الاصطناعي مالته:</strong> ابدي من <code>esp32/START_HERE_FOR_AI.md</code>. بيه المواصفات كاملة بالإنگليزي وخطوات الشغل بالترتيب.</p>
+<p>⚠️ <strong><code>model_data.h</code> و <code>heat_model_config.h</code> و <code>selftest_cases.h</code> لا تعدّلها باليد.</strong> أي تغيير يصير بـ<code>src/common.py</code>، وبعدين تعيد تشغيل الخطوات وتولّد الملفات من جديد.</p>
+<h2>الخطوات</h2>
+<h3>1. تنصيب مكتبة TFLite Micro</h3>
+<ul>
+<li><strong>Arduino IDE:</strong> من Library Manager نصّب مكتبة TensorFlow Lite Micro تدعم ESP32 (مثل <code>Chirale_TensorFlowLite</code> أو <code>TensorFlowLite_ESP32</code>). بعض المكتبات تطلب تضيف الـheader مالها بأول الملف.</li>
+<li><strong>ESP-IDF:</strong> ‏<code>idf.py add-dependency "espressif/esp-tflite-micro"</code></li>
+</ul>
+<h3>2. Op Resolver</h3>
+<p>النموذج يستخدم <strong>عمليتين بس</strong>:</p>
+<pre><code class="language-cpp">static tflite::MicroMutableOpResolver&lt;2&gt; resolver;
+resolver.AddFullyConnected();
+resolver.AddSoftmax();
+</code></pre>
+<h3>3. Tensor Arena</h3>
+<p>8 KB تكفي وبيها مجال. بعد <code>AllocateTensors()</code> اطبع <code>interpreter-&gt;arena_used_bytes()</code> وصغّرها إذا تحتاج ذاكرة.</p>
+<h3>4. الحلقة الرئيسية</h3>
+<pre><code class="language-cpp">HmHistory history;        // global: لازم يبقى عايش طول التشغيل (بيه تاريخ 60 دقيقة)
+HmAlertState alert;
+
+// كل 2 ثانية:
+history.add_sample(readings);          // أي حساس فشل بهالقراءة -&gt; حط NAN
+
+// كل 60 ثانية:
+float x[HM_NUM_FEATURES];
+uint8_t st = history.end_minute(x);    // يبني الـ17 مدخل ويسوي Standardization
+if (st == HM_OK) {
+  // x -&gt; input tensor, Invoke(), output = 4 احتمالات
+  int raw   = hm_decide(prob);                // قاعدة الإنذار المضبوطة (العتبات)
+  int level = hm_update_alert(alert, raw);    // تأكيد دقيقتين + نزول بطيء
+}
+</code></pre>
+<p><strong>الوحدات لازم تكون مثل التدريب بالضبط:</strong></p>
+<table>
+<thead>
+<tr>
+<th>القراءة</th>
+<th>الوحدة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التسارع</td>
+<td><strong>g</strong> (مدى ±4g)</td>
+</tr>
+<tr>
+<td>الدوران</td>
+<td><strong>°/s</strong> (مدى ±500°/s)</td>
+</tr>
+<tr>
+<td>الحرارة</td>
+<td>°C</td>
+</tr>
+<tr>
+<td>الرطوبة</td>
+<td>%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>شنو تسوي <code>end_minute()</code>:</strong>
+- تاخذ متوسط القراءات الصحيحة بالدقيقة. أي قراءة برا الحدود تنرمي.
+- تحسب Heat Index من متوسط الحرارة والرطوبة.
+- التسارع والدوران = آخر قراءة صحيحة.
+- <code>motion_intensity_g</code> = الانحراف المعياري لمقدار التسارع |a| خلال الدقيقة.
+- تحدّث التاريخ وتحسب: <code>hr_mean_10m</code>، <code>hr_delta_10m</code>، <code>skin_delta_10m</code>، <code>hot_minutes_60m</code>.
+- تسوي الـStandardization بقيم Mean/Std من التدريب.</p>
+<p><strong>المخرجات:</strong> float32 ‎[1,4] = احتمال إن <strong>أسوأ حالة بالـ10 دقايق الجاية</strong> تكون:
+<code>0 NORMAL, 1 CAUTION, 2 HIGH_RISK, 3 DANGER</code></p>
+<p><strong>قاعدة الإنذار</strong> (الإعدادات بـ<code>heat_model_config.h</code>، مضبوطة بـ<code>src/retrain_prospie.py</code> على بيانات حقيقية (الإصدار 3)):</p>
+<table>
+<thead>
+<tr>
+<th>الدالة</th>
+<th>شنو تسوي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hm_decide(prob)</code></td>
+<td>إنذار إذا P(HIGH_RISK)+P(DANGER) ≥ <code>HM_ALARM_THRESHOLD</code> (0.60، الإصدار 3). DANGER إذا P(DANGER) ≥ <code>HM_DANGER_THRESHOLD</code> (0.30). غير هيچ، الأعلى بين NORMAL و CAUTION</td>
+</tr>
+<tr>
+<td><code>hm_update_alert()</code></td>
+<td>الدخول للإنذار يحتاج <code>HM_CONFIRM_MINUTES</code> (2) دقايق متتالية، وبيناتهم يعرض CAUTION. الصعود من HIGH_RISK لـDANGER فوري. النزول بعد <code>HM_DOWNGRADE_MINUTES</code> (3) دقايق أقل</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>نفس المنطق بالضبط انحسبت بيه نتائج وقت التحذير بالتقرير، وانفحص C ضد Python.</li>
+<li><strong>HIGH_RISK أو DANGER</strong> = إنذار: صوت أو هزاز + "وگّف الشغل وروح للظل".</li>
+<li><strong>لتغيير التوازن</strong> بين الإنذار المبكر والإنذارات الكاذبة: لا تغيّر الأرقام باليد. القاعدة الحالية (الإصدار 3) تنضبط بـ<code>src/retrain_prospie.py --deliver</code>، وبعدها <code>export_esp32.py</code>. التفاصيل بالتقرير القسم 11، والترتيب الكامل بالقسم 15.</li>
+</ul>
+<h2>حالات خاصة</h2>
+<table>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>شنو يصير</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ماكو ولا قراءة صحيحة للنبض أو SpO2 أو حرارة الجلد بالدقيقة</td>
+<td>النموذج ما يشتغل، يطلع <code>HM_ERR_PHYSIO</code>، والدقيقة ما تنضاف للتاريخ</td>
+</tr>
+<tr>
+<td>ماكو قراءة صحيحة للحرارة أو الرطوبة</td>
+<td>النموذج ما يشتغل، يطلع <code>HM_ERR_ENV</code></td>
+</tr>
+<tr>
+<td>MPU6050 ما يرد</td>
+<td>الحركة تتعوّض بمتوسط التدريب ويكمل النموذج</td>
+</tr>
+<tr>
+<td>أول 10 دقايق بعد التشغيل</td>
+<td>النموذج يشتغل بالتاريخ الموجود (مثل التدريب). <code>minutes_of_history() &lt; 11</code> تعني "تسخين"، ويطلع flag بالـBLE</td>
+</tr>
+<tr>
+<td>إعادة تشغيل الجهاز</td>
+<td>التاريخ يضيع ويبدي من الصفر، وهذا مقبول</td>
+</tr>
+</tbody>
+</table>
+<h2>فحص صحة التشغيل</h2>
+<ul>
+<li><code>hm_predict_plain()</code> تحسب نفس النتيجة بـC عادي، فلازم تطلع نفس فئة TFLite. المثال يطبع الاثنين.</li>
+<li><code>tests/check_host.py</code> شغّل كود <code>heat_model.h</code> على الـPC:</li>
+<li>31 جلسة كاملة (1,488 دقيقة) من بيانات الاختبار انقرت دقيقة بدقيقة</li>
+<li>5,000 احتمال عشوائي لفحص قاعدة الإنذار بكل حالاتها</li>
+<li>النتيجة: الـ17 مدخل والاحتمالات ومستوى التنبيه <strong>طابقت Python بالكامل</strong>.</li>
+<li><strong>فحص ذاتي عند التشغيل:</strong> الـ<code>.ino</code> يشغّل 4 حالات من <code>selftest_cases.h</code> (نفس <code>artifacts/example_cases.json</code> بدقة كاملة) على TFLite وعلى C عادي، ويطبع <code>SELF-TEST PASS</code> إذا طابقت الـPC. إذا فشل يوقف، لأن الإنذارات راح تطلع غلط.</li>
+<li>انفحص على الـPC: <code>tests/selftest_host.cpp</code> يطلع PASS، والـsketch كله انبنى على الـPC بمكتبة TFLite بديلة (mock) وطلع PASS، وTFLite الحقيقي على الـPC يطابق الحالات (فرق أقل من 0.0000002).</li>
+<li><strong>ما انجرّب على بورد ESP32 حقيقي.</strong> أول تجربة على البورد: لازم يطلع <code>SELF-TEST PASS</code>.</li>
+</ul>
+<h2>رسالة BLE (اقتراح، الصيغة 2)</h2>
+<p>4 بايتات بالـManufacturer Data:</p>
+<table>
+<thead>
+<tr>
+<th>Byte</th>
+<th>المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>إصدار الصيغة = 2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>مستوى التنبيه 0..3 (أسوأ خطر متوقع بالـ10 دقايق الجاية)، أو <code>0xFF</code> = ماكو نتيجة</td>
+</tr>
+<tr>
+<td>2</td>
+<td>احتمال الإنذار بالـ10 دقايق الجاية = P(HIGH_RISK)+P(DANGER)، من 0 إلى 100%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Flags: bit0 خطأ حساس جسم، bit1 خطأ حساس بيئة، bit2 وقوع، bit3 تسخين (أقل من 10 دقايق تاريخ)</td>
+</tr>
+</tbody>
+</table>
+<p>الدالة الجاهزة: <code>hm_pack_ble()</code>.</p></section></body></html>

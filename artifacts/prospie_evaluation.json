@@ -1,0 +1,2551 @@
+{
+  "source": "PROSPIE open access V3 (CC BY-NC 4.0); see docs/DATA_SOURCE.md",
+  "model": "artifacts/v2_synthetic_only: heat_stroke_model.tflite + alert_config.json (trained on synthetic data only) + artifacts/scaler.json",
+  "alert_rule": {
+    "option": "2_balanced",
+    "mode": "threshold",
+    "alarm_threshold": 0.5,
+    "danger_threshold": 0.3,
+    "confirm_minutes": 2,
+    "downgrade_minutes": 3
+  },
+  "mapping": {
+    "skin_temp_c": "lower-arm skin (iButton)",
+    "spo2/acc/gyro": "training mean (not in PROSPIE)",
+    "motion_intensity_g": {
+      "rest": 0.02,
+      "work": 0.3
+    },
+    "interpolation_gap_max_min": 10,
+    "PSI": "Moran 1998, Tre0=36.9 (as training), HR0 = median HR of minutes 0-9"
+  },
+  "raw": {
+    "rows": 17264,
+    "trials": 155,
+    "participants": 40
+  },
+  "trials_skipped_unfillable_gaps": [
+    {
+      "condition": 1,
+      "participant": 3,
+      "outcome": "stopped_intolerance",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 2,
+      "participant": 3,
+      "outcome": "stopped_intolerance",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 2,
+      "participant": 5,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 2,
+      "participant": 11,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 2,
+      "participant": 12,
+      "outcome": "stopped_core_39.5",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 2,
+      "participant": 14,
+      "outcome": "stopped_intolerance",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 2,
+      "participant": 16,
+      "outcome": "stopped_intolerance",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 6,
+      "participant": 31,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 6,
+      "participant": 36,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 6,
+      "participant": 42,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 6,
+      "participant": 46,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 7,
+      "participant": 29,
+      "outcome": "completed",
+      "missing": [
+        "ambient_temp_c",
+        "humidity_pct"
+      ]
+    },
+    {
+      "condition": 7,
+      "participant": 36,
+      "outcome": "completed",
+      "missing": [
+        "ambient_temp_c",
+        "humidity_pct"
+      ]
+    },
+    {
+      "condition": 8,
+      "participant": 34,
+      "outcome": "stopped_intolerance",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 8,
+      "participant": 44,
+      "outcome": "stopped_core_39.5",
+      "missing": [
+        "skin_lower_arm_c",
+        "ambient_temp_c",
+        "humidity_pct"
+      ]
+    },
+    {
+      "condition": 8,
+      "participant": 47,
+      "outcome": "stopped_intolerance",
+      "missing": [
+        "ambient_temp_c",
+        "humidity_pct"
+      ]
+    },
+    {
+      "condition": 8,
+      "participant": 48,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 9,
+      "participant": 32,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 9,
+      "participant": 39,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 9,
+      "participant": 44,
+      "outcome": "completed",
+      "missing": [
+        "ambient_temp_c",
+        "humidity_pct"
+      ]
+    },
+    {
+      "condition": 10,
+      "participant": 31,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 10,
+      "participant": 43,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 11,
+      "participant": 30,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 11,
+      "participant": 32,
+      "outcome": "stopped_intolerance",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 11,
+      "participant": 35,
+      "outcome": "completed",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    },
+    {
+      "condition": 11,
+      "participant": 41,
+      "outcome": "stopped_intolerance",
+      "missing": [
+        "skin_lower_arm_c"
+      ]
+    }
+  ],
+  "cohorts": {
+    "main_HR_and_skin_measured_90pct": {
+      "trials": 78,
+      "minutes": 8317,
+      "target_class_counts": {
+        "NORMAL": 1118,
+        "CAUTION": 2694,
+        "HIGH_RISK": 2989,
+        "DANGER": 1516
+      },
+      "metrics_model_argmax_vs_next10_PSI": {
+        "accuracy": 0.5596970061320188,
+        "macro_f1": 0.5786105252715605,
+        "macro_precision": 0.5655450797787457,
+        "macro_recall": 0.6223107460308493,
+        "per_class": {
+          "NORMAL": {
+            "precision": 0.48014077425842133,
+            "recall": 0.8542039355992844,
+            "f1": 0.6147409076279369,
+            "support": 1118,
+            "FPR": 0.14363105986942631,
+            "FNR": 0.14579606440071557
+          },
+          "CAUTION": {
+            "precision": 0.5060728744939271,
+            "recall": 0.41759465478841873,
+            "f1": 0.4575960951799878,
+            "support": 2694,
+            "FPR": 0.19526942913035747,
+            "FNR": 0.5824053452115813
+          },
+          "HIGH_RISK": {
+            "precision": 0.5898764447987246,
+            "recall": 0.49514887922382067,
+            "f1": 0.5383775918515824,
+            "support": 2989,
+            "FPR": 0.19313063063063063,
+            "FNR": 0.5048511207761793
+          },
+          "DANGER": {
+            "precision": 0.6860902255639098,
+            "recall": 0.7222955145118733,
+            "f1": 0.7037275064267352,
+            "support": 1516,
+            "FPR": 0.07366563740626378,
+            "FNR": 0.27770448548812665
+          }
+        },
+        "confusion_matrix": [
+          [
+            955,
+            159,
+            4,
+            0
+          ],
+          [
+            883,
+            1125,
+            673,
+            13
+          ],
+          [
+            150,
+            871,
+            1480,
+            488
+          ],
+          [
+            1,
+            68,
+            352,
+            1095
+          ]
+        ],
+        "alert_level_HIGH_RISK_or_DANGER": {
+          "FPR": 0.18100734522560336,
+          "FNR": 0.24195338512763595,
+          "danger_predicted_as_normal_or_caution": 69
+        }
+      },
+      "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+        "accuracy": 0.5500781531802332,
+        "macro_f1": 0.56845298455442,
+        "macro_precision": 0.550609722408056,
+        "macro_recall": 0.6230014458540151,
+        "per_class": {
+          "NORMAL": {
+            "precision": 0.5024284943335132,
+            "recall": 0.832737030411449,
+            "f1": 0.6267250084146752,
+            "support": 1118,
+            "FPR": 0.12807334351993332,
+            "FNR": 0.167262969588551
+          },
+          "CAUTION": {
+            "precision": 0.5150375939849624,
+            "recall": 0.4576837416481069,
+            "f1": 0.4846698113207547,
+            "support": 2694,
+            "FPR": 0.20647341276898454,
+            "FNR": 0.5423162583518931
+          },
+          "HIGH_RISK": {
+            "precision": 0.5819951338199514,
+            "recall": 0.40013382402141184,
+            "f1": 0.4742268041237113,
+            "support": 2989,
+            "FPR": 0.16122372372372373,
+            "FNR": 0.5998661759785882
+          },
+          "DANGER": {
+            "precision": 0.6029776674937966,
+            "recall": 0.8014511873350924,
+            "f1": 0.6881903143585386,
+            "support": 1516,
+            "FPR": 0.11762976032936333,
+            "FNR": 0.19854881266490765
+          }
+        },
+        "confusion_matrix": [
+          [
+            931,
+            182,
+            5,
+            0
+          ],
+          [
+            806,
+            1233,
+            624,
+            31
+          ],
+          [
+            115,
+            909,
+            1196,
+            769
+          ],
+          [
+            1,
+            70,
+            230,
+            1215
+          ]
+        ],
+        "alert_level_HIGH_RISK_or_DANGER": {
+          "FPR": 0.1731374606505771,
+          "FNR": 0.24306326304106549,
+          "danger_predicted_as_normal_or_caution": 71
+        }
+      },
+      "lead_vs_PSI": {
+        "alarm_before_PSI_DANGER": {
+          "n": 44,
+          "onset_before_min20_not_judged": 0,
+          "pct_10min_or_more": 0.9545454545454546,
+          "pct_before_onset": 0.9772727272727273,
+          "pct_late_or_missed": 0.022727272727272728,
+          "median_lead_min": 25.0
+        },
+        "DANGER_predicted_before_PSI_DANGER": {
+          "n": 44,
+          "onset_before_min20_not_judged": 0,
+          "pct_10min_or_more": 0.5909090909090909,
+          "pct_before_onset": 0.8181818181818182,
+          "pct_late_or_missed": 0.18181818181818182,
+          "median_lead_min": 14.0
+        },
+        "alarm_before_PSI_HIGH_RISK": {
+          "n": 74,
+          "onset_before_min20_not_judged": 2,
+          "pct_10min_or_more": 0.6621621621621622,
+          "pct_before_onset": 0.8108108108108109,
+          "pct_late_or_missed": 0.1891891891891892,
+          "median_lead_min": 13.0
+        }
+      },
+      "false_alarm_trials": {
+        "trials_never_PSI_HIGH_RISK": 2,
+        "with_alarm": 1,
+        "trials_never_PSI_DANGER": 34,
+        "with_DANGER_shown": 14
+      },
+      "real_stops": {
+        "stopped_trials": 16,
+        "by_reason": {
+          "stopped_intolerance": 16,
+          "stopped_core_39.5": 0
+        },
+        "alarm_on_at_stop": 0.9375,
+        "alarm_on_10min_or_more_before_stop": 0.875,
+        "median_alarm_minutes_before_stop": 26.0,
+        "DANGER_shown_at_stop": 0.9375,
+        "PSI_class_at_stop_counts": {
+          "NORMAL": 1,
+          "CAUTION": 0,
+          "HIGH_RISK": 4,
+          "DANGER": 11
+        },
+        "completed_trials": 62,
+        "completed_with_any_alarm": 0.8548387096774194,
+        "pct_minutes_alarm_completed": 0.4692210170446542,
+        "pct_minutes_alarm_stopped": 0.6067323481116584,
+        "completed_alarm_on_at_planned_end": 0.8225806451612904,
+        "completed_alarm_on_10min_or_more_at_end": 0.7741935483870968,
+        "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6658266129032258
+      }
+    },
+    "all_usable_trials": {
+      "trials": 129,
+      "minutes": 14299,
+      "target_class_counts": {
+        "NORMAL": 1980,
+        "CAUTION": 4531,
+        "HIGH_RISK": 5185,
+        "DANGER": 2603
+      },
+      "metrics_model_argmax_vs_next10_PSI": {
+        "accuracy": 0.4837401216868312,
+        "macro_f1": 0.5008608256063646,
+        "macro_precision": 0.4840553661222772,
+        "macro_recall": 0.537374594054531,
+        "per_class": {
+          "NORMAL": {
+            "precision": 0.49398073836276085,
+            "recall": 0.6217171717171717,
+            "f1": 0.5505366726296959,
+            "support": 1980,
+            "FPR": 0.10236220472440945,
+            "FNR": 0.3782828282828283
+          },
+          "CAUTION": {
+            "precision": 0.4342397336293008,
+            "recall": 0.3453983668064445,
+            "f1": 0.3847572218807621,
+            "support": 4531,
+            "FPR": 0.20874283374283376,
+            "FNR": 0.6546016331935555
+          },
+          "HIGH_RISK": {
+            "precision": 0.4792953557538321,
+            "recall": 0.40405014464802314,
+            "f1": 0.43846797823357053,
+            "support": 5185,
+            "FPR": 0.24972569673030504,
+            "FNR": 0.5959498553519769
+          },
+          "DANGER": {
+            "precision": 0.528705636743215,
+            "recall": 0.7783326930464848,
+            "f1": 0.6296814296814297,
+            "support": 2603,
+            "FPR": 0.15441176470588236,
+            "FNR": 0.22166730695351516
+          }
+        },
+        "confusion_matrix": [
+          [
+            1231,
+            608,
+            137,
+            4
+          ],
+          [
+            1058,
+            1565,
+            1676,
+            232
+          ],
+          [
+            200,
+            1320,
+            2095,
+            1570
+          ],
+          [
+            3,
+            111,
+            463,
+            2026
+          ]
+        ],
+        "alert_level_HIGH_RISK_or_DANGER": {
+          "FPR": 0.31469820304100754,
+          "FNR": 0.2098099640472522,
+          "danger_predicted_as_normal_or_caution": 114
+        }
+      },
+      "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+        "accuracy": 0.47150150360165044,
+        "macro_f1": 0.4877171944133757,
+        "macro_precision": 0.4764721768531138,
+        "macro_recall": 0.5353529631442705,
+        "per_class": {
+          "NORMAL": {
+            "precision": 0.5216825672159584,
+            "recall": 0.6075757575757575,
+            "f1": 0.5613625758282781,
+            "support": 1980,
+            "FPR": 0.08953648835132721,
+            "FNR": 0.3924242424242424
+          },
+          "CAUTION": {
+            "precision": 0.4503138075313807,
+            "recall": 0.38004855440300156,
+            "f1": 0.41220825852782766,
+            "support": 4531,
+            "FPR": 0.21519246519246518,
+            "FNR": 0.6199514455969984
+          },
+          "HIGH_RISK": {
+            "precision": 0.46473265073947667,
+            "recall": 0.3151398264223722,
+            "f1": 0.37558901275715434,
+            "support": 5185,
+            "FPR": 0.20649550142637701,
+            "FNR": 0.6848601735776277
+          },
+          "DANGER": {
+            "precision": 0.4691596819256394,
+            "recall": 0.8386477141759509,
+            "f1": 0.6017089305402425,
+            "support": 2603,
+            "FPR": 0.21118331053351574,
+            "FNR": 0.16135228582404917
+          }
+        },
+        "confusion_matrix": [
+          [
+            1203,
+            647,
+            120,
+            10
+          ],
+          [
+            946,
+            1722,
+            1458,
+            405
+          ],
+          [
+            155,
+            1341,
+            1634,
+            2055
+          ],
+          [
+            2,
+            114,
+            304,
+            2183
+          ]
+        ],
+        "alert_level_HIGH_RISK_or_DANGER": {
+          "FPR": 0.3060973736753187,
+          "FNR": 0.20698510529019004,
+          "danger_predicted_as_normal_or_caution": 116
+        }
+      },
+      "lead_vs_PSI": {
+        "alarm_before_PSI_DANGER": {
+          "n": 75,
+          "onset_before_min20_not_judged": 0,
+          "pct_10min_or_more": 0.9466666666666667,
+          "pct_before_onset": 0.9866666666666667,
+          "pct_late_or_missed": 0.013333333333333334,
+          "median_lead_min": 27.0
+        },
+        "DANGER_predicted_before_PSI_DANGER": {
+          "n": 75,
+          "onset_before_min20_not_judged": 0,
+          "pct_10min_or_more": 0.68,
+          "pct_before_onset": 0.8933333333333333,
+          "pct_late_or_missed": 0.10666666666666667,
+          "median_lead_min": 16.0
+        },
+        "alarm_before_PSI_HIGH_RISK": {
+          "n": 119,
+          "onset_before_min20_not_judged": 4,
+          "pct_10min_or_more": 0.7310924369747899,
+          "pct_before_onset": 0.8739495798319328,
+          "pct_late_or_missed": 0.12605042016806722,
+          "median_lead_min": 16.0
+        }
+      },
+      "false_alarm_trials": {
+        "trials_never_PSI_HIGH_RISK": 6,
+        "with_alarm": 5,
+        "trials_never_PSI_DANGER": 54,
+        "with_DANGER_shown": 29
+      },
+      "real_stops": {
+        "stopped_trials": 29,
+        "by_reason": {
+          "stopped_intolerance": 27,
+          "stopped_core_39.5": 2
+        },
+        "alarm_on_at_stop": 0.9655172413793104,
+        "alarm_on_10min_or_more_before_stop": 0.9310344827586207,
+        "median_alarm_minutes_before_stop": 27.0,
+        "DANGER_shown_at_stop": 0.896551724137931,
+        "PSI_class_at_stop_counts": {
+          "NORMAL": 1,
+          "CAUTION": 2,
+          "HIGH_RISK": 7,
+          "DANGER": 19
+        },
+        "completed_trials": 100,
+        "completed_with_any_alarm": 0.9,
+        "pct_minutes_alarm_completed": 0.5562125179491512,
+        "pct_minutes_alarm_stopped": 0.6439024390243903,
+        "completed_alarm_on_at_planned_end": 0.86,
+        "completed_alarm_on_10min_or_more_at_end": 0.83,
+        "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6674137931034483
+      }
+    }
+  },
+  "sensitivity_main_cohort": {
+    "motion: work_0.30g (main)": {
+      "trials": 78,
+      "argmax_acc": 0.56,
+      "argmax_macroF1": 0.579,
+      "alert_acc": 0.55,
+      "alert_macroF1": 0.568,
+      "alarm_FPR": 0.173,
+      "alarm_FNR": 0.243,
+      "HR_lead10": "66%",
+      "DZ_lead10": "95%",
+      "stop_alarm_on": "94%",
+      "stop_alarm10": "88%",
+      "completed_any_alarm": "85%",
+      "completed_alarm_at_end": "82%",
+      "AUC_stop_vs_completed": 0.666
+    },
+    "motion: work_0.12g": {
+      "trials": 78,
+      "argmax_acc": 0.557,
+      "argmax_macroF1": 0.574,
+      "alert_acc": 0.549,
+      "alert_macroF1": 0.567,
+      "alarm_FPR": 0.151,
+      "alarm_FNR": 0.258,
+      "HR_lead10": "59%",
+      "DZ_lead10": "95%",
+      "stop_alarm_on": "94%",
+      "stop_alarm10": "88%",
+      "completed_any_alarm": "81%",
+      "completed_alarm_at_end": "77%",
+      "AUC_stop_vs_completed": 0.661
+    },
+    "motion: work_0.55g": {
+      "trials": 78,
+      "argmax_acc": 0.565,
+      "argmax_macroF1": 0.583,
+      "alert_acc": 0.548,
+      "alert_macroF1": 0.566,
+      "alarm_FPR": 0.205,
+      "alarm_FNR": 0.21,
+      "HR_lead10": "69%",
+      "DZ_lead10": "98%",
+      "stop_alarm_on": "94%",
+      "stop_alarm10": "88%",
+      "completed_any_alarm": "92%",
+      "completed_alarm_at_end": "89%",
+      "AUC_stop_vs_completed": 0.663
+    },
+    "motion: unknown (train mean)": {
+      "trials": 78,
+      "argmax_acc": 0.571,
+      "argmax_macroF1": 0.59,
+      "alert_acc": 0.558,
+      "alert_macroF1": 0.576,
+      "alarm_FPR": 0.164,
+      "alarm_FNR": 0.247,
+      "HR_lead10": "65%",
+      "DZ_lead10": "95%",
+      "stop_alarm_on": "94%",
+      "stop_alarm10": "88%",
+      "completed_any_alarm": "84%",
+      "completed_alarm_at_end": "79%",
+      "AUC_stop_vs_completed": 0.659
+    },
+    "labels: individual Tre0": {
+      "trials": 78,
+      "argmax_acc": 0.56,
+      "argmax_macroF1": 0.582,
+      "alert_acc": 0.547,
+      "alert_macroF1": 0.565,
+      "alarm_FPR": 0.22,
+      "alarm_FNR": 0.207,
+      "HR_lead10": "75%",
+      "DZ_lead10": "100%",
+      "stop_alarm_on": "94%",
+      "stop_alarm10": "88%",
+      "completed_any_alarm": "85%",
+      "completed_alarm_at_end": "82%",
+      "AUC_stop_vs_completed": 0.666
+    }
+  },
+  "per_trial": [
+    {
+      "id": "c1_p1",
+      "condition": 1,
+      "participant": 1,
+      "outcome": "completed",
+      "hr0": 61.7,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 37,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p2",
+      "condition": 1,
+      "participant": 2,
+      "outcome": "stopped_intolerance",
+      "hr0": 53.3,
+      "hr_measured": 0.20689655172413793,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 25,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p4",
+      "condition": 1,
+      "participant": 4,
+      "outcome": "completed",
+      "hr0": 77.8,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 38,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p5",
+      "condition": 1,
+      "participant": 5,
+      "outcome": "completed",
+      "hr0": 75.5,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 37,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p6",
+      "condition": 1,
+      "participant": 6,
+      "outcome": "completed",
+      "hr0": 67.8,
+      "hr_measured": 0.20588235294117646,
+      "skin_measured": 1.0,
+      "minutes": 136,
+      "max_PSI_class": 1,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 33,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p7",
+      "condition": 1,
+      "participant": 7,
+      "outcome": "stopped_intolerance",
+      "hr0": 67.6,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 30,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p8",
+      "condition": 1,
+      "participant": 8,
+      "outcome": "completed",
+      "hr0": 75.1,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 35,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p9",
+      "condition": 1,
+      "participant": 9,
+      "outcome": "stopped_intolerance",
+      "hr0": 88.4,
+      "hr_measured": 0.2033898305084746,
+      "skin_measured": 1.0,
+      "minutes": 118,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 32,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p10",
+      "condition": 1,
+      "participant": 10,
+      "outcome": "completed",
+      "hr0": 72.6,
+      "hr_measured": 0.1984732824427481,
+      "skin_measured": 1.0,
+      "minutes": 131,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 33,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p11",
+      "condition": 1,
+      "participant": 11,
+      "outcome": "completed",
+      "hr0": 73.5,
+      "hr_measured": 0.1984126984126984,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p12",
+      "condition": 1,
+      "participant": 12,
+      "outcome": "completed",
+      "hr0": 96.0,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p13",
+      "condition": 1,
+      "participant": 13,
+      "outcome": "completed",
+      "hr0": 67.8,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 37,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p14",
+      "condition": 1,
+      "participant": 14,
+      "outcome": "stopped_intolerance",
+      "hr0": 71.6,
+      "hr_measured": 0.20689655172413793,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 29,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p15",
+      "condition": 1,
+      "participant": 15,
+      "outcome": "stopped_core_39.5",
+      "hr0": 75.3,
+      "hr_measured": 0.1981981981981982,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 29,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p16",
+      "condition": 1,
+      "participant": 16,
+      "outcome": "stopped_intolerance",
+      "hr0": 98.1,
+      "hr_measured": 0.20833333333333334,
+      "skin_measured": 1.0,
+      "minutes": 48,
+      "max_PSI_class": 1,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 31,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p17",
+      "condition": 1,
+      "participant": 17,
+      "outcome": "completed",
+      "hr0": 75.7,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c1_p18",
+      "condition": 1,
+      "participant": 18,
+      "outcome": "completed",
+      "hr0": 82.9,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p1",
+      "condition": 2,
+      "participant": 1,
+      "outcome": "completed",
+      "hr0": 84.1,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p2",
+      "condition": 2,
+      "participant": 2,
+      "outcome": "stopped_intolerance",
+      "hr0": 63.6,
+      "hr_measured": 0.21311475409836064,
+      "skin_measured": 1.0,
+      "minutes": 61,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 29,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p4",
+      "condition": 2,
+      "participant": 4,
+      "outcome": "completed",
+      "hr0": 78.1,
+      "hr_measured": 0.19834710743801653,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p6",
+      "condition": 2,
+      "participant": 6,
+      "outcome": "completed",
+      "hr0": 78.19999999999999,
+      "hr_measured": 0.20610687022900764,
+      "skin_measured": 1.0,
+      "minutes": 131,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p7",
+      "condition": 2,
+      "participant": 7,
+      "outcome": "completed",
+      "hr0": 73.0,
+      "hr_measured": 0.19548872180451127,
+      "skin_measured": 1.0,
+      "minutes": 133,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p8",
+      "condition": 2,
+      "participant": 8,
+      "outcome": "completed",
+      "hr0": 66.8,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 37,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p9",
+      "condition": 2,
+      "participant": 9,
+      "outcome": "stopped_intolerance",
+      "hr0": 88.69999999999999,
+      "hr_measured": 0.2032520325203252,
+      "skin_measured": 1.0,
+      "minutes": 123,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 27,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p10",
+      "condition": 2,
+      "participant": 10,
+      "outcome": "stopped_intolerance",
+      "hr0": 89.4,
+      "hr_measured": 0.2079207920792079,
+      "skin_measured": 1.0,
+      "minutes": 101,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 18,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p13",
+      "condition": 2,
+      "participant": 13,
+      "outcome": "completed",
+      "hr0": 70.9,
+      "hr_measured": 0.20588235294117646,
+      "skin_measured": 1.0,
+      "minutes": 136,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 38,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p15",
+      "condition": 2,
+      "participant": 15,
+      "outcome": "completed",
+      "hr0": 72.80000000000001,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p17",
+      "condition": 2,
+      "participant": 17,
+      "outcome": "completed",
+      "hr0": 82.8,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c2_p18",
+      "condition": 2,
+      "participant": 18,
+      "outcome": "stopped_intolerance",
+      "hr0": 101.7,
+      "hr_measured": 0.2018348623853211,
+      "skin_measured": 1.0,
+      "minutes": 109,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 22,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p1",
+      "condition": 3,
+      "participant": 1,
+      "outcome": "completed",
+      "hr0": 68.4,
+      "hr_measured": 0.20689655172413793,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 35,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p2",
+      "condition": 3,
+      "participant": 2,
+      "outcome": "completed",
+      "hr0": 54.5,
+      "hr_measured": 0.19827586206896552,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p3",
+      "condition": 3,
+      "participant": 3,
+      "outcome": "stopped_intolerance",
+      "hr0": 90.7,
+      "hr_measured": 0.2112676056338028,
+      "skin_measured": 1.0,
+      "minutes": 71,
+      "max_PSI_class": 1,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 25,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p4",
+      "condition": 3,
+      "participant": 4,
+      "outcome": "completed",
+      "hr0": 80.4,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p5",
+      "condition": 3,
+      "participant": 5,
+      "outcome": "completed",
+      "hr0": 83.9,
+      "hr_measured": 0.20610687022900764,
+      "skin_measured": 1.0,
+      "minutes": 131,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 32,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p7",
+      "condition": 3,
+      "participant": 7,
+      "outcome": "completed",
+      "hr0": 74.69999999999999,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 35,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p8",
+      "condition": 3,
+      "participant": 8,
+      "outcome": "completed",
+      "hr0": 61.3,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p9",
+      "condition": 3,
+      "participant": 9,
+      "outcome": "completed",
+      "hr0": 95.6,
+      "hr_measured": 0.20634920634920634,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p10",
+      "condition": 3,
+      "participant": 10,
+      "outcome": "completed",
+      "hr0": 76.9,
+      "hr_measured": 0.20689655172413793,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 1,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 31,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p11",
+      "condition": 3,
+      "participant": 11,
+      "outcome": "completed",
+      "hr0": 57.0,
+      "hr_measured": 0.20610687022900764,
+      "skin_measured": 1.0,
+      "minutes": 131,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 30,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p12",
+      "condition": 3,
+      "participant": 12,
+      "outcome": "completed",
+      "hr0": 84.9,
+      "hr_measured": 0.20689655172413793,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p13",
+      "condition": 3,
+      "participant": 13,
+      "outcome": "completed",
+      "hr0": 82.6,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 31,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p14",
+      "condition": 3,
+      "participant": 14,
+      "outcome": "completed",
+      "hr0": 64.4,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p15",
+      "condition": 3,
+      "participant": 15,
+      "outcome": "completed",
+      "hr0": 63.8,
+      "hr_measured": 0.20689655172413793,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p16",
+      "condition": 3,
+      "participant": 16,
+      "outcome": "completed",
+      "hr0": 101.5,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p17",
+      "condition": 3,
+      "participant": 17,
+      "outcome": "completed",
+      "hr0": 85.1,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c3_p18",
+      "condition": 3,
+      "participant": 18,
+      "outcome": "completed",
+      "hr0": 83.6,
+      "hr_measured": 0.20610687022900764,
+      "skin_measured": 1.0,
+      "minutes": 131,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 32,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c6_p29",
+      "condition": 6,
+      "participant": 29,
+      "outcome": "completed",
+      "hr0": 50.81666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p30",
+      "condition": 6,
+      "participant": 30,
+      "outcome": "completed",
+      "hr0": 86.61666666666667,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 5,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p33",
+      "condition": 6,
+      "participant": 33,
+      "outcome": "completed",
+      "hr0": 71.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 25,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p34",
+      "condition": 6,
+      "participant": 34,
+      "outcome": "completed",
+      "hr0": 62.90833333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p35",
+      "condition": 6,
+      "participant": 35,
+      "outcome": "completed",
+      "hr0": 90.33333333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p37",
+      "condition": 6,
+      "participant": 37,
+      "outcome": "completed",
+      "hr0": 73.86666666666667,
+      "hr_measured": 0.7603305785123967,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c6_p38",
+      "condition": 6,
+      "participant": 38,
+      "outcome": "stopped_intolerance",
+      "hr0": 92.65,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 92,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 9,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p39",
+      "condition": 6,
+      "participant": 39,
+      "outcome": "completed",
+      "hr0": 49.55,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p41",
+      "condition": 6,
+      "participant": 41,
+      "outcome": "completed",
+      "hr0": 76.78333333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 1,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p43",
+      "condition": 6,
+      "participant": 43,
+      "outcome": "completed",
+      "hr0": 56.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 3,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 25,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p44",
+      "condition": 6,
+      "participant": 44,
+      "outcome": "completed",
+      "hr0": 61.833333333333336,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c6_p45",
+      "condition": 6,
+      "participant": 45,
+      "outcome": "completed",
+      "hr0": 69.83333333333334,
+      "hr_measured": 0.9256198347107438,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p30",
+      "condition": 7,
+      "participant": 30,
+      "outcome": "completed",
+      "hr0": 88.80833333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 37,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p31",
+      "condition": 7,
+      "participant": 31,
+      "outcome": "completed",
+      "hr0": 81.06666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 36,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p32",
+      "condition": 7,
+      "participant": 32,
+      "outcome": "completed",
+      "hr0": 86.0,
+      "hr_measured": 1.0,
+      "skin_measured": 0.9339622641509434,
+      "minutes": 106,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p33",
+      "condition": 7,
+      "participant": 33,
+      "outcome": "completed",
+      "hr0": 86.66666666666666,
+      "hr_measured": 0.9008264462809917,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p34",
+      "condition": 7,
+      "participant": 34,
+      "outcome": "completed",
+      "hr0": 72.68333333333334,
+      "hr_measured": 0.9459459459459459,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 36,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p35",
+      "condition": 7,
+      "participant": 35,
+      "outcome": "completed",
+      "hr0": 91.33333333333333,
+      "hr_measured": 0.873015873015873,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c7_p37",
+      "condition": 7,
+      "participant": 37,
+      "outcome": "completed",
+      "hr0": 75.25,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p38",
+      "condition": 7,
+      "participant": 38,
+      "outcome": "completed",
+      "hr0": 87.8,
+      "hr_measured": 0.2066115702479339,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 37,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c7_p39",
+      "condition": 7,
+      "participant": 39,
+      "outcome": "completed",
+      "hr0": 55.1,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 30,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p40",
+      "condition": 7,
+      "participant": 40,
+      "outcome": "stopped_intolerance",
+      "hr0": 81.71666666666667,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 71,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p41",
+      "condition": 7,
+      "participant": 41,
+      "outcome": "completed",
+      "hr0": 69.45,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 28,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p42",
+      "condition": 7,
+      "participant": 42,
+      "outcome": "completed",
+      "hr0": 63.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 36,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p43",
+      "condition": 7,
+      "participant": 43,
+      "outcome": "completed",
+      "hr0": 52.54166666666667,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 29,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p44",
+      "condition": 7,
+      "participant": 44,
+      "outcome": "completed",
+      "hr0": 71.36666666666667,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 1,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 24,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p45",
+      "condition": 7,
+      "participant": 45,
+      "outcome": "completed",
+      "hr0": 81.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p47",
+      "condition": 7,
+      "participant": 47,
+      "outcome": "completed",
+      "hr0": 76.25,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p48",
+      "condition": 7,
+      "participant": 48,
+      "outcome": "completed",
+      "hr0": 69.75,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 101,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c7_p49",
+      "condition": 7,
+      "participant": 49,
+      "outcome": "completed",
+      "hr0": 58.53333333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 31,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p29",
+      "condition": 8,
+      "participant": 29,
+      "outcome": "completed",
+      "hr0": 44.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 131,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 25,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p30",
+      "condition": 8,
+      "participant": 30,
+      "outcome": "completed",
+      "hr0": 88.63333333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p31",
+      "condition": 8,
+      "participant": 31,
+      "outcome": "stopped_intolerance",
+      "hr0": 79.66666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 47,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 25,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p32",
+      "condition": 8,
+      "participant": 32,
+      "outcome": "stopped_intolerance",
+      "hr0": 79.08333333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p33",
+      "condition": 8,
+      "participant": 33,
+      "outcome": "stopped_intolerance",
+      "hr0": 79.43333333333334,
+      "hr_measured": 0.7222222222222222,
+      "skin_measured": 1.0,
+      "minutes": 36,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 24,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c8_p35",
+      "condition": 8,
+      "participant": 35,
+      "outcome": "completed",
+      "hr0": 59.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p36",
+      "condition": 8,
+      "participant": 36,
+      "outcome": "stopped_intolerance",
+      "hr0": 85.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 47,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 33,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p37",
+      "condition": 8,
+      "participant": 37,
+      "outcome": "stopped_intolerance",
+      "hr0": 77.56666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 42,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 23,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p38",
+      "condition": 8,
+      "participant": 38,
+      "outcome": "completed",
+      "hr0": 81.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p39",
+      "condition": 8,
+      "participant": 39,
+      "outcome": "stopped_core_39.5",
+      "hr0": 65.88333333333333,
+      "hr_measured": 0.7657657657657657,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 24,
+      "in_main_cohort": false
+    },
+    {
+      "id": "c8_p40",
+      "condition": 8,
+      "participant": 40,
+      "outcome": "stopped_intolerance",
+      "hr0": 81.33333333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 51,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 29,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p41",
+      "condition": 8,
+      "participant": 41,
+      "outcome": "completed",
+      "hr0": 60.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 30,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p42",
+      "condition": 8,
+      "participant": 42,
+      "outcome": "stopped_intolerance",
+      "hr0": 62.16666666666667,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 98,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 17,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p43",
+      "condition": 8,
+      "participant": 43,
+      "outcome": "stopped_intolerance",
+      "hr0": 72.91666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 103,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 27,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p45",
+      "condition": 8,
+      "participant": 45,
+      "outcome": "stopped_intolerance",
+      "hr0": 74.66666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 42,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 22,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c8_p49",
+      "condition": 8,
+      "participant": 49,
+      "outcome": "completed",
+      "hr0": 58.666666666666664,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 32,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p29",
+      "condition": 9,
+      "participant": 29,
+      "outcome": "completed",
+      "hr0": 56.325,
+      "hr_measured": 0.9338842975206612,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p31",
+      "condition": 9,
+      "participant": 31,
+      "outcome": "completed",
+      "hr0": 89.66666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 29,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p33",
+      "condition": 9,
+      "participant": 33,
+      "outcome": "completed",
+      "hr0": 87.16666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 36,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p34",
+      "condition": 9,
+      "participant": 34,
+      "outcome": "completed",
+      "hr0": 58.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 1,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p35",
+      "condition": 9,
+      "participant": 35,
+      "outcome": "completed",
+      "hr0": 67.25,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 32,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p36",
+      "condition": 9,
+      "participant": 36,
+      "outcome": "completed",
+      "hr0": 91.33333333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 30,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p37",
+      "condition": 9,
+      "participant": 37,
+      "outcome": "completed",
+      "hr0": 82.16666666666666,
+      "hr_measured": 0.9459459459459459,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p38",
+      "condition": 9,
+      "participant": 38,
+      "outcome": "completed",
+      "hr0": 80.38333333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 34,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p42",
+      "condition": 9,
+      "participant": 42,
+      "outcome": "completed",
+      "hr0": 57.08333333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p43",
+      "condition": 9,
+      "participant": 43,
+      "outcome": "completed",
+      "hr0": 68.66666666666667,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 2,
+      "max_alert": 1,
+      "alarm_minutes_at_stop": 0,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c9_p45",
+      "condition": 9,
+      "participant": 45,
+      "outcome": "completed",
+      "hr0": 65.58333333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 4,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p29",
+      "condition": 10,
+      "participant": 29,
+      "outcome": "completed",
+      "hr0": 41.849999999999994,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 27,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p30",
+      "condition": 10,
+      "participant": 30,
+      "outcome": "stopped_intolerance",
+      "hr0": 91.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 51,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p32",
+      "condition": 10,
+      "participant": 32,
+      "outcome": "completed",
+      "hr0": 81.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p33",
+      "condition": 10,
+      "participant": 33,
+      "outcome": "completed",
+      "hr0": 84.25,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p34",
+      "condition": 10,
+      "participant": 34,
+      "outcome": "stopped_intolerance",
+      "hr0": 71.5,
+      "hr_measured": 1.0,
+      "skin_measured": 0.9101123595505618,
+      "minutes": 89,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 23,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p35",
+      "condition": 10,
+      "participant": 35,
+      "outcome": "completed",
+      "hr0": 82.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p36",
+      "condition": 10,
+      "participant": 36,
+      "outcome": "completed",
+      "hr0": 99.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 128,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 41,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p37",
+      "condition": 10,
+      "participant": 37,
+      "outcome": "stopped_intolerance",
+      "hr0": 81.13333333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 102,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 36,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p38",
+      "condition": 10,
+      "participant": 38,
+      "outcome": "stopped_intolerance",
+      "hr0": 86.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 30,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p39",
+      "condition": 10,
+      "participant": 39,
+      "outcome": "completed",
+      "hr0": 65.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 116,
+      "max_PSI_class": 2,
+      "max_alert": 2,
+      "alarm_minutes_at_stop": 27,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p41",
+      "condition": 10,
+      "participant": 41,
+      "outcome": "completed",
+      "hr0": 69.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 31,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p42",
+      "condition": 10,
+      "participant": 42,
+      "outcome": "completed",
+      "hr0": 64.9,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 31,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p44",
+      "condition": 10,
+      "participant": 44,
+      "outcome": "completed",
+      "hr0": 59.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 36,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p45",
+      "condition": 10,
+      "participant": 45,
+      "outcome": "completed",
+      "hr0": 83.13333333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 111,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p47",
+      "condition": 10,
+      "participant": 47,
+      "outcome": "completed",
+      "hr0": 77.16666666666666,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 101,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p48",
+      "condition": 10,
+      "participant": 48,
+      "outcome": "completed",
+      "hr0": 62.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 106,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 39,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c10_p50",
+      "condition": 10,
+      "participant": 50,
+      "outcome": "completed",
+      "hr0": 42.25833333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 101,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 29,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p29",
+      "condition": 11,
+      "participant": 29,
+      "outcome": "completed",
+      "hr0": 54.0,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p33",
+      "condition": 11,
+      "participant": 33,
+      "outcome": "completed",
+      "hr0": 95.83333333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p38",
+      "condition": 11,
+      "participant": 38,
+      "outcome": "completed",
+      "hr0": 88.19999999999999,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 141,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p39",
+      "condition": 11,
+      "participant": 39,
+      "outcome": "stopped_intolerance",
+      "hr0": 60.833333333333336,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 60,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 38,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p43",
+      "condition": 11,
+      "participant": 43,
+      "outcome": "stopped_intolerance",
+      "hr0": 61.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 101,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 20,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p44",
+      "condition": 11,
+      "participant": 44,
+      "outcome": "completed",
+      "hr0": 83.48333333333333,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p47",
+      "condition": 11,
+      "participant": 47,
+      "outcome": "completed",
+      "hr0": 74.33333333333334,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 126,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p48",
+      "condition": 11,
+      "participant": 48,
+      "outcome": "completed",
+      "hr0": 59.5,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 3,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    },
+    {
+      "id": "c11_p49",
+      "condition": 11,
+      "participant": 49,
+      "outcome": "completed",
+      "hr0": 60.16666666666667,
+      "hr_measured": 1.0,
+      "skin_measured": 1.0,
+      "minutes": 121,
+      "max_PSI_class": 2,
+      "max_alert": 3,
+      "alarm_minutes_at_stop": 40,
+      "in_main_cohort": true
+    }
+  ]
+}

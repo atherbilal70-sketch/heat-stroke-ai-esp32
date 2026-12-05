@@ -1,0 +1,2668 @@
+{
+  "setup": {
+    "C": 10.0,
+    "class_weight": null,
+    "outer_folds": 5,
+    "inner_folds": 4,
+    "grouping": "PROSPIE participant",
+    "rule_grid": {
+      "alarm_threshold": [
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "danger_threshold": [
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7
+      ],
+      "confirm_minutes": [
+        1,
+        2,
+        3
+      ]
+    },
+    "rule_selection": "alarm FPR < 0.1, then max(stops warned>=10min + HIGH_RISK warned>=10min)"
+  },
+  "candidates": {
+    "V0_delivered": {
+      "balanced_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.56,
+          "argmax_macroF1": 0.579,
+          "alert_acc": 0.55,
+          "alert_macroF1": 0.568,
+          "alarm_FPR": 0.173,
+          "alarm_FNR": 0.243,
+          "HR_lead10": "66%",
+          "DZ_lead10": "95%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "88%",
+          "completed_any_alarm": "85%",
+          "completed_alarm_at_end": "82%",
+          "AUC_stop_vs_completed": 0.665
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.484,
+          "argmax_macroF1": 0.501,
+          "alert_acc": 0.472,
+          "alert_macroF1": 0.488,
+          "alarm_FPR": 0.306,
+          "alarm_FNR": 0.207,
+          "HR_lead10": "73%",
+          "DZ_lead10": "95%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "93%",
+          "completed_any_alarm": "90%",
+          "completed_alarm_at_end": "86%",
+          "AUC_stop_vs_completed": 0.677
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.5596970061320188,
+            "macro_f1": 0.5786105252715605,
+            "macro_precision": 0.5655450797787457,
+            "macro_recall": 0.6223107460308493,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.48014077425842133,
+                "recall": 0.8542039355992844,
+                "f1": 0.6147409076279369,
+                "support": 1118,
+                "FPR": 0.14363105986942631,
+                "FNR": 0.14579606440071557
+              },
+              "CAUTION": {
+                "precision": 0.5060728744939271,
+                "recall": 0.41759465478841873,
+                "f1": 0.4575960951799878,
+                "support": 2694,
+                "FPR": 0.19526942913035747,
+                "FNR": 0.5824053452115813
+              },
+              "HIGH_RISK": {
+                "precision": 0.5898764447987246,
+                "recall": 0.49514887922382067,
+                "f1": 0.5383775918515824,
+                "support": 2989,
+                "FPR": 0.19313063063063063,
+                "FNR": 0.5048511207761793
+              },
+              "DANGER": {
+                "precision": 0.6860902255639098,
+                "recall": 0.7222955145118733,
+                "f1": 0.7037275064267352,
+                "support": 1516,
+                "FPR": 0.07366563740626378,
+                "FNR": 0.27770448548812665
+              }
+            },
+            "confusion_matrix": [
+              [
+                955,
+                159,
+                4,
+                0
+              ],
+              [
+                883,
+                1125,
+                673,
+                13
+              ],
+              [
+                150,
+                871,
+                1480,
+                488
+              ],
+              [
+                1,
+                68,
+                352,
+                1095
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.18100734522560336,
+              "FNR": 0.24195338512763595,
+              "danger_predicted_as_normal_or_caution": 69
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.5500781531802332,
+            "macro_f1": 0.56845298455442,
+            "macro_precision": 0.550609722408056,
+            "macro_recall": 0.6230014458540151,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.5024284943335132,
+                "recall": 0.832737030411449,
+                "f1": 0.6267250084146752,
+                "support": 1118,
+                "FPR": 0.12807334351993332,
+                "FNR": 0.167262969588551
+              },
+              "CAUTION": {
+                "precision": 0.5150375939849624,
+                "recall": 0.4576837416481069,
+                "f1": 0.4846698113207547,
+                "support": 2694,
+                "FPR": 0.20647341276898454,
+                "FNR": 0.5423162583518931
+              },
+              "HIGH_RISK": {
+                "precision": 0.5819951338199514,
+                "recall": 0.40013382402141184,
+                "f1": 0.4742268041237113,
+                "support": 2989,
+                "FPR": 0.16122372372372373,
+                "FNR": 0.5998661759785882
+              },
+              "DANGER": {
+                "precision": 0.6029776674937966,
+                "recall": 0.8014511873350924,
+                "f1": 0.6881903143585386,
+                "support": 1516,
+                "FPR": 0.11762976032936333,
+                "FNR": 0.19854881266490765
+              }
+            },
+            "confusion_matrix": [
+              [
+                931,
+                182,
+                5,
+                0
+              ],
+              [
+                806,
+                1233,
+                624,
+                31
+              ],
+              [
+                115,
+                909,
+                1196,
+                769
+              ],
+              [
+                1,
+                70,
+                230,
+                1215
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.1731374606505771,
+              "FNR": 0.24306326304106549,
+              "danger_predicted_as_normal_or_caution": 71
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9545454545454546,
+              "pct_before_onset": 0.9772727272727273,
+              "pct_late_or_missed": 0.022727272727272728,
+              "median_lead_min": 25.0
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.5909090909090909,
+              "pct_before_onset": 0.8181818181818182,
+              "pct_late_or_missed": 0.18181818181818182,
+              "median_lead_min": 14.0
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.6621621621621622,
+              "pct_before_onset": 0.8108108108108109,
+              "pct_late_or_missed": 0.1891891891891892,
+              "median_lead_min": 13.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 14
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.875,
+            "median_alarm_minutes_before_stop": 26.0,
+            "DANGER_shown_at_stop": 0.9375,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.8548387096774194,
+            "pct_minutes_alarm_completed": 0.4692210170446542,
+            "pct_minutes_alarm_stopped": 0.6067323481116584,
+            "completed_alarm_on_at_planned_end": 0.8225806451612904,
+            "completed_alarm_on_10min_or_more_at_end": 0.7741935483870968,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6653225806451613
+          }
+        }
+      },
+      "nested_tuned_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.56,
+          "argmax_macroF1": 0.579,
+          "alert_acc": 0.553,
+          "alert_macroF1": 0.568,
+          "alarm_FPR": 0.099,
+          "alarm_FNR": 0.31,
+          "HR_lead10": "43%",
+          "DZ_lead10": "91%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "88%",
+          "completed_any_alarm": "81%",
+          "completed_alarm_at_end": "77%",
+          "AUC_stop_vs_completed": 0.665
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.484,
+          "argmax_macroF1": 0.501,
+          "alert_acc": 0.482,
+          "alert_macroF1": 0.493,
+          "alarm_FPR": 0.22,
+          "alarm_FNR": 0.261,
+          "HR_lead10": "56%",
+          "DZ_lead10": "92%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "93%",
+          "completed_any_alarm": "87%",
+          "completed_alarm_at_end": "83%",
+          "AUC_stop_vs_completed": 0.677
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.5596970061320188,
+            "macro_f1": 0.5786105252715605,
+            "macro_precision": 0.5655450797787457,
+            "macro_recall": 0.6223107460308493,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.48014077425842133,
+                "recall": 0.8542039355992844,
+                "f1": 0.6147409076279369,
+                "support": 1118,
+                "FPR": 0.14363105986942631,
+                "FNR": 0.14579606440071557
+              },
+              "CAUTION": {
+                "precision": 0.5060728744939271,
+                "recall": 0.41759465478841873,
+                "f1": 0.4575960951799878,
+                "support": 2694,
+                "FPR": 0.19526942913035747,
+                "FNR": 0.5824053452115813
+              },
+              "HIGH_RISK": {
+                "precision": 0.5898764447987246,
+                "recall": 0.49514887922382067,
+                "f1": 0.5383775918515824,
+                "support": 2989,
+                "FPR": 0.19313063063063063,
+                "FNR": 0.5048511207761793
+              },
+              "DANGER": {
+                "precision": 0.6860902255639098,
+                "recall": 0.7222955145118733,
+                "f1": 0.7037275064267352,
+                "support": 1516,
+                "FPR": 0.07366563740626378,
+                "FNR": 0.27770448548812665
+              }
+            },
+            "confusion_matrix": [
+              [
+                955,
+                159,
+                4,
+                0
+              ],
+              [
+                883,
+                1125,
+                673,
+                13
+              ],
+              [
+                150,
+                871,
+                1480,
+                488
+              ],
+              [
+                1,
+                68,
+                352,
+                1095
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.18100734522560336,
+              "FNR": 0.24195338512763595,
+              "danger_predicted_as_normal_or_caution": 69
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.5533245160514608,
+            "macro_f1": 0.5678885837742055,
+            "macro_precision": 0.5636482253224298,
+            "macro_recall": 0.6277246046414062,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.5024284943335132,
+                "recall": 0.832737030411449,
+                "f1": 0.6267250084146752,
+                "support": 1118,
+                "FPR": 0.12807334351993332,
+                "FNR": 0.167262969588551
+              },
+              "CAUTION": {
+                "precision": 0.5077284946236559,
+                "recall": 0.5608760207869339,
+                "f1": 0.5329805996472663,
+                "support": 2694,
+                "FPR": 0.26053707985061353,
+                "FNR": 0.43912397921306606
+              },
+              "HIGH_RISK": {
+                "precision": 0.6413559322033898,
+                "recall": 0.3164938106390097,
+                "f1": 0.42383512544802865,
+                "support": 2989,
+                "FPR": 0.09928678678678679,
+                "FNR": 0.6835061893609903
+              },
+              "DANGER": {
+                "precision": 0.6030799801291604,
+                "recall": 0.8007915567282322,
+                "f1": 0.6880136015868518,
+                "support": 1516,
+                "FPR": 0.11748272312895162,
+                "FNR": 0.19920844327176782
+              }
+            },
+            "confusion_matrix": [
+              [
+                931,
+                185,
+                2,
+                0
+              ],
+              [
+                806,
+                1511,
+                346,
+                31
+              ],
+              [
+                115,
+                1160,
+                946,
+                768
+              ],
+              [
+                1,
+                120,
+                181,
+                1214
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.09942287513116474,
+              "FNR": 0.30987791342952276,
+              "danger_predicted_as_normal_or_caution": 121
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9090909090909091,
+              "pct_before_onset": 0.9545454545454546,
+              "pct_late_or_missed": 0.045454545454545456,
+              "median_lead_min": 21.5
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.5909090909090909,
+              "pct_before_onset": 0.8181818181818182,
+              "pct_late_or_missed": 0.18181818181818182,
+              "median_lead_min": 14.0
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.43243243243243246,
+              "pct_before_onset": 0.7567567567567568,
+              "pct_late_or_missed": 0.24324324324324326,
+              "median_lead_min": 8.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 14
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.875,
+            "median_alarm_minutes_before_stop": 21.0,
+            "DANGER_shown_at_stop": 0.9375,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.8064516129032258,
+            "pct_minutes_alarm_completed": 0.40202845471193127,
+            "pct_minutes_alarm_stopped": 0.5205254515599343,
+            "completed_alarm_on_at_planned_end": 0.7741935483870968,
+            "completed_alarm_on_10min_or_more_at_end": 0.7580645161290323,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6653225806451613
+          }
+        }
+      },
+      "tuned_rules_per_fold": [
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.8,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 3,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.8,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 3,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.8,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 3,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.8,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 3,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.8,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 3,
+          "downgrade_minutes": 3
+        }
+      ],
+      "synthetic_test": {
+        "accuracy": 0.8162366969409929,
+        "macro_f1": 0.8095415246698778
+      }
+    },
+    "V1_prospie_only": {
+      "balanced_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.71,
+          "argmax_macroF1": 0.71,
+          "alert_acc": 0.681,
+          "alert_macroF1": 0.682,
+          "alarm_FPR": 0.151,
+          "alarm_FNR": 0.117,
+          "HR_lead10": "42%",
+          "DZ_lead10": "95%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "94%",
+          "completed_any_alarm": "98%",
+          "completed_alarm_at_end": "98%",
+          "AUC_stop_vs_completed": 0.585
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.7,
+          "argmax_macroF1": 0.706,
+          "alert_acc": 0.668,
+          "alert_macroF1": 0.677,
+          "alarm_FPR": 0.179,
+          "alarm_FNR": 0.121,
+          "HR_lead10": "45%",
+          "DZ_lead10": "91%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "90%",
+          "completed_any_alarm": "99%",
+          "completed_alarm_at_end": "90%",
+          "AUC_stop_vs_completed": 0.646
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.7103522904893591,
+            "macro_f1": 0.7100604104709614,
+            "macro_precision": 0.7196834764553768,
+            "macro_recall": 0.7021353332432855,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.7067745197168858,
+                "recall": 0.6252236135957067,
+                "f1": 0.6635026103464642,
+                "support": 1118,
+                "FPR": 0.04028337269065148,
+                "FNR": 0.3747763864042934
+              },
+              "CAUTION": {
+                "precision": 0.6738338192419825,
+                "recall": 0.6863400148478099,
+                "f1": 0.6800294225818315,
+                "support": 2694,
+                "FPR": 0.15916770407255912,
+                "FNR": 0.31365998515219007
+              },
+              "HIGH_RISK": {
+                "precision": 0.7054510678992668,
+                "recall": 0.7403813984610238,
+                "f1": 0.722494286647078,
+                "support": 2989,
+                "FPR": 0.17342342342342343,
+                "FNR": 0.25961860153897626
+              },
+              "DANGER": {
+                "precision": 0.7926744989633725,
+                "recall": 0.7565963060686016,
+                "f1": 0.7742153223084711,
+                "support": 1516,
+                "FPR": 0.044111160123511246,
+                "FNR": 0.2434036939313984
+              }
+            },
+            "confusion_matrix": [
+              [
+                699,
+                409,
+                10,
+                0
+              ],
+              [
+                289,
+                1849,
+                552,
+                4
+              ],
+              [
+                1,
+                479,
+                2213,
+                296
+              ],
+              [
+                0,
+                7,
+                362,
+                1147
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.1484784889821616,
+              "FNR": 0.10810210876803551,
+              "danger_predicted_as_normal_or_caution": 7
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.6805338463388241,
+            "macro_f1": 0.6818729343468928,
+            "macro_precision": 0.6862270458274077,
+            "macro_recall": 0.690479297085479,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.7206521739130435,
+                "recall": 0.5930232558139535,
+                "f1": 0.6506378802747792,
+                "support": 1118,
+                "FPR": 0.03569940269481872,
+                "FNR": 0.4069767441860465
+              },
+              "CAUTION": {
+                "precision": 0.6596268919394579,
+                "recall": 0.6956198960653304,
+                "f1": 0.6771454381210479,
+                "support": 2694,
+                "FPR": 0.17197225680241865,
+                "FNR": 0.30438010393466963
+              },
+              "HIGH_RISK": {
+                "precision": 0.7092337917485265,
+                "recall": 0.6038808966209435,
+                "f1": 0.6523310444524756,
+                "support": 2989,
+                "FPR": 0.1388888888888889,
+                "FNR": 0.39611910337905654
+              },
+              "DANGER": {
+                "precision": 0.6553953257086027,
+                "recall": 0.8693931398416886,
+                "f1": 0.7473773745392684,
+                "support": 1516,
+                "FPR": 0.10189677988531098,
+                "FNR": 0.13060686015831136
+              }
+            },
+            "confusion_matrix": [
+              [
+                663,
+                441,
+                14,
+                0
+              ],
+              [
+                257,
+                1874,
+                537,
+                26
+              ],
+              [
+                0,
+                517,
+                1805,
+                667
+              ],
+              [
+                0,
+                9,
+                189,
+                1318
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.15136411332633787,
+              "FNR": 0.11675915649278579,
+              "danger_predicted_as_normal_or_caution": 9
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9545454545454546,
+              "pct_before_onset": 1.0,
+              "pct_late_or_missed": 0.0,
+              "median_lead_min": 26.0
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.6136363636363636,
+              "pct_before_onset": 0.9090909090909091,
+              "pct_late_or_missed": 0.09090909090909091,
+              "median_lead_min": 12.5
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.4189189189189189,
+              "pct_before_onset": 0.9054054054054054,
+              "pct_late_or_missed": 0.0945945945945946,
+              "median_lead_min": 9.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 13
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.9375,
+            "median_alarm_minutes_before_stop": 23.5,
+            "DANGER_shown_at_stop": 0.8125,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.9838709677419355,
+            "pct_minutes_alarm_completed": 0.5350049302718692,
+            "pct_minutes_alarm_stopped": 0.6223316912972086,
+            "completed_alarm_on_at_planned_end": 0.9838709677419355,
+            "completed_alarm_on_10min_or_more_at_end": 0.9354838709677419,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.5846774193548387
+          }
+        }
+      },
+      "nested_tuned_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.71,
+          "argmax_macroF1": 0.71,
+          "alert_acc": 0.675,
+          "alert_macroF1": 0.676,
+          "alarm_FPR": 0.09,
+          "alarm_FNR": 0.179,
+          "HR_lead10": "26%",
+          "DZ_lead10": "93%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "88%",
+          "completed_any_alarm": "95%",
+          "completed_alarm_at_end": "90%",
+          "AUC_stop_vs_completed": 0.585
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.7,
+          "argmax_macroF1": 0.706,
+          "alert_acc": 0.666,
+          "alert_macroF1": 0.674,
+          "alarm_FPR": 0.115,
+          "alarm_FNR": 0.179,
+          "HR_lead10": "30%",
+          "DZ_lead10": "89%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "86%",
+          "completed_any_alarm": "96%",
+          "completed_alarm_at_end": "83%",
+          "AUC_stop_vs_completed": 0.646
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.7103522904893591,
+            "macro_f1": 0.7100604104709614,
+            "macro_precision": 0.7196834764553768,
+            "macro_recall": 0.7021353332432855,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.7067745197168858,
+                "recall": 0.6252236135957067,
+                "f1": 0.6635026103464642,
+                "support": 1118,
+                "FPR": 0.04028337269065148,
+                "FNR": 0.3747763864042934
+              },
+              "CAUTION": {
+                "precision": 0.6738338192419825,
+                "recall": 0.6863400148478099,
+                "f1": 0.6800294225818315,
+                "support": 2694,
+                "FPR": 0.15916770407255912,
+                "FNR": 0.31365998515219007
+              },
+              "HIGH_RISK": {
+                "precision": 0.7054510678992668,
+                "recall": 0.7403813984610238,
+                "f1": 0.722494286647078,
+                "support": 2989,
+                "FPR": 0.17342342342342343,
+                "FNR": 0.25961860153897626
+              },
+              "DANGER": {
+                "precision": 0.7926744989633725,
+                "recall": 0.7565963060686016,
+                "f1": 0.7742153223084711,
+                "support": 1516,
+                "FPR": 0.044111160123511246,
+                "FNR": 0.2434036939313984
+              }
+            },
+            "confusion_matrix": [
+              [
+                699,
+                409,
+                10,
+                0
+              ],
+              [
+                289,
+                1849,
+                552,
+                4
+              ],
+              [
+                1,
+                479,
+                2213,
+                296
+              ],
+              [
+                0,
+                7,
+                362,
+                1147
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.1484784889821616,
+              "FNR": 0.10810210876803551,
+              "danger_predicted_as_normal_or_caution": 7
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.6747625345677528,
+            "macro_f1": 0.675628885537979,
+            "macro_precision": 0.6891408843407585,
+            "macro_recall": 0.6885069885739186,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.7206521739130435,
+                "recall": 0.5930232558139535,
+                "f1": 0.6506378802747792,
+                "support": 1118,
+                "FPR": 0.03569940269481872,
+                "FNR": 0.4069767441860465
+              },
+              "CAUTION": {
+                "precision": 0.6248510131108462,
+                "recall": 0.7783964365256125,
+                "f1": 0.6932231404958678,
+                "support": 2694,
+                "FPR": 0.2239018317624044,
+                "FNR": 0.22160356347438753
+              },
+              "HIGH_RISK": {
+                "precision": 0.7556650246305419,
+                "recall": 0.5132151221144196,
+                "f1": 0.6112771468420004,
+                "support": 2989,
+                "FPR": 0.09309309309309309,
+                "FNR": 0.48678487788558045
+              },
+              "DANGER": {
+                "precision": 0.6553953257086027,
+                "recall": 0.8693931398416886,
+                "f1": 0.7473773745392684,
+                "support": 1516,
+                "FPR": 0.10189677988531098,
+                "FNR": 0.13060686015831136
+              }
+            },
+            "confusion_matrix": [
+              [
+                663,
+                452,
+                3,
+                0
+              ],
+              [
+                257,
+                2097,
+                314,
+                26
+              ],
+              [
+                0,
+                788,
+                1534,
+                667
+              ],
+              [
+                0,
+                19,
+                179,
+                1318
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.08997901364113327,
+              "FNR": 0.17913429522752497,
+              "danger_predicted_as_normal_or_caution": 19
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9318181818181818,
+              "pct_before_onset": 1.0,
+              "pct_late_or_missed": 0.0,
+              "median_lead_min": 23.0
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.6136363636363636,
+              "pct_before_onset": 0.9090909090909091,
+              "pct_late_or_missed": 0.09090909090909091,
+              "median_lead_min": 12.5
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.25675675675675674,
+              "pct_before_onset": 0.7972972972972973,
+              "pct_late_or_missed": 0.20270270270270271,
+              "median_lead_min": 6.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 13
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.875,
+            "median_alarm_minutes_before_stop": 23.0,
+            "DANGER_shown_at_stop": 0.8125,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.9516129032258065,
+            "pct_minutes_alarm_completed": 0.4709113959712636,
+            "pct_minutes_alarm_stopped": 0.5730706075533661,
+            "completed_alarm_on_at_planned_end": 0.9032258064516129,
+            "completed_alarm_on_10min_or_more_at_end": 0.8548387096774194,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.5846774193548387
+          }
+        }
+      },
+      "tuned_rules_per_fold": [
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 3,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.7,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 1,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        }
+      ],
+      "synthetic_test": {
+        "accuracy": 0.4434167270295871,
+        "macro_f1": 0.4813591827699394
+      }
+    },
+    "V2_mix_natural": {
+      "balanced_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.647,
+          "argmax_macroF1": 0.657,
+          "alert_acc": 0.618,
+          "alert_macroF1": 0.63,
+          "alarm_FPR": 0.156,
+          "alarm_FNR": 0.165,
+          "HR_lead10": "55%",
+          "DZ_lead10": "98%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "94%",
+          "completed_any_alarm": "94%",
+          "completed_alarm_at_end": "92%",
+          "AUC_stop_vs_completed": 0.635
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.6,
+          "argmax_macroF1": 0.614,
+          "alert_acc": 0.562,
+          "alert_macroF1": 0.579,
+          "alarm_FPR": 0.275,
+          "alarm_FNR": 0.14,
+          "HR_lead10": "66%",
+          "DZ_lead10": "96%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "93%",
+          "completed_any_alarm": "96%",
+          "completed_alarm_at_end": "92%",
+          "AUC_stop_vs_completed": 0.666
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.6471083323313694,
+            "macro_f1": 0.6567073235682959,
+            "macro_precision": 0.6439971904009689,
+            "macro_recall": 0.6842430152732248,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.5430140329469189,
+                "recall": 0.7960644007155635,
+                "f1": 0.6456293072179906,
+                "support": 1118,
+                "FPR": 0.10404222808723433,
+                "FNR": 0.2039355992844365
+              },
+              "CAUTION": {
+                "precision": 0.6225425950196593,
+                "recall": 0.5289532293986637,
+                "f1": 0.571944611679711,
+                "support": 2694,
+                "FPR": 0.15365463275831406,
+                "FNR": 0.4710467706013363
+              },
+              "HIGH_RISK": {
+                "precision": 0.680419833514296,
+                "recall": 0.6289729006356641,
+                "f1": 0.6536856745479833,
+                "support": 2989,
+                "FPR": 0.16572822822822822,
+                "FNR": 0.3710270993643359
+              },
+              "DANGER": {
+                "precision": 0.7300123001230012,
+                "recall": 0.7829815303430079,
+                "f1": 0.7555697008274984,
+                "support": 1516,
+                "FPR": 0.06454933098073813,
+                "FNR": 0.2170184696569921
+              }
+            },
+            "confusion_matrix": [
+              [
+                890,
+                228,
+                0,
+                0
+              ],
+              [
+                688,
+                1425,
+                571,
+                10
+              ],
+              [
+                61,
+                619,
+                1880,
+                429
+              ],
+              [
+                0,
+                17,
+                312,
+                1187
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.15241343126967472,
+              "FNR": 0.15471698113207547,
+              "danger_predicted_as_normal_or_caution": 17
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.6183720091379104,
+            "macro_f1": 0.6299006460569905,
+            "macro_precision": 0.6140388925504545,
+            "macro_recall": 0.6708962155992569,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.5596868884540117,
+                "recall": 0.7674418604651163,
+                "f1": 0.6473029045643154,
+                "support": 1118,
+                "FPR": 0.09376302264203362,
+                "FNR": 0.23255813953488372
+              },
+              "CAUTION": {
+                "precision": 0.6078189300411523,
+                "recall": 0.5482553823311062,
+                "f1": 0.5765027322404371,
+                "support": 2694,
+                "FPR": 0.1694824826605015,
+                "FNR": 0.45174461766889384
+              },
+              "HIGH_RISK": {
+                "precision": 0.6660706303084488,
+                "recall": 0.49849447975911676,
+                "f1": 0.5702257941063911,
+                "support": 2989,
+                "FPR": 0.14020270270270271,
+                "FNR": 0.5015055202408832
+              },
+              "DANGER": {
+                "precision": 0.622579121398205,
+                "recall": 0.8693931398416886,
+                "f1": 0.7255711533168181,
+                "support": 1516,
+                "FPR": 0.11748272312895162,
+                "FNR": 0.13060686015831136
+              }
+            },
+            "confusion_matrix": [
+              [
+                858,
+                255,
+                5,
+                0
+              ],
+              [
+                629,
+                1477,
+                561,
+                27
+              ],
+              [
+                46,
+                681,
+                1490,
+                772
+              ],
+              [
+                0,
+                17,
+                181,
+                1318
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.1555613850996852,
+              "FNR": 0.16514983351831297,
+              "danger_predicted_as_normal_or_caution": 17
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9772727272727273,
+              "pct_before_onset": 1.0,
+              "pct_late_or_missed": 0.0,
+              "median_lead_min": 25.0
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.6818181818181818,
+              "pct_before_onset": 0.8863636363636364,
+              "pct_late_or_missed": 0.11363636363636363,
+              "median_lead_min": 14.0
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.5540540540540541,
+              "pct_before_onset": 0.8783783783783784,
+              "pct_late_or_missed": 0.12162162162162163,
+              "median_lead_min": 10.5
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 14
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.9375,
+            "median_alarm_minutes_before_stop": 25.0,
+            "DANGER_shown_at_stop": 0.9375,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.9354838709677419,
+            "pct_minutes_alarm_completed": 0.5027468657557402,
+            "pct_minutes_alarm_stopped": 0.6444991789819376,
+            "completed_alarm_on_at_planned_end": 0.9193548387096774,
+            "completed_alarm_on_10min_or_more_at_end": 0.8548387096774194,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6350806451612903
+          }
+        }
+      },
+      "nested_tuned_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.647,
+          "argmax_macroF1": 0.657,
+          "alert_acc": 0.607,
+          "alert_macroF1": 0.618,
+          "alarm_FPR": 0.091,
+          "alarm_FNR": 0.244,
+          "HR_lead10": "43%",
+          "DZ_lead10": "98%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "94%",
+          "completed_any_alarm": "85%",
+          "completed_alarm_at_end": "85%",
+          "AUC_stop_vs_completed": 0.635
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.6,
+          "argmax_macroF1": 0.614,
+          "alert_acc": 0.564,
+          "alert_macroF1": 0.579,
+          "alarm_FPR": 0.198,
+          "alarm_FNR": 0.2,
+          "HR_lead10": "55%",
+          "DZ_lead10": "96%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "93%",
+          "completed_any_alarm": "91%",
+          "completed_alarm_at_end": "87%",
+          "AUC_stop_vs_completed": 0.666
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.6471083323313694,
+            "macro_f1": 0.6567073235682959,
+            "macro_precision": 0.6439971904009689,
+            "macro_recall": 0.6842430152732248,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.5430140329469189,
+                "recall": 0.7960644007155635,
+                "f1": 0.6456293072179906,
+                "support": 1118,
+                "FPR": 0.10404222808723433,
+                "FNR": 0.2039355992844365
+              },
+              "CAUTION": {
+                "precision": 0.6225425950196593,
+                "recall": 0.5289532293986637,
+                "f1": 0.571944611679711,
+                "support": 2694,
+                "FPR": 0.15365463275831406,
+                "FNR": 0.4710467706013363
+              },
+              "HIGH_RISK": {
+                "precision": 0.680419833514296,
+                "recall": 0.6289729006356641,
+                "f1": 0.6536856745479833,
+                "support": 2989,
+                "FPR": 0.16572822822822822,
+                "FNR": 0.3710270993643359
+              },
+              "DANGER": {
+                "precision": 0.7300123001230012,
+                "recall": 0.7829815303430079,
+                "f1": 0.7555697008274984,
+                "support": 1516,
+                "FPR": 0.06454933098073813,
+                "FNR": 0.2170184696569921
+              }
+            },
+            "confusion_matrix": [
+              [
+                890,
+                228,
+                0,
+                0
+              ],
+              [
+                688,
+                1425,
+                571,
+                10
+              ],
+              [
+                61,
+                619,
+                1880,
+                429
+              ],
+              [
+                0,
+                17,
+                312,
+                1187
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.15241343126967472,
+              "FNR": 0.15471698113207547,
+              "danger_predicted_as_normal_or_caution": 17
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.606588914271973,
+            "macro_f1": 0.6175761524536818,
+            "macro_precision": 0.6131178076986246,
+            "macro_recall": 0.6646542940285768,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.5594771241830065,
+                "recall": 0.7656529516994633,
+                "f1": 0.6465256797583081,
+                "support": 1118,
+                "FPR": 0.09362411446034172,
+                "FNR": 0.23434704830053668
+              },
+              "CAUTION": {
+                "precision": 0.5670510708401977,
+                "recall": 0.6388270230141054,
+                "f1": 0.600802932448944,
+                "support": 2694,
+                "FPR": 0.23368308731993598,
+                "FNR": 0.36117297698589457
+              },
+              "HIGH_RISK": {
+                "precision": 0.7033639143730887,
+                "recall": 0.38474406155904983,
+                "f1": 0.49740484429065746,
+                "support": 2989,
+                "FPR": 0.09102852852852852,
+                "FNR": 0.6152559384409502
+              },
+              "DANGER": {
+                "precision": 0.622579121398205,
+                "recall": 0.8693931398416886,
+                "f1": 0.7255711533168181,
+                "support": 1516,
+                "FPR": 0.11748272312895162,
+                "FNR": 0.13060686015831136
+              }
+            },
+            "confusion_matrix": [
+              [
+                856,
+                262,
+                0,
+                0
+              ],
+              [
+                628,
+                1721,
+                318,
+                27
+              ],
+              [
+                46,
+                1021,
+                1150,
+                772
+              ],
+              [
+                0,
+                31,
+                167,
+                1318
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.09050367261280168,
+              "FNR": 0.2437291897891232,
+              "danger_predicted_as_normal_or_caution": 31
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9772727272727273,
+              "pct_before_onset": 1.0,
+              "pct_late_or_missed": 0.0,
+              "median_lead_min": 22.0
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.6818181818181818,
+              "pct_before_onset": 0.8863636363636364,
+              "pct_late_or_missed": 0.11363636363636363,
+              "median_lead_min": 14.0
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.43243243243243246,
+              "pct_before_onset": 0.7702702702702703,
+              "pct_late_or_missed": 0.22972972972972974,
+              "median_lead_min": 7.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 14
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.9375,
+            "median_alarm_minutes_before_stop": 24.0,
+            "DANGER_shown_at_stop": 0.9375,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.8548387096774194,
+            "pct_minutes_alarm_completed": 0.42865192280602904,
+            "pct_minutes_alarm_stopped": 0.5821018062397373,
+            "completed_alarm_on_at_planned_end": 0.8548387096774194,
+            "completed_alarm_on_10min_or_more_at_end": 0.8064516129032258,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6350806451612903
+          }
+        }
+      },
+      "tuned_rules_per_fold": [
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.7,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.7,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.7,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.7,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.8,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 1,
+          "downgrade_minutes": 3
+        }
+      ],
+      "synthetic_test": {
+        "accuracy": 0.8133392767593469,
+        "macro_f1": 0.8023364838879854
+      }
+    },
+    "V3_mix_equal": {
+      "balanced_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.693,
+          "argmax_macroF1": 0.698,
+          "alert_acc": 0.663,
+          "alert_macroF1": 0.669,
+          "alarm_FPR": 0.128,
+          "alarm_FNR": 0.145,
+          "HR_lead10": "46%",
+          "DZ_lead10": "98%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "94%",
+          "completed_any_alarm": "97%",
+          "completed_alarm_at_end": "95%",
+          "AUC_stop_vs_completed": 0.603
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.676,
+          "argmax_macroF1": 0.686,
+          "alert_acc": 0.638,
+          "alert_macroF1": 0.651,
+          "alarm_FPR": 0.199,
+          "alarm_FNR": 0.129,
+          "HR_lead10": "55%",
+          "DZ_lead10": "96%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "90%",
+          "completed_any_alarm": "98%",
+          "completed_alarm_at_end": "91%",
+          "AUC_stop_vs_completed": 0.65
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.6932788264999399,
+            "macro_f1": 0.6978540825716018,
+            "macro_precision": 0.6917755976122587,
+            "macro_recall": 0.7060764032681002,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.6187548039969254,
+                "recall": 0.7200357781753131,
+                "f1": 0.6655642827614717,
+                "support": 1118,
+                "FPR": 0.06889845811918321,
+                "FNR": 0.27996422182468694
+              },
+              "CAUTION": {
+                "precision": 0.6601356443104748,
+                "recall": 0.6503340757238307,
+                "f1": 0.6551982049364248,
+                "support": 2694,
+                "FPR": 0.1604125911435177,
+                "FNR": 0.34966592427616927
+              },
+              "HIGH_RISK": {
+                "precision": 0.7164441321152495,
+                "recall": 0.6821679491468718,
+                "f1": 0.6988860325621251,
+                "support": 2989,
+                "FPR": 0.15146396396396397,
+                "FNR": 0.31783205085312816
+              },
+              "DANGER": {
+                "precision": 0.7717678100263852,
+                "recall": 0.7717678100263852,
+                "f1": 0.7717678100263852,
+                "support": 1516,
+                "FPR": 0.05087487134244964,
+                "FNR": 0.22823218997361477
+              }
+            },
+            "confusion_matrix": [
+              [
+                805,
+                312,
+                1,
+                0
+              ],
+              [
+                471,
+                1752,
+                467,
+                4
+              ],
+              [
+                25,
+                583,
+                2039,
+                342
+              ],
+              [
+                0,
+                7,
+                339,
+                1170
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.12381951731374606,
+              "FNR": 0.1365149833518313,
+              "danger_predicted_as_normal_or_caution": 7
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.6626187327161236,
+            "macro_f1": 0.6686763430626821,
+            "macro_precision": 0.6599771246311563,
+            "macro_recall": 0.6935109780140889,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.6355371900826446,
+                "recall": 0.6878354203935599,
+                "f1": 0.6606529209621993,
+                "support": 1118,
+                "FPR": 0.06125850812612863,
+                "FNR": 0.31216457960644006
+              },
+              "CAUTION": {
+                "precision": 0.64616497829233,
+                "recall": 0.6629547141796585,
+                "f1": 0.654452180285819,
+                "support": 2694,
+                "FPR": 0.17392850791392495,
+                "FNR": 0.3370452858203415
+              },
+              "HIGH_RISK": {
+                "precision": 0.7171314741035857,
+                "recall": 0.5419872867179659,
+                "f1": 0.6173780487804879,
+                "support": 2989,
+                "FPR": 0.11993243243243243,
+                "FNR": 0.45801271328203413
+              },
+              "DANGER": {
+                "precision": 0.6410748560460653,
+                "recall": 0.8812664907651715,
+                "f1": 0.7422222222222222,
+                "support": 1516,
+                "FPR": 0.10998382590795472,
+                "FNR": 0.11873350923482849
+              }
+            },
+            "confusion_matrix": [
+              [
+                769,
+                344,
+                5,
+                0
+              ],
+              [
+                424,
+                1786,
+                461,
+                23
+              ],
+              [
+                17,
+                627,
+                1620,
+                725
+              ],
+              [
+                0,
+                7,
+                173,
+                1336
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.1282791185729276,
+              "FNR": 0.14450610432852387,
+              "danger_predicted_as_normal_or_caution": 7
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9772727272727273,
+              "pct_before_onset": 1.0,
+              "pct_late_or_missed": 0.0,
+              "median_lead_min": 25.5
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.6590909090909091,
+              "pct_before_onset": 0.8863636363636364,
+              "pct_late_or_missed": 0.11363636363636363,
+              "median_lead_min": 12.5
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.4594594594594595,
+              "pct_before_onset": 0.8783783783783784,
+              "pct_late_or_missed": 0.12162162162162163,
+              "median_lead_min": 9.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 15
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.9375,
+            "median_alarm_minutes_before_stop": 25.0,
+            "DANGER_shown_at_stop": 0.875,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.967741935483871,
+            "pct_minutes_alarm_completed": 0.5038737850401465,
+            "pct_minutes_alarm_stopped": 0.6288998357963875,
+            "completed_alarm_on_at_planned_end": 0.9516129032258065,
+            "completed_alarm_on_10min_or_more_at_end": 0.8548387096774194,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6028225806451613
+          }
+        }
+      },
+      "nested_tuned_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.693,
+          "argmax_macroF1": 0.698,
+          "alert_acc": 0.654,
+          "alert_macroF1": 0.66,
+          "alarm_FPR": 0.087,
+          "alarm_FNR": 0.196,
+          "HR_lead10": "34%",
+          "DZ_lead10": "93%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "94%",
+          "completed_any_alarm": "94%",
+          "completed_alarm_at_end": "90%",
+          "AUC_stop_vs_completed": 0.603
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.676,
+          "argmax_macroF1": 0.686,
+          "alert_acc": 0.64,
+          "alert_macroF1": 0.651,
+          "alarm_FPR": 0.144,
+          "alarm_FNR": 0.172,
+          "HR_lead10": "43%",
+          "DZ_lead10": "91%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "90%",
+          "completed_any_alarm": "96%",
+          "completed_alarm_at_end": "86%",
+          "AUC_stop_vs_completed": 0.65
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.6932788264999399,
+            "macro_f1": 0.6978540825716018,
+            "macro_precision": 0.6917755976122587,
+            "macro_recall": 0.7060764032681002,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.6187548039969254,
+                "recall": 0.7200357781753131,
+                "f1": 0.6655642827614717,
+                "support": 1118,
+                "FPR": 0.06889845811918321,
+                "FNR": 0.27996422182468694
+              },
+              "CAUTION": {
+                "precision": 0.6601356443104748,
+                "recall": 0.6503340757238307,
+                "f1": 0.6551982049364248,
+                "support": 2694,
+                "FPR": 0.1604125911435177,
+                "FNR": 0.34966592427616927
+              },
+              "HIGH_RISK": {
+                "precision": 0.7164441321152495,
+                "recall": 0.6821679491468718,
+                "f1": 0.6988860325621251,
+                "support": 2989,
+                "FPR": 0.15146396396396397,
+                "FNR": 0.31783205085312816
+              },
+              "DANGER": {
+                "precision": 0.7717678100263852,
+                "recall": 0.7717678100263852,
+                "f1": 0.7717678100263852,
+                "support": 1516,
+                "FPR": 0.05087487134244964,
+                "FNR": 0.22823218997361477
+              }
+            },
+            "confusion_matrix": [
+              [
+                805,
+                312,
+                1,
+                0
+              ],
+              [
+                471,
+                1752,
+                467,
+                4
+              ],
+              [
+                25,
+                583,
+                2039,
+                342
+              ],
+              [
+                0,
+                7,
+                339,
+                1170
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.12381951731374606,
+              "FNR": 0.1365149833518313,
+              "danger_predicted_as_normal_or_caution": 7
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.653721293735722,
+            "macro_f1": 0.6598109882468333,
+            "macro_precision": 0.6591088545763202,
+            "macro_recall": 0.6886012572543513,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.6357615894039735,
+                "recall": 0.6869409660107334,
+                "f1": 0.6603611349957008,
+                "support": 1118,
+                "FPR": 0.06111959994443673,
+                "FNR": 0.31305903398926654
+              },
+              "CAUTION": {
+                "precision": 0.6152139461172742,
+                "recall": 0.720489977728285,
+                "f1": 0.6637031971277141,
+                "support": 2694,
+                "FPR": 0.2158989863062422,
+                "FNR": 0.2795100222717149
+              },
+              "HIGH_RISK": {
+                "precision": 0.7443850267379679,
+                "recall": 0.46570759451321514,
+                "f1": 0.5729573986416958,
+                "support": 2989,
+                "FPR": 0.08971471471471472,
+                "FNR": 0.5342924054867849
+              },
+              "DANGER": {
+                "precision": 0.6410748560460653,
+                "recall": 0.8812664907651715,
+                "f1": 0.7422222222222222,
+                "support": 1516,
+                "FPR": 0.10998382590795472,
+                "FNR": 0.11873350923482849
+              }
+            },
+            "confusion_matrix": [
+              [
+                768,
+                347,
+                3,
+                0
+              ],
+              [
+                423,
+                1941,
+                307,
+                23
+              ],
+              [
+                17,
+                855,
+                1392,
+                725
+              ],
+              [
+                0,
+                12,
+                168,
+                1336
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.08735571878279119,
+              "FNR": 0.19622641509433963,
+              "danger_predicted_as_normal_or_caution": 12
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9318181818181818,
+              "pct_before_onset": 1.0,
+              "pct_late_or_missed": 0.0,
+              "median_lead_min": 23.5
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.6590909090909091,
+              "pct_before_onset": 0.8863636363636364,
+              "pct_late_or_missed": 0.11363636363636363,
+              "median_lead_min": 12.5
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.33783783783783783,
+              "pct_before_onset": 0.7972972972972973,
+              "pct_late_or_missed": 0.20270270270270271,
+              "median_lead_min": 8.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 15
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.9375,
+            "median_alarm_minutes_before_stop": 25.0,
+            "DANGER_shown_at_stop": 0.875,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.9354838709677419,
+            "pct_minutes_alarm_completed": 0.455134525989576,
+            "pct_minutes_alarm_stopped": 0.5935960591133005,
+            "completed_alarm_on_at_planned_end": 0.9032258064516129,
+            "completed_alarm_on_10min_or_more_at_end": 0.8064516129032258,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6028225806451613
+          }
+        }
+      },
+      "tuned_rules_per_fold": [
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        }
+      ],
+      "synthetic_test": {
+        "accuracy": 0.7880982894077004,
+        "macro_f1": 0.7692463184391426
+      }
+    },
+    "V4_mix_equal_stop": {
+      "balanced_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.691,
+          "argmax_macroF1": 0.696,
+          "alert_acc": 0.66,
+          "alert_macroF1": 0.666,
+          "alarm_FPR": 0.13,
+          "alarm_FNR": 0.145,
+          "HR_lead10": "46%",
+          "DZ_lead10": "98%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "94%",
+          "completed_any_alarm": "97%",
+          "completed_alarm_at_end": "95%",
+          "AUC_stop_vs_completed": 0.604
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.672,
+          "argmax_macroF1": 0.683,
+          "alert_acc": 0.634,
+          "alert_macroF1": 0.647,
+          "alarm_FPR": 0.201,
+          "alarm_FNR": 0.129,
+          "HR_lead10": "55%",
+          "DZ_lead10": "96%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "90%",
+          "completed_any_alarm": "98%",
+          "completed_alarm_at_end": "91%",
+          "AUC_stop_vs_completed": 0.649
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.6914752915714801,
+            "macro_f1": 0.6961297894295058,
+            "macro_precision": 0.6902061935737529,
+            "macro_recall": 0.7040460731649685,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.6189000774593338,
+                "recall": 0.7146690518783542,
+                "f1": 0.6633457866334579,
+                "support": 1118,
+                "FPR": 0.06834282539241561,
+                "FNR": 0.2853309481216458
+              },
+              "CAUTION": {
+                "precision": 0.6565882792086599,
+                "recall": 0.6529324424647365,
+                "f1": 0.6547552577703332,
+                "support": 2694,
+                "FPR": 0.16361372932598256,
+                "FNR": 0.3470675575352635
+              },
+              "HIGH_RISK": {
+                "precision": 0.7155995755217545,
+                "recall": 0.6768149882903981,
+                "f1": 0.6956671251719395,
+                "support": 2989,
+                "FPR": 0.15090090090090091,
+                "FNR": 0.3231850117096019
+              },
+              "DANGER": {
+                "precision": 0.7697368421052632,
+                "recall": 0.7717678100263852,
+                "f1": 0.7707509881422925,
+                "support": 1516,
+                "FPR": 0.051463020144096455,
+                "FNR": 0.22823218997361477
+              }
+            },
+            "confusion_matrix": [
+              [
+                799,
+                318,
+                1,
+                0
+              ],
+              [
+                467,
+                1759,
+                464,
+                4
+              ],
+              [
+                25,
+                595,
+                2023,
+                346
+              ],
+              [
+                0,
+                7,
+                339,
+                1170
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.12303252885624344,
+              "FNR": 0.13917869034406216,
+              "danger_predicted_as_normal_or_caution": 7
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.6600937838162799,
+            "macro_f1": 0.6660944173772972,
+            "macro_precision": 0.6580408783876612,
+            "macro_recall": 0.6915061314017827,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.6365914786967418,
+                "recall": 0.6815742397137746,
+                "f1": 0.6583153347732181,
+                "support": 1118,
+                "FPR": 0.06042505903597722,
+                "FNR": 0.3184257602862254
+              },
+              "CAUTION": {
+                "precision": 0.6438356164383562,
+                "recall": 0.6629547141796585,
+                "f1": 0.6532553035844916,
+                "support": 2694,
+                "FPR": 0.17570691801529434,
+                "FNR": 0.3370452858203415
+              },
+              "HIGH_RISK": {
+                "precision": 0.7155017921146953,
+                "recall": 0.5342924054867849,
+                "f1": 0.6117601991955564,
+                "support": 2989,
+                "FPR": 0.11918168168168168,
+                "FNR": 0.46570759451321514
+              },
+              "DANGER": {
+                "precision": 0.6362346263008515,
+                "recall": 0.887203166226913,
+                "f1": 0.7410468319559229,
+                "support": 1516,
+                "FPR": 0.1130716071166005,
+                "FNR": 0.11279683377308707
+              }
+            },
+            "confusion_matrix": [
+              [
+                762,
+                351,
+                5,
+                0
+              ],
+              [
+                418,
+                1786,
+                466,
+                24
+              ],
+              [
+                17,
+                630,
+                1597,
+                745
+              ],
+              [
+                0,
+                7,
+                164,
+                1345
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.12985309548793283,
+              "FNR": 0.14517203107658158,
+              "danger_predicted_as_normal_or_caution": 7
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9772727272727273,
+              "pct_before_onset": 1.0,
+              "pct_late_or_missed": 0.0,
+              "median_lead_min": 25.5
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.6818181818181818,
+              "pct_before_onset": 0.8863636363636364,
+              "pct_late_or_missed": 0.11363636363636363,
+              "median_lead_min": 13.0
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.4594594594594595,
+              "pct_before_onset": 0.8783783783783784,
+              "pct_late_or_missed": 0.12162162162162163,
+              "median_lead_min": 9.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 15
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.9375,
+            "median_alarm_minutes_before_stop": 25.0,
+            "DANGER_shown_at_stop": 0.9375,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.967741935483871,
+            "pct_minutes_alarm_completed": 0.5047189745034512,
+            "pct_minutes_alarm_stopped": 0.6264367816091954,
+            "completed_alarm_on_at_planned_end": 0.9516129032258065,
+            "completed_alarm_on_10min_or_more_at_end": 0.8548387096774194,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6038306451612903
+          }
+        }
+      },
+      "nested_tuned_rule": {
+        "main_cohort": {
+          "trials": 78,
+          "argmax_acc": 0.691,
+          "argmax_macroF1": 0.696,
+          "alert_acc": 0.652,
+          "alert_macroF1": 0.658,
+          "alarm_FPR": 0.088,
+          "alarm_FNR": 0.195,
+          "HR_lead10": "34%",
+          "DZ_lead10": "95%",
+          "stop_alarm_on": "94%",
+          "stop_alarm10": "94%",
+          "completed_any_alarm": "94%",
+          "completed_alarm_at_end": "90%",
+          "AUC_stop_vs_completed": 0.604
+        },
+        "all_trials": {
+          "trials": 129,
+          "argmax_acc": 0.672,
+          "argmax_macroF1": 0.683,
+          "alert_acc": 0.636,
+          "alert_macroF1": 0.647,
+          "alarm_FPR": 0.146,
+          "alarm_FNR": 0.171,
+          "HR_lead10": "44%",
+          "DZ_lead10": "92%",
+          "stop_alarm_on": "97%",
+          "stop_alarm10": "90%",
+          "completed_any_alarm": "96%",
+          "completed_alarm_at_end": "86%",
+          "AUC_stop_vs_completed": 0.649
+        },
+        "main_cohort_full": {
+          "trials": 78,
+          "minutes": 8317,
+          "target_class_counts": {
+            "NORMAL": 1118,
+            "CAUTION": 2694,
+            "HIGH_RISK": 2989,
+            "DANGER": 1516
+          },
+          "metrics_model_argmax_vs_next10_PSI": {
+            "accuracy": 0.6914752915714801,
+            "macro_f1": 0.6961297894295058,
+            "macro_precision": 0.6902061935737529,
+            "macro_recall": 0.7040460731649685,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.6189000774593338,
+                "recall": 0.7146690518783542,
+                "f1": 0.6633457866334579,
+                "support": 1118,
+                "FPR": 0.06834282539241561,
+                "FNR": 0.2853309481216458
+              },
+              "CAUTION": {
+                "precision": 0.6565882792086599,
+                "recall": 0.6529324424647365,
+                "f1": 0.6547552577703332,
+                "support": 2694,
+                "FPR": 0.16361372932598256,
+                "FNR": 0.3470675575352635
+              },
+              "HIGH_RISK": {
+                "precision": 0.7155995755217545,
+                "recall": 0.6768149882903981,
+                "f1": 0.6956671251719395,
+                "support": 2989,
+                "FPR": 0.15090090090090091,
+                "FNR": 0.3231850117096019
+              },
+              "DANGER": {
+                "precision": 0.7697368421052632,
+                "recall": 0.7717678100263852,
+                "f1": 0.7707509881422925,
+                "support": 1516,
+                "FPR": 0.051463020144096455,
+                "FNR": 0.22823218997361477
+              }
+            },
+            "confusion_matrix": [
+              [
+                799,
+                318,
+                1,
+                0
+              ],
+              [
+                467,
+                1759,
+                464,
+                4
+              ],
+              [
+                25,
+                595,
+                2023,
+                346
+              ],
+              [
+                0,
+                7,
+                339,
+                1170
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.12303252885624344,
+              "FNR": 0.13917869034406216,
+              "danger_predicted_as_normal_or_caution": 7
+            }
+          },
+          "metrics_alert_level_balanced_rule_vs_next10_PSI": {
+            "accuracy": 0.6522784657929542,
+            "macro_f1": 0.6580026031383038,
+            "macro_precision": 0.6580382770283981,
+            "macro_recall": 0.6874983031436037,
+            "per_class": {
+              "NORMAL": {
+                "precision": 0.6365914786967418,
+                "recall": 0.6815742397137746,
+                "f1": 0.6583153347732181,
+                "support": 1118,
+                "FPR": 0.06042505903597722,
+                "FNR": 0.3184257602862254
+              },
+              "CAUTION": {
+                "precision": 0.6151409566043713,
+                "recall": 0.7208611729769859,
+                "f1": 0.6638181507434626,
+                "support": 2694,
+                "FPR": 0.21607682731637914,
+                "FNR": 0.2791388270230141
+              },
+              "HIGH_RISK": {
+                "precision": 0.7441860465116279,
+                "recall": 0.4603546336567414,
+                "f1": 0.5688300950806118,
+                "support": 2989,
+                "FPR": 0.08877627627627628,
+                "FNR": 0.5396453663432587
+              },
+              "DANGER": {
+                "precision": 0.6362346263008515,
+                "recall": 0.887203166226913,
+                "f1": 0.7410468319559229,
+                "support": 1516,
+                "FPR": 0.1130716071166005,
+                "FNR": 0.11279683377308707
+              }
+            },
+            "confusion_matrix": [
+              [
+                762,
+                353,
+                3,
+                0
+              ],
+              [
+                418,
+                1942,
+                310,
+                24
+              ],
+              [
+                17,
+                851,
+                1376,
+                745
+              ],
+              [
+                0,
+                11,
+                160,
+                1345
+              ]
+            ],
+            "alert_level_HIGH_RISK_or_DANGER": {
+              "FPR": 0.08840503672612801,
+              "FNR": 0.1951165371809101,
+              "danger_predicted_as_normal_or_caution": 11
+            }
+          },
+          "lead_vs_PSI": {
+            "alarm_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.9545454545454546,
+              "pct_before_onset": 1.0,
+              "pct_late_or_missed": 0.0,
+              "median_lead_min": 23.0
+            },
+            "DANGER_predicted_before_PSI_DANGER": {
+              "n": 44,
+              "onset_before_min20_not_judged": 0,
+              "pct_10min_or_more": 0.6818181818181818,
+              "pct_before_onset": 0.8863636363636364,
+              "pct_late_or_missed": 0.11363636363636363,
+              "median_lead_min": 13.0
+            },
+            "alarm_before_PSI_HIGH_RISK": {
+              "n": 74,
+              "onset_before_min20_not_judged": 2,
+              "pct_10min_or_more": 0.33783783783783783,
+              "pct_before_onset": 0.7972972972972973,
+              "pct_late_or_missed": 0.20270270270270271,
+              "median_lead_min": 8.0
+            }
+          },
+          "false_alarm_trials": {
+            "trials_never_PSI_HIGH_RISK": 2,
+            "with_alarm": 1,
+            "trials_never_PSI_DANGER": 34,
+            "with_DANGER_shown": 15
+          },
+          "real_stops": {
+            "stopped_trials": 16,
+            "by_reason": {
+              "stopped_intolerance": 16,
+              "stopped_core_39.5": 0
+            },
+            "alarm_on_at_stop": 0.9375,
+            "alarm_on_10min_or_more_before_stop": 0.9375,
+            "median_alarm_minutes_before_stop": 25.0,
+            "DANGER_shown_at_stop": 0.9375,
+            "PSI_class_at_stop_counts": {
+              "NORMAL": 1,
+              "CAUTION": 0,
+              "HIGH_RISK": 4,
+              "DANGER": 11
+            },
+            "completed_trials": 62,
+            "completed_with_any_alarm": 0.9354838709677419,
+            "pct_minutes_alarm_completed": 0.45640231018453303,
+            "pct_minutes_alarm_stopped": 0.5935960591133005,
+            "completed_alarm_on_at_planned_end": 0.9032258064516129,
+            "completed_alarm_on_10min_or_more_at_end": 0.8064516129032258,
+            "AUC_last_minute_P_alarm_stopped_vs_completed": 0.6038306451612903
+          }
+        }
+      },
+      "tuned_rules_per_fold": [
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        },
+        {
+          "mode": "threshold",
+          "alarm_threshold": 0.6,
+          "danger_threshold": 0.3,
+          "confirm_minutes": 2,
+          "downgrade_minutes": 3
+        }
+      ],
+      "synthetic_test": {
+        "accuracy": 0.7888226444531119,
+        "macro_f1": 0.7709837097852251
+      }
+    }
+  }
+}

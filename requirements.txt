@@ -1,0 +1,7 @@
+tensorflow-cpu==2.18.*
+scikit-learn
+pandas
+numpy
+matplotlib
+ziglang
+openpyxl>=3.1
